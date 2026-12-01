@@ -28,6 +28,7 @@ const HistoryView = lazy(() => import("./components/HistoryView"));
 const RecordView = lazy(() => import("./components/RecordView"));
 const SignalsView = lazy(() => import("./components/SignalsView"));
 const ComputeMarketView = lazy(() => import("./components/ComputeMarketView"));
+const IdleComputeView = lazy(() => import("./components/IdleComputeView"));
 
 // Average month in ms. Playback speed is expressed as simulated months per real
 // second, so "6mo/s" advances the scrubber six months for every wall-clock
@@ -525,6 +526,7 @@ export default function App() {
               )}
               {page === "signals" && <SignalsView anchor={signalAnchor} />}
               {page === "compute" && <ComputeMarketView />}
+              {page === "idle-compute" && <IdleComputeView />}
               {page === "about" && (
                 <>
                   <AboutView total={prepared.length} />

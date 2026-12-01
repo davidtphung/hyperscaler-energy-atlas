@@ -1,0 +1,4352 @@
+{
+  "series": [
+    {
+      "id": "shadeform-a10-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "A10",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (lambdalabs). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.29
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.29
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.29
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a10-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A10 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.548
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.548
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.548
+        }
+      ]
+    },
+    {
+      "id": "shadeform-a100-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "A100",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (denvr). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.4
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.4
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.4
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a100-40g-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A100 40G PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.388
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.388
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.388
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a100-40g-sxm4-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A100 40G SXM4",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.1681
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.1681
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.1681
+        }
+      ]
+    },
+    {
+      "id": "verda-a100-40gb-on-demand",
+      "source": "Verda",
+      "gpu_model": "A100 40GB",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.7588
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.7588
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.7588
+        }
+      ]
+    },
+    {
+      "id": "verda-a100-40gb-spot",
+      "source": "Verda",
+      "gpu_model": "A100 40GB",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.8795
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.8795
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.8795
+        }
+      ]
+    },
+    {
+      "id": "akash-a100-40gi-sxm4-on-demand",
+      "source": "Akash",
+      "gpu_model": "A100 40Gi SXM4",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.57
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.57
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.57
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a100-80g-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A100 80G PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.4855
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.4855
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.4855
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a100-80g-pcie-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A100 80G PCIe",
+      "billing_type": "spot",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.4639
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.4639
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.4639
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a100-80g-sxm4-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A100 80G SXM4",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.5938
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.5938
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.5938
+        }
+      ]
+    },
+    {
+      "id": "verda-a100-80gb-on-demand",
+      "source": "Verda",
+      "gpu_model": "A100 80GB",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.495
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.495
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.495
+        }
+      ]
+    },
+    {
+      "id": "verda-a100-80gb-spot",
+      "source": "Verda",
+      "gpu_model": "A100 80GB",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.2475
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.2475
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.2475
+        }
+      ]
+    },
+    {
+      "id": "akash-a100-80gi-sxm4-on-demand",
+      "source": "Akash",
+      "gpu_model": "A100 80Gi SXM4",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.07
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 1.07
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.07
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-a100-pcie-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "A100 PCIE",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.3356
+        }
+      ]
+    },
+    {
+      "id": "runpod-a100-pcie-on-demand",
+      "source": "RunPod",
+      "gpu_model": "A100 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.19
+        }
+      ]
+    },
+    {
+      "id": "runpod-a100-sxm-on-demand",
+      "source": "RunPod",
+      "gpu_model": "A100 SXM",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.39
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.39
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.39
+        }
+      ]
+    },
+    {
+      "id": "ornn-a100-sxm4",
+      "source": "Ornn OCPI",
+      "gpu_model": "A100 SXM4",
+      "billing_type": "transacted index",
+      "kind": "FACT",
+      "note": "Ornn transacted index for this GPU. Its own series.",
+      "points": [
+        {
+          "t": "2026-11-30T05:00:00.000Z",
+          "v": 1.0
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-a100-sxm4-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "A100 SXM4",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.3615
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.3615
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.3615
+        }
+      ]
+    },
+    {
+      "id": "shadeform-a100-80g-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "A100_80G",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (hyperstack). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.35
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.35
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.35
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-a16-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "A16",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.1345
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.1345
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.1345
+        }
+      ]
+    },
+    {
+      "id": "runpod-a40-on-demand",
+      "source": "RunPod",
+      "gpu_model": "A40",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.35
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.35
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.35
+        }
+      ]
+    },
+    {
+      "id": "shadeform-a40-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "A40",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (vultr). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.86
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.86
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.86
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a40-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A40 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.232
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.232
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.232
+        }
+      ]
+    },
+    {
+      "id": "shadeform-a4000-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "A4000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (hyperstack). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.15
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.15
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.15
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a4000-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A4000 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.1655
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.1655
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.1655
+        }
+      ]
+    },
+    {
+      "id": "shadeform-a5000-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "A5000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (paperspace). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.42
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.42
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.42
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a5000-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A5000 PCIe",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.704
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.704
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.704
+        }
+      ]
+    },
+    {
+      "id": "shadeform-a6000-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "A6000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (hyperstack). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.5
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.5
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.5
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a6000-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A6000 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.5351
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.6519
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.6519
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-a6000-pcie-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "A6000 PCIe",
+      "billing_type": "spot",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.5317
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.5317
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.5317
+        }
+      ]
+    },
+    {
+      "id": "ornn-b200",
+      "source": "Ornn OCPI",
+      "gpu_model": "B200",
+      "billing_type": "transacted index",
+      "kind": "FACT",
+      "note": "Ornn transacted index for this GPU. Its own series.",
+      "points": [
+        {
+          "t": "2026-11-30T05:00:00.000Z",
+          "v": 9.25
+        }
+      ]
+    },
+    {
+      "id": "runpod-b200-on-demand",
+      "source": "RunPod",
+      "gpu_model": "B200",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 5.98
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 5.98
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 5.98
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-b200-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "B200",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 6.6569
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 6.6569
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 6.6569
+        }
+      ]
+    },
+    {
+      "id": "verda-b200-on-demand",
+      "source": "Verda",
+      "gpu_model": "B200",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 9.9925
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 9.9925
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 9.9925
+        }
+      ]
+    },
+    {
+      "id": "verda-b200-spot",
+      "source": "Verda",
+      "gpu_model": "B200",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 4.9963
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 4.9963
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 4.9963
+        }
+      ]
+    },
+    {
+      "id": "verda-b200-cc-on-demand",
+      "source": "Verda",
+      "gpu_model": "B200 CC",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 10.1925
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 10.1925
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 10.1925
+        }
+      ]
+    },
+    {
+      "id": "verda-b200-cc-spot",
+      "source": "Verda",
+      "gpu_model": "B200 CC",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 5.095
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 5.095
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 5.095
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-b200-sxm6-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "B200 SXM6",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 6.2539
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 6.2539
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 6.2539
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-b200-sxm6-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "B200 SXM6",
+      "billing_type": "spot",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-es). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 5.225
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 5.225
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 5.225
+        }
+      ]
+    },
+    {
+      "id": "ornn-b300",
+      "source": "Ornn OCPI",
+      "gpu_model": "B300",
+      "billing_type": "transacted index",
+      "kind": "FACT",
+      "note": "Ornn transacted index for this GPU. Its own series.",
+      "points": [
+        {
+          "t": "2026-11-30T05:00:00.000Z",
+          "v": 10.81
+        }
+      ]
+    },
+    {
+      "id": "runpod-b300-on-demand",
+      "source": "RunPod",
+      "gpu_model": "B300",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 6.94
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 6.94
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 6.94
+        }
+      ]
+    },
+    {
+      "id": "verda-b300-on-demand",
+      "source": "Verda",
+      "gpu_model": "B300",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 13.05
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 13.05
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 13.05
+        }
+      ]
+    },
+    {
+      "id": "verda-b300-spot",
+      "source": "Verda",
+      "gpu_model": "B300",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 6.525
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 6.525
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 6.525
+        }
+      ]
+    },
+    {
+      "id": "verda-b300-cc-on-demand",
+      "source": "Verda",
+      "gpu_model": "B300 CC",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 13.31
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 13.31
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 13.31
+        }
+      ]
+    },
+    {
+      "id": "verda-b300-cc-spot",
+      "source": "Verda",
+      "gpu_model": "B300 CC",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 6.655
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 6.655
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 6.655
+        }
+      ]
+    },
+    {
+      "id": "runpod-b300-pc-on-demand",
+      "source": "RunPod",
+      "gpu_model": "B300 PC",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 6.94
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 6.94
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 6.94
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-b300-sxm6-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "B300 SXM6",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 8.1649
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 8.1649
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 8.1649
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-b300-sxm6-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "B300 SXM6",
+      "billing_type": "spot",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-es). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 5.8392
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 5.8392
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 5.8392
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-b300-sxm6-ac-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "B300 SXM6 AC",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 4.48
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 4.48
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 4.48
+        }
+      ]
+    },
+    {
+      "id": "shadeform-cpu-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "CPU",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.12
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.12
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.12
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-cpu-node-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "CPU NODE",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.0928
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.0928
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.0928
+        }
+      ]
+    },
+    {
+      "id": "shadeform-gaudi2-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "GAUDI2",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (denvr). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.1
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.1
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.1
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-gaudi2-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "GAUDI2 PCIe",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.32
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.32
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.32
+        }
+      ]
+    },
+    {
+      "id": "verda-gb300-on-demand",
+      "source": "Verda",
+      "gpu_model": "GB300",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 15.0075
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 15.0075
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 15.0075
+        }
+      ]
+    },
+    {
+      "id": "verda-gb300-spot",
+      "source": "Verda",
+      "gpu_model": "GB300",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 7.504
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 7.504
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 7.504
+        }
+      ]
+    },
+    {
+      "id": "shadeform-gh200-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "GH200",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (lambdalabs). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.29
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.29
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.29
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-gh200-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "GH200 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.748
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.748
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.748
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-gtx-1060-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "GTX 1060",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0822
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0674
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-gtx-1070-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "GTX 1070",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0478
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0478
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0478
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-gtx-1080-ti-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "GTX 1080 Ti",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0541
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0673
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0673
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-gtx-1650-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "GTX 1650",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0477
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0491
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0491
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-gtx-1660-s-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "GTX 1660 S",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0571
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0556
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0545
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-gtx-1660-ti-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "GTX 1660 Ti",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0496
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0496
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-gtx-titan-x-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "GTX TITAN X",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0689
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0689
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0689
+        }
+      ]
+    },
+    {
+      "id": "akash-gtx1050-2gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "GTX1050 2Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.0
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.0
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.0
+        }
+      ]
+    },
+    {
+      "id": "akash-gtx1050ti-4gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "GTX1050TI 4Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.03
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.03
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.03
+        }
+      ]
+    },
+    {
+      "id": "akash-gtx1070ti-8gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "GTX1070TI 8Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.08
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.08
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.08
+        }
+      ]
+    },
+    {
+      "id": "akash-gtx1660ti-6gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "GTX1660TI 6Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.16
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.16
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.16
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-geforce-rtx-4090-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "GeForce RTX 4090",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.25
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.25
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.25
+        }
+      ]
+    },
+    {
+      "id": "shadeform-h100-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "H100",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (lambdalabs). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 3.99
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 3.99
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 3.99
+        }
+      ]
+    },
+    {
+      "id": "shadeform-h100-spot",
+      "source": "Shadeform",
+      "gpu_model": "H100",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (nebius). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 3.98
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 3.98
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 3.98
+        }
+      ]
+    },
+    {
+      "id": "verda-h100-on-demand",
+      "source": "Verda",
+      "gpu_model": "H100",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 5.5075
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 5.5075
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 5.5075
+        }
+      ]
+    },
+    {
+      "id": "verda-h100-spot",
+      "source": "Verda",
+      "gpu_model": "H100",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.7538
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.7538
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.7538
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-h100-80g-pcie-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "H100 80G PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.89
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.89
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.89
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-h100-80gb-hbm3-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "H100 80GB HBM3",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.19
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.19
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.19
+        }
+      ]
+    },
+    {
+      "id": "akash-h100-80gi-sxm5-on-demand",
+      "source": "Akash",
+      "gpu_model": "H100 80Gi SXM5",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.55
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 2.55
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.55
+        }
+      ]
+    },
+    {
+      "id": "runpod-h100-nvl-on-demand",
+      "source": "RunPod",
+      "gpu_model": "H100 NVL",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.59
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.59
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-h100-nvl-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "H100 NVL",
+      "billing_type": "spot",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 3.3259
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 3.3259
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 3.3259
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-h100-nvl-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "H100 NVL",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 3.4956
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 3.4956
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 3.4956
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-h100-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "H100 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (massed-compute). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 3.384
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 3.384
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 3.384
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-h100-pcie-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "H100 PCIe",
+      "billing_type": "spot",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.8279
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.8279
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.8279
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-h100-pcie-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "H100 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.89
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.89
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.89
+        }
+      ]
+    },
+    {
+      "id": "ornn-h100-sxm",
+      "source": "Ornn OCPI",
+      "gpu_model": "H100 SXM",
+      "billing_type": "transacted index",
+      "kind": "FACT",
+      "note": "Ornn transacted index for this GPU. Its own series.",
+      "points": [
+        {
+          "t": "2026-11-30T05:00:00.000Z",
+          "v": 3.13
+        }
+      ]
+    },
+    {
+      "id": "runpod-h100-sxm-on-demand",
+      "source": "RunPod",
+      "gpu_model": "H100 SXM",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.69
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.69
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.69
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-h100-sxm-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "H100 SXM",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 2.4689
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 2.4022
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 2.4022
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-h100-sxm5-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "H100 SXM5",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 3.4508
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 3.4508
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 3.4508
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-h100-sxm5-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "H100 SXM5",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-es). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.7948
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.7948
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.7948
+        }
+      ]
+    },
+    {
+      "id": "ornn-h200",
+      "source": "Ornn OCPI",
+      "gpu_model": "H200",
+      "billing_type": "transacted index",
+      "kind": "FACT",
+      "note": "Ornn transacted index for this GPU. Its own series.",
+      "points": [
+        {
+          "t": "2026-11-30T05:00:00.000Z",
+          "v": 6.7
+        }
+      ]
+    },
+    {
+      "id": "shadeform-h200-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "H200",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (excesssupply). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 4.35
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 4.35
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 4.35
+        }
+      ]
+    },
+    {
+      "id": "shadeform-h200-spot",
+      "source": "Shadeform",
+      "gpu_model": "H200",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (excesssupply). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 4.0
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 4.0
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 4.0
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-h200-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "H200",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 1.8443
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 1.8443
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 1.8443
+        }
+      ]
+    },
+    {
+      "id": "verda-h200-on-demand",
+      "source": "Verda",
+      "gpu_model": "H200",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 7.0425
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 7.0425
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 7.0425
+        }
+      ]
+    },
+    {
+      "id": "verda-h200-spot",
+      "source": "Verda",
+      "gpu_model": "H200",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 3.5213
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 3.5213
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 3.5213
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-h200-nvl-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "H200 NVL",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 3.6111
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 3.6111
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 3.6111
+        }
+      ]
+    },
+    {
+      "id": "runpod-h200-sxm-on-demand",
+      "source": "RunPod",
+      "gpu_model": "H200 SXM",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 3.59
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 3.59
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 3.59
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-h200-sxm5-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "H200 SXM5",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 4.4203
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 4.4203
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 4.4203
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-h200-sxm5-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "H200 SXM5",
+      "billing_type": "spot",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-es). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 3.3208
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 3.3208
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 3.3208
+        }
+      ]
+    },
+    {
+      "id": "runpod-l4-on-demand",
+      "source": "RunPod",
+      "gpu_model": "L4",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.44
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-l4-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "L4",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.1044
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.1044
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.1044
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-l4-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "L4 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.5616
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.5616
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.5616
+        }
+      ]
+    },
+    {
+      "id": "shadeform-l40-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "L40",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (massedcompute). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.89
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.89
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.89
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-l40-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "L40",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.79
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.79
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.79
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-l40-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "L40 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (massed-compute). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.96
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.96
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.96
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-l40-pcie-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "L40 PCIe",
+      "billing_type": "spot",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.0459
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.0459
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.0459
+        }
+      ]
+    },
+    {
+      "id": "runpod-l40s-on-demand",
+      "source": "RunPod",
+      "gpu_model": "L40S",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.79
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.79
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.79
+        }
+      ]
+    },
+    {
+      "id": "shadeform-l40s-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "L40S",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (crusoe). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.98
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.5
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.5
+        }
+      ]
+    },
+    {
+      "id": "verda-l40s-on-demand",
+      "source": "Verda",
+      "gpu_model": "L40S",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.0788
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.0788
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.0788
+        }
+      ]
+    },
+    {
+      "id": "verda-l40s-spot",
+      "source": "Verda",
+      "gpu_model": "L40S",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.0395
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.0395
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.0395
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-l40s-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "L40S",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.79
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.79
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.79
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-l40s-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "L40S PCIe",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.308
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.308
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.308
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-l40s-pcie-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "L40S PCIe",
+      "billing_type": "spot",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-es). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.5188
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.5188
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.5188
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-m3-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "M3",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.1
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.1
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.1
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-m3-max-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "M3 Max",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.14
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.14
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.14
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-m3-pro-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "M3 Pro",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.13
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.13
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.13
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-m4-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "M4",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.1
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.1
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.1
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-m4-max-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "M4 Max",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.15
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.15
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.15
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-m4-pro-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "M4 Pro",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.13
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.13
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.13
+        }
+      ]
+    },
+    {
+      "id": "akash-m4000-8gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "M4000 8Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.04
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.04
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.04
+        }
+      ]
+    },
+    {
+      "id": "akash-p2000-5gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "P2000 5Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.24
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.24
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.24
+        }
+      ]
+    },
+    {
+      "id": "akash-p4-8gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "P4 8Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.05
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.05
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.05
+        }
+      ]
+    },
+    {
+      "id": "akash-p40-24gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "P40 24Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.15
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.15
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.15
+        }
+      ]
+    },
+    {
+      "id": "runpod-pro-6000-mig-24gb-on-demand",
+      "source": "RunPod",
+      "gpu_model": "PRO 6000 MIG 24GB",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.5
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.5
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.5
+        }
+      ]
+    },
+    {
+      "id": "runpod-pro-6000-mig-48gb-on-demand",
+      "source": "RunPod",
+      "gpu_model": "PRO 6000 MIG 48GB",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.0
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.0
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.0
+        }
+      ]
+    },
+    {
+      "id": "akash-pro6000se-96gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "PRO6000SE 96Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.04
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 2.04
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.04
+        }
+      ]
+    },
+    {
+      "id": "akash-pro6000we-96gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "PRO6000WE 96Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.92
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 1.92
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.92
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-q-rtx-6000-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "Q RTX 6000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.1356
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.1356
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-quadro-p4000-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "Quadro P4000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0622
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0622
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0673
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-2000-ada-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX 2000 Ada",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.5
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-2060-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 2060",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0545
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0531
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0545
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-2060s-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 2060S",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0407
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0419
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0437
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-2070-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 2070",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0289
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-2070s-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 2070S",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0622
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-2080-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 2080",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0689
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-2080-ti-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 2080 Ti",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0844
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0801
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.1081
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-3060-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 3060",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0422
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0422
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0582
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-3060-ti-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 3060 Ti",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0668
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0674
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0674
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-3060-laptop-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 3060 laptop",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0267
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0268
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0267
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-3070-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX 3070",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.13
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-3080-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 3080",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.1356
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.1476
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.1044
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-3090-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX 3090",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.22
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.22
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.22
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-4060-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 4060",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0808
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-4060-ti-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 4060 Ti",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0904
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0811
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.1104
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-4070-ti-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 4070 Ti",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.1356
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.1393
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-4070s-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 4070S",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0956
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0956
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-4070s-ti-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 4070S Ti",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.1222
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.137
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.1222
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-4090-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX 4090",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.34
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.34
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.34
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-4090-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 4090",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0681
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0685
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0687
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-5000-ada-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX 5000 Ada",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.49
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.49
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.49
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-5060-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 5060",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0816
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0816
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0842
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-5060-ti-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 5060 Ti",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0948
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.1089
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.1089
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-5070-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX 5070",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.1434
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.1268
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.1268
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-5080-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX 5080",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.39
+        }
+      ]
+    },
+    {
+      "id": "ornn-rtx-5090",
+      "source": "Ornn OCPI",
+      "gpu_model": "RTX 5090",
+      "billing_type": "transacted index",
+      "kind": "FACT",
+      "note": "Ornn transacted index for this GPU. Its own series.",
+      "points": [
+        {
+          "t": "2026-11-30T05:00:00.000Z",
+          "v": 0.67
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-5090-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX 5090",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.69
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.69
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-6000-ada-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX 6000 Ada",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.74
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.74
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.74
+        }
+      ]
+    },
+    {
+      "id": "verda-rtx-6000-ada-on-demand",
+      "source": "Verda",
+      "gpu_model": "RTX 6000 Ada",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.6875
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.6875
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.6875
+        }
+      ]
+    },
+    {
+      "id": "verda-rtx-6000-ada-spot",
+      "source": "Verda",
+      "gpu_model": "RTX 6000 Ada",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.844
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.844
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.844
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-rtx-6000-ada-generation-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "RTX 6000 Ada Generation",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.32
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.32
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.32
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-a2000-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX A2000",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0341
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0341
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0341
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-a4000-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX A4000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.17
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.17
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-rtx-a4000-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "RTX A4000",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0718
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0921
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.0718
+        }
+      ]
+    },
+    {
+      "id": "verda-rtx-a6000-on-demand",
+      "source": "Verda",
+      "gpu_model": "RTX A6000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.933
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.933
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.933
+        }
+      ]
+    },
+    {
+      "id": "verda-rtx-a6000-spot",
+      "source": "Verda",
+      "gpu_model": "RTX A6000",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.4665
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.4665
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.4665
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-rtx-a6000-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "RTX A6000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.32
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.32
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.32
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-pro-4000-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX PRO 4000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.5
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.5
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.5
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-pro-4500-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX PRO 4500",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.34
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.34
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.34
+        }
+      ]
+    },
+    {
+      "id": "runpod-rtx-pro-4500-se-on-demand",
+      "source": "RunPod",
+      "gpu_model": "RTX PRO 4500 SE",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from RunPod this run (RunPod). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.5
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.5
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.5
+        }
+      ]
+    },
+    {
+      "id": "verda-rtx-pro-6000-on-demand",
+      "source": "Verda",
+      "gpu_model": "RTX PRO 6000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.98
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.98
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.98
+        }
+      ]
+    },
+    {
+      "id": "verda-rtx-pro-6000-spot",
+      "source": "Verda",
+      "gpu_model": "RTX PRO 6000",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.49
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.49
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.49
+        }
+      ]
+    },
+    {
+      "id": "verda-rtx-pro-6000-cc-on-demand",
+      "source": "Verda",
+      "gpu_model": "RTX PRO 6000 CC",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 3.041
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 3.041
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 3.041
+        }
+      ]
+    },
+    {
+      "id": "verda-rtx-pro-6000-cc-spot",
+      "source": "Verda",
+      "gpu_model": "RTX PRO 6000 CC",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.52
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.52
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.52
+        }
+      ]
+    },
+    {
+      "id": "ornn-rtx-pro-6000-ws",
+      "source": "Ornn OCPI",
+      "gpu_model": "RTX PRO 6000 WS",
+      "billing_type": "transacted index",
+      "kind": "FACT",
+      "note": "Ornn transacted index for this GPU. Its own series.",
+      "points": [
+        {
+          "t": "2026-11-30T05:00:00.000Z",
+          "v": 1.52
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx3060-12gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX3060 12Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.06
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.06
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.06
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx3060ti-8gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX3060TI 8Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.16
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.16
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.16
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx3090-24gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX3090 24Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.1
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.1
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.1
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx3090ti-24gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX3090TI 24Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.25
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.25
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.25
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx4000ada-20gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX4000ADA 20Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.35
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.35
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.35
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx4060-8gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX4060 8Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.03
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.03
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.03
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx4070tisuper-16gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX4070TISUPER 16Gi pcie",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.16
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.16
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.16
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx4080-16gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX4080 16Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.15
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.15
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.15
+        }
+      ]
+    },
+    {
+      "id": "shadeform-rtx4090-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "RTX4090",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (boostrun). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.49
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.49
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.49
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx4090-24gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX4090 24Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.34
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.34
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.34
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-rtx4090-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "RTX4090 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.72
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.72
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.72
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-rtx4090-pcie-bare-metal-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "RTX4090 PCIe Bare Metal",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.588
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.588
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.588
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx5000-16gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX5000 16Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.26
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.26
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.26
+        }
+      ]
+    },
+    {
+      "id": "akash-rtx5090-32gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "RTX5090 32Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.58
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.58
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.58
+        }
+      ]
+    },
+    {
+      "id": "shadeform-rtx6000-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "RTX6000",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (lambdalabs). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.69
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.69
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.69
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-rtx6000-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "RTX6000 PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.828
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.828
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.828
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-rtx6000ada-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "RTX6000ADA PCIe",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.0894
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.0894
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.0894
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-rtxpro6000-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "RTXPRO6000 PCIe",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.8711
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.8711
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.8711
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-rtxpro6000-pcie-spot",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "RTXPRO6000 PCIe",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-es). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 1.9035
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 1.9035
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 1.9035
+        }
+      ]
+    },
+    {
+      "id": "akash-t4-16gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "T4 16Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.11
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.11
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.11
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-tesla-p100-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "Tesla P100",
+      "billing_type": "on-demand",
+      "kind": "ESTIMATE",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0745
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-tesla-p40-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "Tesla P40",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:24+00:00",
+          "v": 0.0957
+        },
+        {
+          "t": "2026-12-01T08:43:41+00:00",
+          "v": 0.0957
+        },
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.1207
+        }
+      ]
+    },
+    {
+      "id": "vast-ai-tesla-t4-on-demand",
+      "source": "Vast.ai",
+      "gpu_model": "Tesla T4",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Vast.ai this run (Vast.ai). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:45:08+00:00",
+          "v": 0.137
+        }
+      ]
+    },
+    {
+      "id": "io-net-unofficial-tesla-t4-on-demand",
+      "source": "io.net (unofficial)",
+      "gpu_model": "Tesla T4",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from io.net (unofficial) this run (io.net). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.05
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.05
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.05
+        }
+      ]
+    },
+    {
+      "id": "verda-tesla-v100-on-demand",
+      "source": "Verda",
+      "gpu_model": "Tesla V100",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.268
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.268
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.268
+        }
+      ]
+    },
+    {
+      "id": "verda-tesla-v100-spot",
+      "source": "Verda",
+      "gpu_model": "Tesla V100",
+      "billing_type": "spot",
+      "kind": "FACT",
+      "note": "Lowest listed price from Verda this run (Verda). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.134
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.134
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.134
+        }
+      ]
+    },
+    {
+      "id": "shadeform-v100-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "V100",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (paperspace). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.34
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.34
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.34
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-v100-16g-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "V100 16G PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.808
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.808
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.808
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-v100-16g-sxm2-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "V100 16G SXM2",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (data-crunch). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.2363
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 0.2363
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.2363
+        }
+      ]
+    },
+    {
+      "id": "spheron-unofficial-v100-32g-pcie-on-demand",
+      "source": "Spheron (unofficial)",
+      "gpu_model": "V100 32G PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Spheron (unofficial) this run (spheron-ms). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.808
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.808
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.808
+        }
+      ]
+    },
+    {
+      "id": "akash-v100-32gi-pcie-on-demand",
+      "source": "Akash",
+      "gpu_model": "V100 32Gi PCIe",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.2
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.2
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.2
+        }
+      ]
+    },
+    {
+      "id": "akash-v100-32gi-sxm2-on-demand",
+      "source": "Akash",
+      "gpu_model": "V100 32Gi SXM2",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Akash this run (Akash). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 0.21
+        },
+        {
+          "t": "2026-12-01T08:43:36+00:00",
+          "v": 0.21
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 0.21
+        }
+      ]
+    },
+    {
+      "id": "shadeform-v100-32g-on-demand",
+      "source": "Shadeform",
+      "gpu_model": "V100_32G",
+      "billing_type": "on-demand",
+      "kind": "FACT",
+      "note": "Lowest listed price from Shadeform this run (paperspace). Not an average across sources.",
+      "points": [
+        {
+          "t": "2026-12-01T08:41:20+00:00",
+          "v": 2.34
+        },
+        {
+          "t": "2026-12-01T08:43:37+00:00",
+          "v": 2.34
+        },
+        {
+          "t": "2026-12-01T08:45:04+00:00",
+          "v": 2.34
+        }
+      ]
+    }
+  ]
+}

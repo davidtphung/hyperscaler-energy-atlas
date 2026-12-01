@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: gpu-monitor-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./public/data/idle-compute:/app/public/data/idle-compute
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  pipeline:
+    build: .
+    container_name: gpu-monitor-pipeline
+    command: >
+      sh -c "while true; do
+        echo 'Running pipeline...';
+        python -m monitor.pipeline;
+        echo 'Pipeline completed. Sleeping for 1 hour...';
+        sleep 3600;
+      done"
+    volumes:
+      - ./data:/app/data
+      - ./public/data/idle-compute:/app/public/data/idle-compute
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    depends_on:
+      - api
+
+volumes:
+  data:
+  public:

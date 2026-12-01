@@ -247,6 +247,10 @@ export default function TopBar({ page, onPageChange, query, onQuery, ranked, ext
           <div className="nav-group" role="group" aria-label="Compute Market">
             <NavTab id="compute" label="Compute Market" page={page} onPageChange={onPageChange} />
           </div>
+          <span className="nav-sep" aria-hidden="true" />
+          <div className="nav-group" role="group" aria-label="Idle Compute">
+            <NavTab id="idle-compute" label="Idle Compute" page={page} onPageChange={onPageChange} />
+          </div>
         </div>
 
         <span className="nav-sep nav-sep--meta" aria-hidden="true" />

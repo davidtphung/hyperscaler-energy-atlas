@@ -1,0 +1,73 @@
+name: Idle compute data
+
+# Runs every hour at minute 05, plus manual trigger
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Also deploy gh-pages after this data run"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: idle-compute-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "monitor/requirements.txt"
+
+      - name: Install Python dependencies
+        run: pip install -r monitor/requirements.txt
+
+      - name: Run pipeline
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SHADEFORM_API_KEY: ${{ secrets.SHADEFORM_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -m monitor.pipeline
+
+      - name: Commit data files when they change
+        run: |
+          git add public/data/idle-compute
+          if git diff --cached --quiet; then
+            echo "Data matches the committed files. No commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update idle compute data"
+          git push
+
+  deploy:
+    needs: fetch
+    if: ${{ vars.DEPLOY_ON_DATA == 'true' || (github.event_name == 'workflow_dispatch' && inputs.deploy) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Deploy dist to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npx gh-pages -d dist -b gh-pages -u "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"

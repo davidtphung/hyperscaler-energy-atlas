@@ -15,6 +15,7 @@ Built by [David T Phung](https://x.com/davidtphung).
 - **Filter** by buyer, technology, status, and category, with live counts.
 - **Search** projects, buyers, and places.
 - **Select** any site for a detail panel with capacity, status, counterparty, announcement date, and a link to the primary source.
+- **Idle Compute** (`/idle-compute`) reads public GPU rental and token APIs into `public/data/idle-compute/`. Prices stay in dollars. They are not converted to megawatts and they are not written into commitment rows. See `monitor/README.md`.
 
 ## Data
 
