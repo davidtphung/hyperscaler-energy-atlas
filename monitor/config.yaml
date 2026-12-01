@@ -1,0 +1,52 @@
+# GPU Idle Compute Monitor Configuration
+
+# Idle capacity proxy weights (must sum to 1.0)
+idle_proxy_weights:
+  availability: 0.30     # in_stock / listings_count percentile vs 30-day history
+  price_softness: 0.25   # current vs 7-day median (lower = more slack)
+  price_momentum: 0.20   # 24h price change
+  marketplace_slack: 0.15 # offered vs rented (Vast.ai when available)
+  demand_pressure: 0.10  # inverse of token-sales trend
+
+# Confidence thresholds
+confidence:
+  min_sources: 2         # Low confidence when fewer sources
+  stale_hours: 3         # Flag as stale after this many hours
+  min_history_days: 7    # Need this much history for reliable proxy
+
+# Alert thresholds
+alerts:
+  price_change_pct: 10   # Alert on >10% price change in 1h
+  proxy_jump: 20         # Alert on >20 point proxy score change
+  source_stale_hours: 3  # Alert when source hasn't updated
+
+# Rate limiting (requests per minute)
+rate_limits:
+  rentgpu: 30
+  vast: 20
+  gpus_io: 10
+  getdeploying: 10
+  flopper: 10
+  freeinference: 60
+  huggingface: 30
+
+# Retry policy
+retry:
+  max_attempts: 4
+  backoff_base: 2        # Exponential backoff: 2^n seconds
+  timeout_seconds: 30
+
+# Currency conversion
+currency:
+  default_target: USD
+  fallback_rates:        # Static fallbacks when API unavailable
+    EUR: 1.08
+    GBP: 1.26
+    CAD: 0.73
+    AUD: 0.65
+
+# Quality thresholds
+quality:
+  max_null_rate: 0.30    # Warn if >30% nulls in key fields
+  outlier_iqr_multiplier: 3.0
+  max_duplicate_rate: 0.05

@@ -9,6 +9,7 @@ export const PAGES = [
   "portfolio",
   "signals",
   "compute",
+  "idle-compute",
   "about",
 ] as const;
 
@@ -32,6 +33,7 @@ export const TAB_ROUTES: readonly TabRoute[] = [
   { page: "portfolio", slug: "analysis", label: "Analysis" },
   { page: "signals", slug: "signals", label: "Signals" },
   { page: "compute", slug: "compute-market", label: "Compute Market" },
+  { page: "idle-compute", slug: "idle-compute", label: "Idle Compute" },
   { page: "about", slug: "about", label: "About" },
 ];
 
