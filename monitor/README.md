@@ -88,8 +88,16 @@ Test suites included:
 - `monitor/tests/test_connectors.py` - unit tests for all 13 connector parsers + Cloudflare HTML detection + `key_not_set` + unofficial/no-MW guards
 - `monitor/tests/test_schema.py` - Pydantic validation and deduplication key tests
 - `monitor/tests/test_idle_proxy.py` - proxy score formula, bounds, and confidence decay tests
+- `monitor/tests/test_calculator.py` and `scripts/check-idle-calculator.ts` - decomposed output + input Rent vs Revenue calculator tests
+- `monitor/tests/test_quality_gate.py` - per-GPU sane price bounds publish abort, >80% source count drop degradation, and RunPod/Shadeform/Spheron/rentgpu accuracy guards
 - `monitor/tests/test_backtest.py` - Pearson r, Spearman rho, and causal FreeInference alignment tests
 - `monitor/tests/test_pipeline.py` - full end-to-end pipeline smoke test verifying static JSON and Parquet output
+
+## Data-Quality Gate
+
+Before publishing to `public/data/idle-compute/`, `monitor/lib/quality_gate.py` enforces two mandatory checks:
+- **Per-GPU-class sane price bounds:** every priced quote and index value must sit within class bounds (for example H100 $0.60-$15.00, B300 $2.50-$35.00, GB300 $2.50-$40.00, MI300X $0.80-$15.00, RTX 4090 $0.10-$4.00). Any out-of-bounds price raises `DataQualityGateError` and aborts publish without overwriting the previous good snapshot.
+- **>80% record count drop guard:** if a live source with >=5 records in the previous `health.json` drops by more than 80%, the source is marked `degraded` and its rows are excluded from publication instead of publishing truncated junk.
 
 ## Outputs
 

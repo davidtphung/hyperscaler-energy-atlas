@@ -52,10 +52,17 @@ class SpheronConnector(BaseConnector):
             gpu_name = str(
                 group.get("displayName") or group.get("gpuType") or group.get("gpuModel") or ""
             ).strip()
-            if not gpu_name:
+            if not gpu_name or "CPU" in gpu_name.upper():
                 continue
 
-            offers = group.get("offers") or []
+            offers = [
+                o
+                for o in (group.get("offers") or [])
+                if int(o.get("gpuCount") or 0) >= 1
+            ]
+            if not offers:
+                continue
+
             gpu_summaries.append(
                 {
                     "gpu_model": gpu_name,
@@ -70,7 +77,9 @@ class SpheronConnector(BaseConnector):
                 provider = str(offer.get("provider") or "").strip()
                 if not provider:
                     continue
-                gpu_count = max(1, int(offer.get("gpuCount") or 1))
+                gpu_count = int(offer.get("gpuCount") or 0)
+                if gpu_count < 1:
+                    continue
                 price_raw = offer.get("price")
                 spot_raw = offer.get("spot_price")
                 clusters = offer.get("clusters") or []

@@ -88,11 +88,15 @@ class ShadeformConnector(BaseConnector):
             cloud = inst.get("cloud")
             cfg = inst.get("configuration") or {}
             gpu_type = inst.get("gpu_type") or cfg.get("gpu_type")
-            num_gpus = int(inst.get("num_gpus") or cfg.get("num_gpus") or 1)
+            raw_num_gpus = inst.get("num_gpus")
+            if raw_num_gpus is None:
+                raw_num_gpus = cfg.get("num_gpus")
+            num_gpus = int(raw_num_gpus) if raw_num_gpus is not None else 0
             hourly_cents = inst.get("hourly_price")
             availability = inst.get("availability") or []
 
-            if not cloud or not gpu_type or num_gpus < 1:
+            # Exclude CPU-only instances (num_gpus == 0 or gpu_type == 'CPU')
+            if not cloud or not gpu_type or num_gpus < 1 or str(gpu_type).strip().upper() == "CPU":
                 continue
 
             price_per_gpu: Optional[Decimal] = None

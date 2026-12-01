@@ -242,9 +242,16 @@ class DataQualityReport(BaseModel):
     outlier_count: int = Field(ge=0, description="Price outliers detected (IQR)")
     duplicate_count: int = Field(ge=0, description="Duplicate quotes collapsed")
 
-    # Freshness
+    # Freshness and quality gate
     stale_sources: list[str] = Field(
         default_factory=list, description="Sources failing or stale (>3h)"
+    )
+    degraded_sources: list[str] = Field(
+        default_factory=list,
+        description="Sources marked degraded after >80% record count drop vs prior run",
+    )
+    quality_gate_passed: bool = Field(
+        True, description="True when per-GPU price bounds and drop checks passed"
     )
 
     # Back-test correlation (FreeInference telemetry overlap)
@@ -264,7 +271,7 @@ class SourceMetadata(BaseModel):
     unofficial: bool = Field(False)
     status: str = Field(
         "pending",
-        description="'ok' | 'key_not_set' | 'unavailable' | 'secondary_skipped' | 'pending'",
+        description="'ok' | 'degraded' | 'key_not_set' | 'unavailable' | 'secondary_skipped' | 'pending'",
     )
     http_status: Optional[int] = Field(None)
     records_count: int = Field(0, ge=0)

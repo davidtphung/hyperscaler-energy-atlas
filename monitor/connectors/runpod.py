@@ -94,19 +94,21 @@ class RunPodConnector(BaseConnector):
                 else None
             )
 
-            secure_price = _positive_decimal(item.get("securePrice"))
-            community_price = _positive_decimal(item.get("communityPrice"))
+            secure_cloud = bool(item.get("secureCloud"))
+            community_cloud = bool(item.get("communityCloud"))
+
+            secure_price = _positive_decimal(item.get("securePrice")) if secure_cloud else None
+            community_price = (
+                _positive_decimal(item.get("communityPrice")) if community_cloud else None
+            )
             uninterruptable = _positive_decimal(lowest.get("uninterruptablePrice"))
             spot_bid = _positive_decimal(lowest.get("minimumBidPrice"))
 
-            # Prefer explicit securePrice; fall back to lowestPrice.uninterruptablePrice
-            effective_secure = secure_price or (
-                uninterruptable if item.get("secureCloud") else None
-            )
+            # Never emit a price for a cloud tier whose availability boolean is False
+            # (RunPod GraphQL returns placeholder 0.5 values on disabled tiers).
+            effective_secure = secure_price or (uninterruptable if secure_cloud else None)
             effective_community = community_price or (
-                uninterruptable
-                if (not item.get("secureCloud") and item.get("communityCloud"))
-                else None
+                uninterruptable if (community_cloud and not secure_cloud) else None
             )
 
             stock_summary.append(

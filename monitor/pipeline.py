@@ -50,6 +50,13 @@ from monitor.connectors import (
 )
 from monitor.lib.backtest import run_freeinference_backtest
 from monitor.lib.idle_proxy import IdleProxyCalculator
+from monitor.lib.quality_gate import (
+    DataQualityGateError,
+    QualityGateReport,
+    canonical_chip,
+    evaluate_quality_gate,
+    load_prior_source_counts,
+)
 from monitor.lib.schema import (
     DataGap,
     DataQualityReport,
@@ -87,38 +94,6 @@ CHIP_FAMILIES = [
     "RTX 5090",
     "RTX 4090",
 ]
-
-
-def canonical_chip(gpu_model: str) -> str:
-    """Map raw GPU model string to a canonical chip family without mutating raw labels."""
-    upper = " ".join(gpu_model.upper().replace("_", " ").replace("-", " ").split())
-    if "GB300" in upper:
-        return "GB300"
-    if "GB200" in upper:
-        return "GB200"
-    if "B300" in upper:
-        return "B300"
-    if "B200" in upper:
-        return "B200"
-    if "GH200" in upper:
-        return "GH200"
-    if "H200" in upper:
-        return "H200"
-    if "H100" in upper:
-        return "H100"
-    if "A100" in upper:
-        return "A100"
-    if "L40S" in upper:
-        return "L40S"
-    if "MI300" in upper:
-        return "MI300X"
-    if "PRO 6000" in upper or "PRO6000" in upper:
-        return "RTX PRO 6000"
-    if "5090" in upper:
-        return "RTX 5090"
-    if "4090" in upper:
-        return "RTX 4090"
-    return "Other"
 
 
 def _median(values: list[float]) -> float:
@@ -250,7 +225,18 @@ class Pipeline:
             )
             sources_status.extend(get_audited_non_live_sources(openrouter_key_set))
 
-            # Step 2: Persist to DuckDB + daily Parquet snapshot
+            # Step 1.5: Enforce data-quality gate BEFORE storage publish
+            # - >80% count drop vs previous health.json marks that source degraded and excludes its rows
+            # - Any out-of-bounds price per GPU class raises DataQualityGateError and aborts publish
+            prior_counts = load_prior_source_counts(self.output_dir / "health.json")
+            all_quotes, all_indices, gate_report = evaluate_quality_gate(
+                quotes=all_quotes,
+                indices=all_indices,
+                sources_status=sources_status,
+                prior_counts=prior_counts,
+            )
+
+            # Step 2: Persist validated records to DuckDB + daily Parquet snapshot
             duplicate_count = self.storage.upsert_quotes(all_quotes)
             self.storage.upsert_indices(all_indices)
             self.storage.upsert_demand_signals(all_signals)
@@ -289,6 +275,7 @@ class Pipeline:
                 duplicate_count=duplicate_count,
                 sources_status=sources_status,
                 backtest=backtest,
+                gate_report=gate_report,
             )
 
             # Step 6: Build separate per-source price series (never averaged across sources)
@@ -307,6 +294,7 @@ class Pipeline:
                 results_by_name=results_by_name,
                 price_series=price_series,
                 backtest=backtest,
+                gate_report=gate_report,
             )
 
             completed_at = datetime.now(timezone.utc).replace(microsecond=0)
@@ -731,6 +719,7 @@ class Pipeline:
         duplicate_count: int,
         sources_status: list[SourceMetadata],
         backtest: dict[str, Any],
+        gate_report: QualityGateReport,
     ) -> DataQualityReport:
         total = len(quotes)
         stale = [
@@ -753,6 +742,8 @@ class Pipeline:
                 outlier_count=0,
                 duplicate_count=duplicate_count,
                 stale_sources=stale,
+                degraded_sources=gate_report.degraded_sources,
+                quality_gate_passed=gate_report.passed,
                 proxy_utilization_correlation=corr,
             )
 
@@ -777,6 +768,8 @@ class Pipeline:
             outlier_count=_count_iqr_outliers(quotes, iqr_mult),
             duplicate_count=duplicate_count,
             stale_sources=stale,
+            degraded_sources=gate_report.degraded_sources,
+            quality_gate_passed=gate_report.passed,
             proxy_utilization_correlation=corr,
         )
 
@@ -789,6 +782,7 @@ class Pipeline:
         results_by_name: dict[str, FetchResult],
         price_series: list[dict[str, Any]],
         backtest: dict[str, Any],
+        gate_report: QualityGateReport,
     ) -> dict[str, Any]:
         """Publish static JSON files under public/data/idle-compute/."""
         logger.info(f"Publishing static JSON files to {self.output_dir}...")
@@ -888,32 +882,54 @@ class Pipeline:
             ],
             "throughput_presets": [
                 {
+                    "id": "gb300-peak",
+                    "label": "GB300 NVL72 DeepSeek R1 peak batch (2,035.7 out / 18,321 total tok/s/GPU)",
+                    "output_tok_s_per_gpu": 2035.67,
+                    "total_tok_s_per_gpu": 18321,
+                    "basis": "inferencex_total_split_8_to_1",
+                    "source": "SemiAnalysis InferenceX (run 2026-06-17, 8k in / 1k out, per GPU)",
+                    "url": "https://inferencex.semianalysis.com/run/deepseek-r1-on-gb300-nvl72",
+                    "evidence": "FACT",
+                },
+                {
                     "id": "gb300-50tps",
-                    "label": "GB300 NVL72 DeepSeek R1 at 50 tok/s per user",
-                    "tokens_per_sec_per_gpu": 6079,
-                    "source": "SemiAnalysis InferenceX (8k in / 1k out, no prefix cache)",
+                    "label": "GB300 NVL72 DeepSeek R1 at 50 tok/s/user (675.4 out / 6,079 total tok/s/GPU)",
+                    "output_tok_s_per_gpu": 675.44,
+                    "total_tok_s_per_gpu": 6079,
+                    "basis": "inferencex_total_split_8_to_1",
+                    "source": "SemiAnalysis InferenceX (run 2026-06-17, 8k in / 1k out, per GPU)",
+                    "url": "https://inferencex.semianalysis.com/run/deepseek-r1-on-gb300-nvl72",
                     "evidence": "FACT",
                 },
                 {
                     "id": "gb300-75tps",
-                    "label": "GB300 NVL72 DeepSeek R1 at 75 tok/s per user",
-                    "tokens_per_sec_per_gpu": 5129,
-                    "source": "SemiAnalysis InferenceX (8k in / 1k out, no prefix cache)",
+                    "label": "GB300 NVL72 DeepSeek R1 at 75 tok/s/user (569.9 out / 5,129 total tok/s/GPU)",
+                    "output_tok_s_per_gpu": 569.89,
+                    "total_tok_s_per_gpu": 5129,
+                    "basis": "inferencex_total_split_8_to_1",
+                    "source": "SemiAnalysis InferenceX (run 2026-06-17, 8k in / 1k out, per GPU)",
+                    "url": "https://inferencex.semianalysis.com/run/deepseek-r1-on-gb300-nvl72",
                     "evidence": "FACT",
                 },
                 {
                     "id": "gb300-100tps",
-                    "label": "GB300 NVL72 DeepSeek R1 at 100 tok/s per user",
-                    "tokens_per_sec_per_gpu": 1576,
-                    "source": "SemiAnalysis InferenceX (8k in / 1k out, no prefix cache)",
+                    "label": "GB300 NVL72 DeepSeek R1 at 100 tok/s/user (175.1 out / 1,576 total tok/s/GPU)",
+                    "output_tok_s_per_gpu": 175.11,
+                    "total_tok_s_per_gpu": 1576,
+                    "basis": "inferencex_total_split_8_to_1",
+                    "source": "SemiAnalysis InferenceX (run 2026-06-17, 8k in / 1k out, per GPU)",
+                    "url": "https://inferencex.semianalysis.com/run/deepseek-r1-on-gb300-nvl72",
                     "evidence": "FACT",
                 },
                 {
-                    "id": "gb300-peak",
-                    "label": "GB300 NVL72 DeepSeek R1 peak batch (slow per-user)",
-                    "tokens_per_sec_per_gpu": 18321,
-                    "source": "SemiAnalysis InferenceX (8k in / 1k out, no prefix cache)",
-                    "evidence": "FACT",
+                    "id": "gb300-6079-output-only",
+                    "label": "Sensitivity: 6,079 output tok/s/GPU (if decode-only; 54,711 total at 8:1)",
+                    "output_tok_s_per_gpu": 6079,
+                    "total_tok_s_per_gpu": 54711,
+                    "basis": "output_only_sensitivity",
+                    "source": "Sensitivity check treating 6,079 as pure decode tok/s/GPU (3x above InferenceX peak total)",
+                    "url": "https://inferencex.semianalysis.com/run/deepseek-r1-on-gb300-nvl72",
+                    "evidence": "ESTIMATE",
                 },
             ],
             "model_presets": or_extra.get("calculator_models", []),
@@ -1035,6 +1051,7 @@ class Pipeline:
             "freeinference_backtest": backtest,
             "sources_status": [s.model_dump(mode="json") for s in sources_status],
             "data_quality": quality_report.model_dump(mode="json"),
+            "quality_gate": gate_report.to_dict(),
         }
 
         _atomic_write_json(self.output_dir / "latest.json", latest)

@@ -172,6 +172,8 @@ class VastAIConnector(BaseConnector):
             for gpu_model in self.GPU_MODELS:
                 query = {
                     "rentable": {"eq": True},
+                    "gpu_frac": {"eq": 1},
+                    "verified": {"eq": True},
                     "type": "ondemand",
                     "gpu_name": {"eq": gpu_model},
                     "order": [["dph_total", "asc"]],
@@ -219,8 +221,9 @@ class VastAIConnector(BaseConnector):
             self.metadata.last_error = None
             self.metadata.records_count = len(quotes)
             self.metadata.note = (
-                f"{len(quotes)} GPU models priced ({sum(s['gpus_available'] for s in summaries)} "
-                f"rentable GPUs sampled across {len(country_totals)} countries)."
+                f"{len(quotes)} GPU models priced on whole-GPU verified hosts "
+                f"({sum(s['gpus_available'] for s in summaries)} rentable GPUs sampled "
+                f"across {len(country_totals)} countries)."
             )
             logger.info(f"Vast.ai: fetched {len(quotes)} GPU quotes, {len(gaps)} gaps")
             return FetchResult(
