@@ -1,610 +1,1154 @@
 import { useEffect, useMemo, useState } from "react";
-import { pathForPage } from "../lib/routes";
+import { publicDataUrl } from "../lib/computeMarket";
+import {
+  calcRentVsRevenue,
+  formatCompactCount,
+  formatMtok,
+  formatPacificDatePT,
+  formatPacificPT,
+  formatUsd,
+  type IdleComputeData,
+} from "../lib/idleCompute";
+import { BreakevenChart, IDLE_RANGES, IdlePriceChart, type IdleRange } from "./IdleComputeCharts";
 
-type Row = {
-  source: string;
-  unofficial?: boolean;
-  provider: string;
-  gpu_model: string;
-  gpu_count?: number;
-  city?: string | null;
-  country?: string | null;
-  region?: string | null;
-  billing_type?: string;
-  price_per_gpu_hour_usd?: number | null;
-  price_label?: string | null;
-  price_note?: string | null;
-  in_stock?: boolean | null;
-  listings_count?: number | null;
-  available_count?: number | null;
-  total_count?: number | null;
-  stock_status?: string | null;
-  observed_at?: string;
-};
+const CHIP_ORDER = [
+  "All",
+  "GB300",
+  "B300",
+  "B200",
+  "H200",
+  "H100",
+  "A100",
+  "L40S",
+  "RTX 5090",
+  "RTX 4090",
+];
 
-type Summary = {
-  source: string;
-  gpu_model: string;
-  available: number | null;
-  total: number | null;
-  unit: string;
-  stock_status?: string | null;
-  unofficial?: boolean;
-  kind?: string;
-};
+const CHART_CHIPS = ["H100", "H200", "B200", "B300", "GB300", "A100", "L40S", "RTX 4090"];
 
-type Series = {
-  id: string;
-  source: string;
-  gpu_model: string;
-  billing_type?: string;
-  kind?: string;
-  note?: string;
-  points: Array<{ t: string; v: number }>;
-};
-
-type SourceRow = {
-  source: string;
-  url: string;
-  method: string;
-  cadence: string;
-  tos_status: string;
-  unofficial: boolean;
-  ok: boolean;
-  http_status: number | null;
-  error: string | null;
-  evidence: string | null;
-  records: number;
-  freshness: string;
-  fetched_at: string;
-};
-
-type IdleData = {
-  fetched_at: string;
-  quotes: Row[];
-  summaries: Summary[];
-  proxy_scores: Array<{
-    provider: string;
-    gpu_model: string;
-    score: number;
-    confidence: number;
-    explanation: string | null;
-    kind: string;
-  }>;
-  price_series: Series[];
-  model_drops: {
-    openrouter: Array<{ id: string; name?: string; created?: number; prompt_per_token?: number | null; completion_per_token?: number | null; kind?: string }>;
-    huggingface: Array<{ id: string; created_at?: string; downloads?: number; likes?: number; kind?: string }>;
-  };
-  token_prices: Array<{ id: string; name?: string; prompt_per_token?: number | null; completion_per_token?: number | null; kind?: string }>;
-  endpoints: Array<{
-    model_id: string;
-    provider_name: string;
-    tag?: string | null;
-    country_codes: string[];
-    quantization?: string | null;
-    place_note?: string;
-  }>;
-  where_note?: string;
-  tiers: Array<{ provider: string; models_served: number; share_of_queried_models: number | null; note?: string; kind?: string }>;
-  single_provider_models: Array<{ model_id: string; provider: string; note?: string; kind?: string }>;
-  price_spreads: Array<{
-    model_id: string;
-    cheapest_provider: string;
-    cheapest_prompt_usd_per_million: number;
-    median_prompt_usd_per_million: number;
-    spread_usd_per_million: number;
-    provider_count: number;
-    kind?: string;
-    note?: string;
-  }>;
-  uptime: Array<{
-    model_id: string;
-    provider: string;
-    country_codes: string[];
-    uptime_last_5m: number | null;
-    uptime_last_30m: number | null;
-    uptime_last_1d: number | null;
-    kind?: string;
-  }>;
-  queried_model_count?: number;
-  indices: Array<{ gpu_model: string; index_value: number; date: string; kind?: string; note?: string }>;
-  campuses: Array<{
-    epoch_name: string;
-    hypergrid_id: string;
-    owner: Array<{ name: string; confidence: string | null }>;
-    users: Array<{ name: string; confidence: string | null }>;
-    country?: string | null;
-    address?: string | null;
-    note?: string;
-    kind?: string;
-  }>;
-  token_demand: { status: string; http_status?: number | null; message?: string; rows?: Array<{ model?: string; tokens?: number | null; date?: string | null }>; kind?: string };
-  google_token_points: Array<{ period: string; tokens_per_minute_billions: number; kind: string; note: string; url: string }>;
-  calculator: {
-    throughput: Array<{ id: string; label: string; tokens_per_s: number; kind: string; source: string; url: string }>;
-    blend: string;
-    rents: Array<{ source: string; gpu_model: string; billing_type: string; price_per_gpu_hour_usd: number; kind: string; instance_type?: string }>;
-  };
-  backtest: { status: string; reason?: string | null; evidence?: string | null; correlation?: number | null; kind?: string };
-  sources: SourceRow[];
-  limitations: string[];
-};
-
-const CHIPS = ["GB300", "B300", "B200", "H200", "H100", "A100", "L40S", "Other"];
-const COLORS = ["#d6ef6a", "#7fc4ec", "#ffb4a8", "#e7c26a", "#c4b5fd", "#86efac", "#f9a8d4", "#93c5fd", "#fde68a", "#a5b4fc"];
-
-function formatPacific(value?: string | number | null): string {
-  if (value == null || value === "") return "time unavailable";
-  const numeric = typeof value === "number" ? value : Number.NaN;
-  const date = typeof value === "number"
-    ? new Date(numeric < 10_000_000_000 ? numeric * 1000 : numeric)
-    : new Date(value);
-  if (Number.isNaN(date.getTime())) return String(value);
-  const formatted = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Los_Angeles",
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
-  }).format(date);
-  return `${formatted} PT`;
-}
-
-function chipOf(gpu: string): string {
-  const name = gpu.toUpperCase();
-  for (const chip of CHIPS) {
-    if (chip !== "Other" && name.includes(chip)) return chip;
-  }
-  return "Other";
-}
-
-function money(value?: number | null): string {
-  if (value == null || Number.isNaN(value)) return "not listed";
-  return `$${value.toFixed(2)}`;
-}
-
-function perMillion(value?: number | null): string {
-  if (value == null) return "not listed";
-  return `$${(value * 1_000_000).toFixed(3)}`;
-}
-
-function pct(value?: number | null): string {
-  if (value == null || Number.isNaN(value)) return "not listed";
-  return `${value.toFixed(1)}%`;
-}
-
-function Tag({ children }: { children: string }) {
-  return <span className="sig-tag">{children}</span>;
-}
-
-function blendPerToken(prompt: number, completion: number): number {
-  return (8 * prompt + completion) / 9;
-}
-
-function revenueAt(tokensPerS: number, prompt: number, completion: number, utilization: number): number {
-  return tokensPerS * 3600 * blendPerToken(prompt, completion) * utilization;
-}
+const SECTIONS: Array<{ id: string; label: string }> = [
+  { id: "ic-proxy", label: "Idle Proxy" },
+  { id: "ic-availability", label: "Availability" },
+  { id: "ic-prices", label: "Price Trends" },
+  { id: "ic-calc", label: "Rent vs Revenue" },
+  { id: "ic-demand", label: "Token Demand" },
+  { id: "ic-drops", label: "Model Drops" },
+  { id: "ic-where", label: "Where Models Run" },
+  { id: "ic-epoch", label: "Epoch Campuses" },
+  { id: "ic-tiers", label: "Provider Tiers" },
+  { id: "ic-single", label: "Single-Provider" },
+  { id: "ic-spread", label: "Price Spread" },
+  { id: "ic-uptime", label: "Uptime Board" },
+  { id: "ic-backtest", label: "Back-Test" },
+  { id: "ic-sources", label: "Sources" },
+  { id: "ic-limits", label: "Limitations" },
+];
 
 export default function IdleComputeView() {
-  const [data, setData] = useState<IdleData | null>(null);
+  const [data, setData] = useState<IdleComputeData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [chip, setChip] = useState("H100");
-  const [moreCities, setMoreCities] = useState(false);
-  const [moreProxy, setMoreProxy] = useState(false);
-  const [rentIndex, setRentIndex] = useState(0);
-  const [modelIndex, setModelIndex] = useState(0);
-  const [speedId, setSpeedId] = useState("50");
-  const [utilization, setUtilization] = useState(50);
+
+  // Filters
+  const [proxyChip, setProxyChip] = useState("All");
+  const [availChip, setAvailChip] = useState("All");
+  const [availSource, setAvailSource] = useState("All");
+  const [cityOnly, setCityOnly] = useState(false);
+  const [availLimit, setAvailLimit] = useState(40);
+  const [chartChip, setChartChip] = useState("H100");
+  const [chartRange, setChartRange] = useState<IdleRange>("90D");
+  const [dropsTab, setDropsTab] = useState<"openrouter" | "hf_trending" | "hf_recent">("openrouter");
+  const [whereQuery, setWhereQuery] = useState("");
+  const [whereLimit, setWhereLimit] = useState(30);
+  const [uptimeLimit, setUptimeLimit] = useState(25);
+
+  // Rent vs Revenue calculator state
+  // Default: Verda GB300 $15.01/hr (FACT), InferenceX Peak GB300 DeepSeek R1
+  // 2,035.67 output tok/s/GPU (from 18,321 total tok/s/GPU on 8k in / 1k out, FACT),
+  // DeepSeek R1-0528 $0.50 in / $2.18 out per 1M (OpenRouter FACT).
+  const [rentUsd, setRentUsd] = useState(15.01);
+  const [rentSourceLabel, setRentSourceLabel] = useState("Verda pricing page");
+  const [outputTokPerSec, setOutputTokPerSec] = useState(2035.67);
+  const [throughputSourceLabel, setThroughputSourceLabel] = useState(
+    "SemiAnalysis InferenceX (run 2026-06-17, 8k in / 1k out, per GPU)",
+  );
+  const [promptPerMtok, setPromptPerMtok] = useState(0.5);
+  const [completionPerMtok, setCompletionPerMtok] = useState(2.18);
+  const [modelSourceLabel, setModelSourceLabel] = useState("OpenRouter /api/v1/models (DeepSeek R1 0528)");
+  const [ioRatio, setIoRatio] = useState(8);
+  const [utilPct, setUtilPct] = useState(50);
 
   useEffect(() => {
-    fetch("./data/idle-compute/latest.json")
+    let cancelled = false;
+    const url = publicDataUrl("data/idle-compute/latest.json");
+    fetch(url)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
-      .then((json: IdleData) => {
+      .then((json: IdleComputeData) => {
+        if (cancelled) return;
         setData(json);
-        const gb = (json.calculator?.rents || []).findIndex((rent) => rent.gpu_model === "GB300" && rent.billing_type === "on-demand");
-        if (gb >= 0) setRentIndex(gb);
-        const deepseek = (json.token_prices || []).findIndex((model) => model.id.includes("deepseek-r1") || model.id.includes("deepseek-v3.2"));
-        if (deepseek >= 0) setModelIndex(deepseek);
+        const gb300Preset = json.calculator_anchors?.rent_presets?.[0];
+        if (gb300Preset && gb300Preset.usd_per_gpu_hour > 0) {
+          setRentUsd(gb300Preset.usd_per_gpu_hour);
+          setRentSourceLabel(gb300Preset.source);
+        }
+        const r1 = json.calculator_anchors?.model_presets?.find((m) =>
+          m.id.includes("deepseek-r1"),
+        );
+        if (r1?.prompt_per_mtok != null && r1?.completion_per_mtok != null) {
+          setPromptPerMtok(r1.prompt_per_mtok);
+          setCompletionPerMtok(r1.completion_per_mtok);
+          setModelSourceLabel(`OpenRouter /api/v1/models (${r1.name})`);
+        }
         setLoading(false);
       })
-      .catch((err: Error) => {
-        setError(err.message);
+      .catch((err) => {
+        if (cancelled) return;
+        setError(err instanceof Error ? err.message : "Failed to load idle compute data");
         setLoading(false);
       });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const filtered = useMemo(() => {
-    if (!data) return { summaries: [], cities: [], proxies: [], series: [] };
-    const summaries = data.summaries.filter((row) => chipOf(row.gpu_model) === chip);
-    const cities = data.quotes.filter((row) => row.city && chipOf(row.gpu_model) === chip);
-    const proxies = data.proxy_scores.filter((row) => chipOf(row.gpu_model) === chip);
-    const series = data.price_series.filter((row) => chipOf(row.gpu_model) === chip);
-    return { summaries, cities, proxies, series };
-  }, [data, chip]);
+  const calc = useMemo(
+    () =>
+      calcRentVsRevenue({
+        rentPerGpuHour: rentUsd,
+        outputTokPerSec,
+        promptPerMtok,
+        completionPerMtok,
+        inputOutputRatio: ioRatio,
+        utilizationPct: utilPct,
+      }),
+    [rentUsd, outputTokPerSec, promptPerMtok, completionPerMtok, ioRatio, utilPct],
+  );
 
-  if (loading) return <div className="page page--idle"><p className="cm-status">Loading idle compute data.</p></div>;
-  if (error) return <div className="page page--idle"><p className="cm-status">Error loading data: {error}</p></div>;
-  if (!data) return <div className="page page--idle"><p className="cm-status">No data available.</p></div>;
+  const filteredProxies = useMemo(() => {
+    if (!data) return [];
+    return data.proxy_scores
+      .filter((p) => proxyChip === "All" || p.gpu_model === proxyChip)
+      .slice()
+      .sort((a, b) => a.gpu_model.localeCompare(b.gpu_model) || a.score - b.score);
+  }, [data, proxyChip]);
 
-  const cityRows = moreCities ? filtered.cities : filtered.cities.slice(0, 24);
-  const proxyRows = moreProxy ? filtered.proxies : filtered.proxies.slice(0, 12);
-  const atlasHref = (id: string) => {
-    const path = pathForPage("atlas", window.location.pathname);
-    const joiner = path.includes("?") ? "&" : "?";
-    return `${path}${joiner}row=${encodeURIComponent(id)}`;
-  };
+  const quoteSources = useMemo(() => {
+    if (!data) return ["All"];
+    const set = new Set<string>(data.quotes.map((q) => q.source));
+    return ["All", ...Array.from(set).sort()];
+  }, [data]);
+
+  const filteredQuotes = useMemo(() => {
+    if (!data) return [];
+    return data.quotes.filter((q) => {
+      if (availChip !== "All" && q.chip_family !== availChip) return false;
+      if (availSource !== "All" && q.source !== availSource) return false;
+      if (cityOnly && !q.city) return false;
+      return true;
+    });
+  }, [data, availChip, availSource, cityOnly]);
+
+  const activePriceSeries = useMemo(() => {
+    if (!data) return [];
+    return data.price_series.filter((s) => s.chip_family === chartChip);
+  }, [data, chartChip]);
+
+  const filteredWhere = useMemo(() => {
+    if (!data) return [];
+    const q = whereQuery.trim().toLowerCase();
+    if (!q) return data.where_models_run.endpoints;
+    return data.where_models_run.endpoints.filter((ep) =>
+      `${ep.model_id} ${ep.model_name} ${ep.provider_name} ${ep.tag ?? ""} ${ep.countries.join(" ")}`
+        .toLowerCase()
+        .includes(q),
+    );
+  }, [data, whereQuery]);
+
+  if (loading) {
+    return (
+      <div className="page page--idle">
+        <p className="cm-status">Loading idle compute snapshot.</p>
+      </div>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <div className="page page--idle">
+        <p className="cm-status">
+          Could not load published idle compute JSON: {error || "No data found."}
+        </p>
+      </div>
+    );
+  }
+
+  const liveSourcesOk = data.sources_status.filter((s) => s.status === "ok").length;
+  const totalSourcesCount = data.sources_status.length;
+  const shadeformFrontier = data.availability_summary.shadeform_by_gpu.filter((g) =>
+    ["B200", "B300", "H100", "H200", "A100"].includes(g.gpu_model.toUpperCase()),
+  );
+  const akashAvail = data.availability_summary.akash_overall;
+  const ionet = data.availability_summary.ionet_unofficial;
+  const datasets = data.token_demand.openrouter_datasets;
+  const bt = data.freeinference_backtest;
+  const degradedUptimeCount = data.uptime_board.filter(
+    (u) =>
+      (u.uptime_last_30m != null && u.uptime_last_30m < 99.9) ||
+      (u.uptime_last_1d != null && u.uptime_last_1d < 99.9),
+  ).length;
 
   return (
-    <div className="page page--idle">
+    <div className="page page--compute page--idle">
       <header className="page__head">
-        <p className="overview__eyebrow">GPU market transparency</p>
-        <h1 className="page__title">Idle Compute</h1>
+        <p className="overview__eyebrow">Inference economics and market slack</p>
+        <h1 className="page__title">Idle Compute Monitor</h1>
         <p className="page__lead">
-          Hourly readings of public GPU rental feeds and token prices. The idle score is an estimate. Nothing on this tab is a megawatt, and nothing here is written into the commitment rows.
+          Hourly public GPU availability, separate per-source price tracks, OpenRouter inference supply,
+          and an honest idle capacity proxy. Dollars never convert to MW.
         </p>
-        <p className="cm-note">
-          <Tag>FACT</Tag>
-          Last pipeline run {formatPacific(data.fetched_at)}. Times on this tab are Pacific Time.
+        <p className="ic-freshness">
+          <span className="sig-tag">FACT</span>
+          <span>
+            Last fetched: <strong>{formatPacificPT(data.fetched_at)}</strong>
+          </span>
+          <span className="ic-pill ic-pill--ok">{liveSourcesOk} live sources</span>
+          <span className="ic-pill">{data.quotes.length} quotes</span>
+          <span className="ic-pill">{data.proxy_scores.length} proxy scores</span>
         </p>
+        <details className="cm-about">
+          <summary>About labels and honesty constraint</summary>
+          <p className="cm-note">
+            <span className="sig-tag">ESTIMATE</span>
+            {data.honesty_note}
+          </p>
+          <p className="cm-note">
+            Labels used across this page: <span className="sig-tag">FACT</span> direct API reading or primary
+            publication with PT timestamp; <span className="sig-tag">ESTIMATE</span> derived proxy score,
+            revenue calculation, or correlation; <span className="sig-tag">CLAIM</span> unverified quote or
+            survey statement.
+          </p>
+        </details>
+
+        <nav className="cm-scrollchips ic-jumps" aria-label="Idle compute sections">
+          {SECTIONS.map((sec) => (
+            <a key={sec.id} className="cm-range ic-jump" href={`#${sec.id}`}>
+              {sec.label}
+            </a>
+          ))}
+        </nav>
       </header>
 
       <div className="cm-stack">
-        <div className="cm-scrollchips" role="tablist" aria-label="GPU family">
-          {CHIPS.map((item) => (
-            <button key={item} type="button" className="cm-range" aria-pressed={chip === item} onClick={() => { setChip(item); setMoreCities(false); setMoreProxy(false); }}>
-              {item}
-            </button>
-          ))}
-        </div>
+        {/* Top live summary strip */}
+        <section className="ic-kpi-grid" aria-label="Snapshot summary">
+          <article className="cm-kpi">
+            <p className="cm-kpi__unit">Live Connectors</p>
+            <p className="cm-kpi__value">
+              {liveSourcesOk} / {totalSourcesCount}
+            </p>
+            <p className="cm-kpi__time">
+              <span className="sig-tag">FACT</span> Pipeline run, {formatPacificPT(data.fetched_at)}
+            </p>
+          </article>
+          <article className="cm-kpi">
+            <p className="cm-kpi__unit">Akash Available / Total</p>
+            <p className="cm-kpi__value">
+              {akashAvail.available_gpus ?? "N/A"} / {akashAvail.total_gpus ?? "N/A"}
+            </p>
+            <p className="cm-kpi__time">
+              <span className="sig-tag">FACT</span> Akash Console API, {formatPacificPT(data.fetched_at)}
+            </p>
+          </article>
+          <article className="cm-kpi">
+            <p className="cm-kpi__unit">io.net Idle / Total</p>
+            <p className="cm-kpi__value">
+              {ionet.idle_gpus ?? "N/A"} / {ionet.total_gpus ?? "N/A"}
+            </p>
+            <p className="cm-kpi__time">
+              <span className="sig-tag">FACT</span> <span className="sig-tag ic-tag--unoff">UNOFFICIAL</span>{" "}
+              io.net explorer, {formatPacificPT(data.fetched_at)}
+            </p>
+          </article>
+          <article className="cm-kpi">
+            <p className="cm-kpi__unit">FreeInference Fleet Idle</p>
+            <p className="cm-kpi__value">
+              {bt.freeinference_fleet?.avg_idle_pct != null
+                ? `${bt.freeinference_fleet.avg_idle_pct.toFixed(1)}%`
+                : "N/A"}
+            </p>
+            <p className="cm-kpi__time">
+              <span className="sig-tag">FACT</span>{" "}
+              FreeInference OpenInfra ({bt.freeinference_fleet?.gpus_online ?? 0} GPUs),{" "}
+              {formatPacificPT(bt.freeinference_fleet?.generated_at_utc || data.fetched_at)}
+            </p>
+          </article>
+        </section>
 
-        <section className="cm-block" aria-labelledby="proxy-scores">
-          <h2 id="proxy-scores">Idle proxy</h2>
+        {/* 1. Idle Proxy Scores (ESTIMATE with confidence) */}
+        <section className="cm-block" id="ic-proxy" aria-labelledby="h-proxy">
+          <h2 id="h-proxy">Idle Capacity Proxy Scores</h2>
           <p className="cm-note">
-            <Tag>ESTIMATE</Tag>
-            0 means the signals we have look tight. 100 means they look slack. Missing signals lower the confidence. They are not filled in. The score uses the cheapest offer for that provider and GPU, not an average across sources.
+            <span className="sig-tag">ESTIMATE</span>
+            Proxy score from 0 (tight supply / sold out) to 100 (high observable slack), computed per source and
+            chip from availability ratios, RunPod stock status, same-source 7-day price softness, and 24-hour
+            momentum. Confidence (0 to 100%) drops when a source lacks multi-day history or multiple components.
           </p>
-          {proxyRows.length === 0 && <p className="cm-status">No proxy for {chip} in this run.</p>}
-          {proxyRows.length > 0 && (
-            <div className="idle-table-wrap">
-              <table className="idle-table">
-                <thead>
-                  <tr>
-                    <th>Provider</th>
-                    <th>GPU</th>
-                    <th>Score</th>
-                    <th>Confidence</th>
-                    <th>Why</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {proxyRows.map((row) => (
-                    <tr key={`${row.provider}-${row.gpu_model}`}>
-                      <td>{row.provider}</td>
-                      <td>{row.gpu_model}</td>
-                      <td className="idle-num">{row.score.toFixed(1)}</td>
-                      <td className="idle-num">{pct(row.confidence * 100)}</td>
-                      <td>{row.explanation}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+
+          <div className="cm-scrollchips" role="group" aria-label="Filter proxy scores by GPU">
+            {CHIP_ORDER.map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                className="cm-range"
+                aria-pressed={proxyChip === chip}
+                onClick={() => setProxyChip(chip)}
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+
+          <div className="cm-cards">
+            {filteredProxies.slice(0, 24).map((p) => (
+              <article className="cm-card" key={`${p.provider}-${p.gpu_model}`}>
+                <div className="ic-card-head">
+                  <span className="cm-card__label">{p.gpu_model}</span>
+                  <span className="sig-tag">ESTIMATE</span>
+                </div>
+                <h3 className="cm-card__q">
+                  {p.provider}
+                  {p.provider.toLowerCase().includes("unofficial") && (
+                    <span className="sig-tag ic-tag--unoff">UNOFFICIAL</span>
+                  )}
+                </h3>
+                <p className="cm-card__odds">
+                  {p.score.toFixed(1)}
+                  <span className="ic-score-denom"> / 100</span>
+                </p>
+                <div className="ic-meter" aria-hidden="true">
+                  <div className="ic-meter__fill" style={{ width: `${Math.max(2, Math.min(100, p.score))}%` }} />
+                </div>
+                <p className="cm-card__meta">
+                  Confidence: <strong>{Math.round(p.confidence * 100)}%</strong>
+                </p>
+                <p className="cm-card__meta">
+                  {p.components.availability != null && `Avail ${(p.components.availability * 100).toFixed(0)}%`}
+                  {p.components.price_softness != null && ` | Softness ${(p.components.price_softness * 100).toFixed(0)}%`}
+                  {p.components.price_momentum != null && ` | 24h Mom ${(p.components.price_momentum * 100).toFixed(0)}%`}
+                </p>
+                {p.explanation && <p className="cm-card__src">{p.explanation}</p>}
+                <p className="cm-card__src">
+                  Source: {p.provider} | Computed {formatPacificPT(p.computed_at)}
+                </p>
+              </article>
+            ))}
+          </div>
+          {filteredProxies.length === 0 && <p className="cm-status">No proxy scores match that chip filter.</p>}
+        </section>
+
+        {/* 2. Availability Table (FACT, city only where a source names one) */}
+        <section className="cm-block" id="ic-availability" aria-labelledby="h-avail">
+          <h2 id="h-avail">Live GPU Availability Table</h2>
+          <p className="cm-note">
+            <span className="sig-tag">FACT</span>
+            Direct availability and rental quotes as of {formatPacificPT(data.fetched_at)}. City is shown only
+            where a source explicitly names a city (Shadeform). Vast.ai, Akash, io.net, RunPod, Verda, and
+            Spheron do not report verified city-level data centers.
+          </p>
+
+          {/* Shadeform frontier region ratio strip */}
+          {shadeformFrontier.length > 0 && (
+            <div className="ic-chip-strip" aria-label="Shadeform region availability summary">
+              {shadeformFrontier.map((row) => (
+                <div className="ic-mini-card" key={row.gpu_model}>
+                  <span className="ic-mini-card__k">Shadeform {row.gpu_model}</span>
+                  <span className="ic-mini-card__v">
+                    {row.available_regions} / {row.total_regions} regions
+                  </span>
+                  <span className="ic-mini-card__sub">
+                    {row.lowest_price_usd != null ? `Lowest ${formatUsd(row.lowest_price_usd)}/hr` : "Sold out"}
+                  </span>
+                </div>
+              ))}
             </div>
           )}
-          {filtered.proxies.length > 12 && (
-            <button type="button" className="cm-more" onClick={() => setMoreProxy((open) => !open)}>
-              {moreProxy ? "Show fewer scores" : `Show all ${filtered.proxies.length} scores`}
+
+          <div className="ic-controls">
+            <label className="ic-field">
+              <span>Chip family</span>
+              <select
+                value={availChip}
+                onChange={(e) => {
+                  setAvailChip(e.target.value);
+                  setAvailLimit(40);
+                }}
+              >
+                {CHIP_ORDER.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="ic-field">
+              <span>Source</span>
+              <select
+                value={availSource}
+                onChange={(e) => {
+                  setAvailSource(e.target.value);
+                  setAvailLimit(40);
+                }}
+              >
+                {quoteSources.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="ic-check">
+              <input
+                type="checkbox"
+                checked={cityOnly}
+                onChange={(e) => {
+                  setCityOnly(e.target.checked);
+                  setAvailLimit(40);
+                }}
+              />
+              <span>City-named only (Shadeform)</span>
+            </label>
+          </div>
+
+          <p className="cm-status">
+            Showing {Math.min(availLimit, filteredQuotes.length)} of {filteredQuotes.length} matching rows.
+          </p>
+
+          <div className="sig-table-wrap">
+            <table className="sig-table">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Provider</th>
+                  <th>GPU</th>
+                  <th>Billing</th>
+                  <th>Stock / Count</th>
+                  <th>Price / GPU-hr</th>
+                  <th>City (named only)</th>
+                  <th>Observed (PT)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredQuotes.slice(0, availLimit).map((q, i) => (
+                  <tr key={`${q.source}-${q.provider}-${q.gpu_model}-${q.region ?? ""}-${q.billing_type}-${i}`}>
+                    <td>
+                      {q.source}
+                      {q.unofficial && <span className="sig-tag ic-tag--unoff">UNOFFICIAL</span>}
+                    </td>
+                    <td>{q.provider}</td>
+                    <td className="ic-mono">
+                      {q.gpu_model}
+                      {q.gpu_count > 1 ? ` (${q.gpu_count}x)` : ""}
+                    </td>
+                    <td>{q.billing_type}</td>
+                    <td className="ic-mono">
+                      {q.stock_status
+                        ? `Stock: ${q.stock_status}`
+                        : q.available_count != null && q.total_count != null
+                          ? `${q.available_count} / ${q.total_count}`
+                          : q.in_stock === true
+                            ? q.listings_count
+                              ? `In stock (${q.listings_count})`
+                              : "In stock"
+                            : q.in_stock === false
+                              ? "Sold out"
+                              : "List price only"}
+                    </td>
+                    <td className="ic-mono">{formatUsd(q.price_per_gpu_hour_usd)}</td>
+                    <td>{q.city ? `${q.city}${q.country ? `, ${q.country}` : ""}` : "Not named"}</td>
+                    <td className="ic-mono">{formatPacificPT(q.observed_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {availLimit < filteredQuotes.length && (
+            <button
+              type="button"
+              className="cm-more"
+              onClick={() => setAvailLimit((n) => n + 40)}
+            >
+              Show more availability rows
             </button>
           )}
         </section>
 
-        <section className="cm-block" aria-labelledby="availability">
-          <h2 id="availability">Availability</h2>
+        {/* 3. Price Trends (each source as its own series, never averaged across sources) */}
+        <section className="cm-block" id="ic-prices" aria-labelledby="h-prices">
+          <h2 id="h-prices">Price Trends by Source</h2>
           <p className="cm-note">
-            <Tag>FACT</Tag>
-            Counts use each source's own unit. Shadeform counts regions. Akash and io.net count GPUs. RunPod reports a stock word. A city is shown only when the source names one.
+            <span className="sig-tag">FACT</span>
+            Each source is plotted as its own separate series in USD per GPU-hour. Ornn OCPI is a
+            transaction-based daily index (90-day H100 history on the free tier). Sources are never averaged
+            across units or providers.
           </p>
-          {filtered.summaries.length === 0 && <p className="cm-status">No availability summary for {chip}.</p>}
-          {filtered.summaries.length > 0 && (
-            <div className="idle-table-wrap">
-              <table className="idle-table">
-                <thead>
-                  <tr>
-                    <th>Source</th>
-                    <th>GPU</th>
-                    <th>Available</th>
-                    <th>Total</th>
-                    <th>Unit</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtered.summaries.map((row, index) => (
-                    <tr key={`${row.source}-${row.gpu_model}-${index}`}>
-                      <td>{row.source}{row.unofficial ? " (unofficial)" : ""}</td>
-                      <td>{row.gpu_model}</td>
-                      <td className="idle-num">{row.stock_status || (row.available ?? "not listed")}</td>
-                      <td className="idle-num">{row.total ?? "not listed"}</td>
-                      <td>{row.unit}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+
+          <div className="cm-scrollchips" role="group" aria-label="Select GPU chip for price trends">
+            {CHART_CHIPS.map((c) => (
+              <button
+                key={c}
+                type="button"
+                className="cm-range"
+                aria-pressed={chartChip === c}
+                onClick={() => setChartChip(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+
+          <div className="cm-ranges" role="group" aria-label="Price chart time range">
+            {IDLE_RANGES.map((r) => (
+              <button
+                key={r}
+                type="button"
+                className="cm-range"
+                aria-pressed={chartRange === r}
+                onClick={() => setChartRange(r)}
+              >
+                {r}
+              </button>
+            ))}
+          </div>
+
+          <article className="cm-chart-card">
+            <h3>{chartChip} USD per GPU-hour (separate source series)</h3>
+            <IdlePriceChart series={activePriceSeries} range={chartRange} chip={chartChip} />
+          </article>
+
+          {data.ornn_daily_index.length > 0 && (
+            <div className="ic-subblock">
+              <h3>Ornn OCPI Daily Transacted Index</h3>
+              <p className="cm-note">
+                <span className="sig-tag">FACT</span> Transaction-based daily index from Ornn OCPI
+                (api.ornnai.com), fetched {formatPacificPT(data.fetched_at)}, kept separate from posted list
+                prices.
+              </p>
+              <div className="ic-chip-strip">
+                {data.ornn_daily_index.map((row) => (
+                  <div className="ic-mini-card" key={row.series}>
+                    <span className="ic-mini-card__k">Ornn OCPI {row.gpu_model}</span>
+                    <span className="ic-mini-card__v">{formatUsd(row.value_usd)}/hr</span>
+                    <span className="ic-mini-card__sub">
+                      FACT | Index {formatPacificDatePT(row.date_utc)}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
-          )}
-          <h3>Cities the source named</h3>
-          {cityRows.length === 0 && <p className="cm-status">No source named a city for {chip} in this run.</p>}
-          {cityRows.length > 0 && (
-            <div className="idle-table-wrap">
-              <table className="idle-table">
-                <thead>
-                  <tr>
-                    <th>Source</th>
-                    <th>Provider</th>
-                    <th>GPU</th>
-                    <th>City</th>
-                    <th>Price per GPU-hour</th>
-                    <th>Billing</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {cityRows.map((row, index) => (
-                    <tr key={`${row.provider}-${row.region}-${index}`}>
-                      <td>{row.source}</td>
-                      <td>{row.provider}</td>
-                      <td>{row.gpu_model}</td>
-                      <td>{row.city}</td>
-                      <td className="idle-num">{money(row.price_per_gpu_hour_usd)} <Tag>{row.price_label || "FACT"}</Tag></td>
-                      <td>{row.billing_type}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-          {filtered.cities.length > 24 && (
-            <button type="button" className="cm-more" onClick={() => setMoreCities((open) => !open)}>
-              {moreCities ? "Show fewer cities" : `Show all ${filtered.cities.length} cities`}
-            </button>
           )}
         </section>
 
-        <section className="cm-block" aria-labelledby="prices">
-          <h2 id="prices">Price trends</h2>
+        {/* 4. Rent vs Revenue Calculator (FACT inputs, ESTIMATE outputs, separate output + input pieces) */}
+        <section className="cm-block" id="ic-calc" aria-labelledby="h-calc">
+          <h2 id="h-calc">Rent vs Revenue Calculator</h2>
           <p className="cm-note">
-            <Tag>FACT</Tag>
-            Each line is one source. The point is that source's lowest listed price for {chip}. Sources are not averaged. Ornn is the transacted index, kept on its own line. A single point means this is the first stored reading.
+            <span className="sig-tag">FACT</span> inputs (hourly rent from Verda or Ornn OCPI, token prices
+            from OpenRouter, throughput from SemiAnalysis InferenceX) produce{" "}
+            <span className="sig-tag">ESTIMATE</span> outputs with output (decode) and input (prefill) revenue
+            shown separately. As of {formatPacificPT(data.fetched_at)}.
           </p>
-          <PriceChart series={filtered.series} />
-          {data.indices.length > 0 && (
-            <div className="idle-table-wrap">
-              <table className="idle-table">
-                <caption>Ornn OCPI, latest anonymous day. <Tag>FACT</Tag></caption>
-                <thead>
-                  <tr><th>GPU</th><th>Index</th><th>Date</th></tr>
-                </thead>
-                <tbody>
-                  {data.indices.map((row) => (
-                    <tr key={row.gpu_model}>
-                      <td>{row.gpu_model}</td>
-                      <td className="idle-num">{money(row.index_value)}</td>
-                      <td>{formatPacific(row.date)}</td>
-                    </tr>
+          <p className="ic-formula">
+            <strong>Plain-English formula:</strong> Output revenue per GPU-hour = output tok/s x 3,600 /
+            1,000,000 x output $/1M. Input tok/s = output tok/s x input:output ratio. Input revenue per
+            GPU-hour = input tok/s x 3,600 / 1,000,000 x input $/1M. Total revenue at 100% = output revenue +
+            input revenue. Break-even utilization (%) = (hourly rent / total revenue at 100%) x 100.
+          </p>
+
+          <div className="ic-calc-grid">
+            <div className="ic-calc-panel">
+              <h3>
+                Inputs <span className="sig-tag">FACT</span>
+              </h3>
+              <label className="ic-field">
+                <span>Rent preset (FACT anchor, fetched {formatPacificPT(data.fetched_at)})</span>
+                <select
+                  onChange={(e) => {
+                    const hit = data.calculator_anchors.rent_presets.find(
+                      (p) => p.id === e.target.value,
+                    );
+                    if (hit) {
+                      setRentUsd(hit.usd_per_gpu_hour);
+                      setRentSourceLabel(hit.source);
+                    }
+                  }}
+                  defaultValue={data.calculator_anchors.rent_presets[0]?.id}
+                >
+                  {data.calculator_anchors.rent_presets.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label} ({formatUsd(p.usd_per_gpu_hour)}/hr)
+                    </option>
                   ))}
-                </tbody>
-              </table>
+                </select>
+              </label>
+
+              <label className="ic-field">
+                <span>GPU rent ($/GPU-hour) | Source: {rentSourceLabel}</span>
+                <input
+                  type="number"
+                  min={0.01}
+                  step={0.05}
+                  value={rentUsd}
+                  onChange={(e) => setRentUsd(Math.max(0, Number(e.target.value) || 0))}
+                />
+              </label>
+
+              <label className="ic-field">
+                <span>Throughput preset (InferenceX GB300 NVL72 DeepSeek R1)</span>
+                <select
+                  onChange={(e) => {
+                    const hit = data.calculator_anchors.throughput_presets.find(
+                      (p) => p.id === e.target.value,
+                    );
+                    if (hit) {
+                      setOutputTokPerSec(hit.output_tok_s_per_gpu);
+                      setThroughputSourceLabel(hit.source);
+                    }
+                  }}
+                  defaultValue="gb300-peak"
+                >
+                  {data.calculator_anchors.throughput_presets.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="ic-field">
+                <span>Output (decode) throughput (tok/s per GPU) | Source: {throughputSourceLabel}</span>
+                <input
+                  type="number"
+                  min={0}
+                  step={50}
+                  value={outputTokPerSec}
+                  onChange={(e) => setOutputTokPerSec(Math.max(0, Number(e.target.value) || 0))}
+                />
+              </label>
+
+              {data.calculator_anchors.model_presets.length > 0 && (
+                <label className="ic-field">
+                  <span>Model token price preset (OpenRouter FACT, {formatPacificPT(data.fetched_at)})</span>
+                  <select
+                    onChange={(e) => {
+                      const hit = data.calculator_anchors.model_presets.find(
+                        (m) => m.id === e.target.value,
+                      );
+                      if (hit?.prompt_per_mtok != null && hit?.completion_per_mtok != null) {
+                        setPromptPerMtok(hit.prompt_per_mtok);
+                        setCompletionPerMtok(hit.completion_per_mtok);
+                        setModelSourceLabel(`OpenRouter /api/v1/models (${hit.name})`);
+                      }
+                    }}
+                    defaultValue={
+                      data.calculator_anchors.model_presets.find((m) =>
+                        m.id.includes("deepseek-r1"),
+                      )?.id ?? data.calculator_anchors.model_presets[0]?.id
+                    }
+                  >
+                    {data.calculator_anchors.model_presets.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.name} ({formatMtok(m.prompt_per_mtok)} in / {formatMtok(m.completion_per_mtok)} out)
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+
+              <div className="ic-two-col">
+                <label className="ic-field">
+                  <span>Input price ($/1M tok)</span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={0.01}
+                    value={promptPerMtok}
+                    onChange={(e) => setPromptPerMtok(Math.max(0, Number(e.target.value) || 0))}
+                  />
+                </label>
+                <label className="ic-field">
+                  <span>Output price ($/1M tok)</span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={0.01}
+                    value={completionPerMtok}
+                    onChange={(e) => setCompletionPerMtok(Math.max(0, Number(e.target.value) || 0))}
+                  />
+                </label>
+              </div>
+              <p className="cm-card__src">
+                <span className="sig-tag">FACT</span> Token price source: {modelSourceLabel}
+              </p>
+
+              <div className="ic-two-col">
+                <label className="ic-field">
+                  <span>Input:Output ratio (derived input: {Math.round(calc.inputTokPerSec).toLocaleString()} tok/s)</span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={1}
+                    value={ioRatio}
+                    onChange={(e) => setIoRatio(Math.max(0, Number(e.target.value) || 0))}
+                  />
+                </label>
+                <label className="ic-field">
+                  <span>Utilization: {utilPct}%</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={1}
+                    value={utilPct}
+                    onChange={(e) => setUtilPct(Number(e.target.value))}
+                  />
+                </label>
+              </div>
             </div>
-          )}
-          <p className="cm-note">{data.indices[0]?.note}</p>
+
+            <div className="ic-calc-panel">
+              <h3>
+                Outputs <span className="sig-tag">ESTIMATE</span>
+              </h3>
+              <div className="ic-calc-stats">
+                <div className="ic-mini-card">
+                  <span className="ic-mini-card__k">Output (decode) rev at 100%</span>
+                  <span className="ic-mini-card__v">{formatUsd(calc.outputRevenueAt100Pct)}/hr</span>
+                  <span className="ic-mini-card__sub">
+                    {Math.round(calc.outputTokPerSec).toLocaleString()} out tok/s | At {utilPct}%:{" "}
+                    {formatUsd(calc.outputRevenueAtUtil)}/hr
+                  </span>
+                </div>
+                <div className="ic-mini-card">
+                  <span className="ic-mini-card__k">Input (prefill) rev at 100%</span>
+                  <span className="ic-mini-card__v">{formatUsd(calc.inputRevenueAt100Pct)}/hr</span>
+                  <span className="ic-mini-card__sub">
+                    {Math.round(calc.inputTokPerSec).toLocaleString()} in tok/s | At {utilPct}%:{" "}
+                    {formatUsd(calc.inputRevenueAtUtil)}/hr
+                  </span>
+                </div>
+                <div className="ic-mini-card">
+                  <span className="ic-mini-card__k">Combined gross rev at 100%</span>
+                  <span className="ic-mini-card__v">{formatUsd(calc.revenueAt100Pct)}/hr</span>
+                  <span className="ic-mini-card__sub">
+                    At {utilPct}%: {formatUsd(calc.revenueAtUtil)}/hr (net{" "}
+                    {calc.netMarginPerHour >= 0 ? "+" : "-"}
+                    {formatUsd(Math.abs(calc.netMarginPerHour))}/hr)
+                  </span>
+                </div>
+                <div className="ic-mini-card">
+                  <span className="ic-mini-card__k">Break-even utilization</span>
+                  <span className="ic-mini-card__v">
+                    {calc.breakevenUtilPct == null
+                      ? "N/A"
+                      : calc.breakevenUtilPct > 100
+                        ? `${calc.breakevenUtilPct.toFixed(0)}% (>100%)`
+                        : `${calc.breakevenUtilPct.toFixed(1)}%`}
+                  </span>
+                  <span className="ic-mini-card__sub">
+                    Output-only BE:{" "}
+                    {calc.outputOnlyBreakevenUtilPct == null
+                      ? "N/A"
+                      : `${calc.outputOnlyBreakevenUtilPct.toFixed(1)}%`}
+                  </span>
+                </div>
+              </div>
+
+              <BreakevenChart
+                rentPerGpuHour={rentUsd}
+                outputRevenueAt100Pct={calc.outputRevenueAt100Pct}
+                revenueAt100Pct={calc.revenueAt100Pct}
+                utilizationPct={utilPct}
+                breakevenUtilPct={calc.breakevenUtilPct}
+              />
+            </div>
+          </div>
+
+          {/* Primary-source InferenceX verification and reconciliation */}
+          <div className="ic-notice">
+            <p>
+              <span className="sig-tag">FACT</span>{" "}
+              <strong>Primary-source check on InferenceX GB300 NVL72 DeepSeek R1:</strong>{" "}
+              <a
+                href="https://inferencex.semianalysis.com/run/deepseek-r1-on-gb300-nvl72"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                inferencex.semianalysis.com/run/deepseek-r1-on-gb300-nvl72
+              </a>{" "}
+              (run date Jun 17, 2026; verified Dec 1, 2026 PT). The headline 6,079 tokens/s figure is confirmed{" "}
+              <strong>per GPU</strong> (not per rack or per node) and measures <strong>total tokens/s</strong>{" "}
+              (8k input + 1k output = 9 parts total: InferenceX Table 1 shows $2.31/GPU-hr / 21.88M tokens/hr =
+              $0.11 per 1M total tokens, and $5.00/GPU-hr = $0.23 per 1M total tokens). Splitting by 9 (8:1)
+              gives 675.4 output tok/s + 5,403.6 input tok/s per GPU.
+            </p>
+          </div>
+
+          <div className="sig-table-wrap">
+            <table className="sig-table">
+              <thead>
+                <tr>
+                  <th>Operating Point (R1 $0.50/$2.18 vs Verda $15.01)</th>
+                  <th>Label</th>
+                  <th>Out tok/s</th>
+                  <th>In tok/s (8:1)</th>
+                  <th>Out $/hr</th>
+                  <th>In $/hr</th>
+                  <th>Total $/hr</th>
+                  <th>Break-even</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>InferenceX 50 tok/s/user (6,079 total tok/s/GPU)</td>
+                  <td><span className="sig-tag">ESTIMATE</span></td>
+                  <td className="ic-mono">675.4</td>
+                  <td className="ic-mono">5,403.6</td>
+                  <td className="ic-mono">$5.30</td>
+                  <td className="ic-mono">$9.73</td>
+                  <td className="ic-mono">$15.03</td>
+                  <td className="ic-mono">99.9%</td>
+                </tr>
+                <tr>
+                  <td>Morph / skeptrune ~$34/hr case (~13,750 total tok/s/GPU)</td>
+                  <td><span className="sig-tag">CLAIM</span></td>
+                  <td className="ic-mono">1,527.8</td>
+                  <td className="ic-mono">12,222.2</td>
+                  <td className="ic-mono">$11.99</td>
+                  <td className="ic-mono">$22.00</td>
+                  <td className="ic-mono">$33.99</td>
+                  <td className="ic-mono">44.2%</td>
+                </tr>
+                <tr>
+                  <td>InferenceX Peak batch (18,321 total tok/s/GPU, slow per-user)</td>
+                  <td><span className="sig-tag">ESTIMATE</span></td>
+                  <td className="ic-mono">2,035.7</td>
+                  <td className="ic-mono">16,285.3</td>
+                  <td className="ic-mono">$15.98</td>
+                  <td className="ic-mono">$29.31</td>
+                  <td className="ic-mono">$45.29</td>
+                  <td className="ic-mono">33.1%</td>
+                </tr>
+                <tr>
+                  <td>Sensitivity: if 6,079 were decode-only (54,711 total, 3x above InferenceX peak)</td>
+                  <td><span className="sig-tag">ESTIMATE</span></td>
+                  <td className="ic-mono">6,079.0</td>
+                  <td className="ic-mono">48,632.0</td>
+                  <td className="ic-mono">$47.71</td>
+                  <td className="ic-mono">$87.54</td>
+                  <td className="ic-mono">$135.25</td>
+                  <td className="ic-mono">11.1%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
 
-        <Calculator data={data} rentIndex={rentIndex} setRentIndex={setRentIndex} modelIndex={modelIndex} setModelIndex={setModelIndex} speedId={speedId} setSpeedId={setSpeedId} utilization={utilization} setUtilization={setUtilization} />
+        {/* 5. Token Demand (OpenRouter Datasets behind OPENROUTER_API_KEY + key-not-set state) */}
+        <section className="cm-block" id="ic-demand" aria-labelledby="h-demand">
+          <h2 id="h-demand">Token Demand</h2>
+          <p className="cm-note">
+            <span className="sig-tag">FACT</span>
+            Sanctioned token volume comes from the OpenRouter Datasets API (CC BY 4.0) behind{" "}
+            <code>OPENROUTER_API_KEY</code>. Checked {formatPacificPT(data.fetched_at)}. OpenRouter web pages
+            are never scraped.
+          </p>
 
-        <section className="cm-block" aria-labelledby="demand">
-          <h2 id="demand">Token demand</h2>
-          {data.token_demand.status === "key_not_set" ? (
-            <div className="idle-callout">
-              <p><Tag>FACT</Tag> Key not set.</p>
-              <p className="cm-note">{data.token_demand.message}</p>
+          {datasets.status === "key_not_set" ? (
+            <div className="ic-notice">
+              <p>
+                <span className="sig-tag">KEY NOT SET</span>{" "}
+                <strong>OPENROUTER_API_KEY is not set</strong>
+              </p>
+              <p className="cm-note">
+                {datasets.message ||
+                  "Set OPENROUTER_API_KEY in the pipeline environment to pull daily/weekly tokens for the top 50 models plus an other row from /api/v1/datasets/rankings-daily (HTTP 401 without key)."}
+              </p>
+              <p className="cm-note">
+                License: {datasets.license || "CC BY 4.0"}. Citation: {datasets.citation || "Source: OpenRouter (openrouter.ai/rankings)"}.
+              </p>
             </div>
-          ) : data.token_demand.status === "ok" ? (
-            <div className="idle-table-wrap">
-              <table className="idle-table">
-                <caption><Tag>FACT</Tag> OpenRouter Datasets, CC BY 4.0.</caption>
-                <thead><tr><th>Model</th><th>Tokens</th><th>Date</th></tr></thead>
+          ) : datasets.status === "ok" && datasets.rows.length > 0 ? (
+            <div className="sig-table-wrap">
+              <table className="sig-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Tokens</th>
+                    <th>Share / Period</th>
+                  </tr>
+                </thead>
                 <tbody>
-                  {(data.token_demand.rows || []).slice(0, 12).map((row, index) => (
-                    <tr key={`${row.model}-${index}`}>
-                      <td>{row.model || "not named"}</td>
-                      <td className="idle-num">{row.tokens ?? "not listed"}</td>
-                      <td>{row.date ? formatPacific(row.date) : "not listed"}</td>
+                  {datasets.rows.slice(0, 20).map((row, idx) => (
+                    <tr key={idx}>
+                      <td className="ic-mono">{String(row.model ?? row.model_id ?? row.slug ?? "Unknown")}</td>
+                      <td className="ic-mono">{String(row.tokens ?? row.total_tokens ?? "N/A")}</td>
+                      <td>{String(row.date ?? row.period ?? "Latest")}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           ) : (
-            <p className="cm-note"><Tag>FACT</Tag> {data.token_demand.message || "Datasets feed did not return rows."}</p>
+            <p className="cm-status">OpenRouter Datasets error: {datasets.error || "No rows returned."}</p>
           )}
-          <h3>Google tokens per minute</h3>
-          <p className="cm-note">Dated remarks. No line is drawn between them.</p>
-          <ul className="cm-note">
-            {data.google_token_points.map((point) => (
-              <li key={point.period}>
-                <Tag>{point.kind}</Tag> {point.period}: about {point.tokens_per_minute_billions}B tokens per minute. {point.note}{" "}
-                <a href={point.url}>Source</a>
-              </li>
-            ))}
-          </ul>
+
+          {data.token_demand.earnings_reference_points.map((pt) => (
+            <div className="cm-row" key={pt.source}>
+              <span>
+                <a href={pt.url} target="_blank" rel="noopener noreferrer">
+                  {pt.source}
+                </a>
+              </span>
+              <span>
+                <span className="sig-tag">{pt.stated_label}</span> {pt.stated_metric}.{" "}
+                <span className="sig-tag">{pt.derived_label}</span> {pt.derived_weekly_tokens}. {pt.note}
+              </span>
+            </div>
+          ))}
         </section>
 
-        <section className="cm-block" aria-labelledby="drops">
-          <h2 id="drops">Model drops</h2>
-          <p className="cm-note"><Tag>FACT</Tag> Newest OpenRouter models by created time, and the newest Hugging Face uploads from this run. Alias ids that start with a tilde are left out.</p>
-          <div className="idle-table-wrap">
-            <table className="idle-table">
-              <thead><tr><th>Source</th><th>Model</th><th>Created</th><th>Prompt / 1M</th><th>Output / 1M</th></tr></thead>
-              <tbody>
-                {data.model_drops.openrouter.slice(0, 15).map((row) => (
-                  <tr key={row.id}>
-                    <td>OpenRouter</td>
-                    <td>{row.name || row.id}</td>
-                    <td>{formatPacific(row.created)}</td>
-                    <td className="idle-num">{perMillion(row.prompt_per_token)}</td>
-                    <td className="idle-num">{perMillion(row.completion_per_token)}</td>
-                  </tr>
-                ))}
-                {data.model_drops.huggingface.slice(0, 15).map((row) => (
-                  <tr key={row.id}>
-                    <td>Hugging Face</td>
-                    <td>{row.id}</td>
-                    <td>{formatPacific(row.created_at)}</td>
-                    <td>not a token price</td>
-                    <td>not a token price</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        {/* 6. Model Drops (OpenRouter created dates + Hugging Face) */}
+        <section className="cm-block" id="ic-drops" aria-labelledby="h-drops">
+          <h2 id="h-drops">Model Drops</h2>
+          <p className="cm-note">
+            <span className="sig-tag">FACT</span>
+            Newest model releases from OpenRouter (/api/v1/models created dates) and Hugging Face Hub API.
+            Fetched {formatPacificPT(data.fetched_at)}. Timestamps in PT.
+          </p>
+
+          <div className="cm-scrollchips" role="group" aria-label="Model drops feed selector">
+            <button
+              type="button"
+              className="cm-range"
+              aria-pressed={dropsTab === "openrouter"}
+              onClick={() => setDropsTab("openrouter")}
+            >
+              OpenRouter Newest ({data.model_drops.openrouter.length})
+            </button>
+            <button
+              type="button"
+              className="cm-range"
+              aria-pressed={dropsTab === "hf_trending"}
+              onClick={() => setDropsTab("hf_trending")}
+            >
+              Hugging Face Trending ({data.model_drops.huggingface_trending.length})
+            </button>
+            <button
+              type="button"
+              className="cm-range"
+              aria-pressed={dropsTab === "hf_recent"}
+              onClick={() => setDropsTab("hf_recent")}
+            >
+              Hugging Face Newest ({data.model_drops.huggingface_recent.length})
+            </button>
           </div>
-        </section>
 
-        <section className="cm-block" aria-labelledby="where">
-          <h2 id="where">Where models run</h2>
-          <p className="cm-note"><Tag>FACT</Tag> {data.where_note} Country codes come from the providers API. The endpoint tag is a provider label, not a place.</p>
-          {data.endpoints.length === 0 && <p className="cm-status">No endpoint rows in this run.</p>}
-          {data.endpoints.length > 0 && (
-            <div className="idle-table-wrap">
-              <table className="idle-table">
-                <thead><tr><th>Model</th><th>Provider</th><th>Countries</th><th>Tag</th></tr></thead>
+          {dropsTab === "openrouter" ? (
+            <div className="sig-table-wrap">
+              <table className="sig-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Created (PT)</th>
+                    <th>Prompt / 1M</th>
+                    <th>Completion / 1M</th>
+                    <th>Context</th>
+                  </tr>
+                </thead>
                 <tbody>
-                  {data.endpoints.slice(0, 40).map((row, index) => (
-                    <tr key={`${row.model_id}-${row.provider_name}-${index}`}>
-                      <td>{row.model_id}</td>
-                      <td>{row.provider_name}</td>
-                      <td>{row.country_codes.length ? row.country_codes.join(", ") : "not listed"}</td>
-                      <td>{row.tag || "not listed"}</td>
+                  {data.model_drops.openrouter.slice(0, 20).map((m) => (
+                    <tr key={m.id}>
+                      <td>
+                        <strong>{m.name}</strong>
+                        <span className="sig-id">{m.id}</span>
+                      </td>
+                      <td className="ic-mono">{formatPacificDatePT(m.created_utc)}</td>
+                      <td className="ic-mono">{formatMtok(m.prompt_per_mtok)}</td>
+                      <td className="ic-mono">{formatMtok(m.completion_per_mtok)}</td>
+                      <td className="ic-mono">
+                        {m.context_length ? formatCompactCount(m.context_length) : "N/A"}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
+          ) : (
+            <div className="sig-table-wrap">
+              <table className="sig-table">
+                <thead>
+                  <tr>
+                    <th>Model (Hugging Face)</th>
+                    <th>Created (PT)</th>
+                    <th>Downloads</th>
+                    <th>Likes</th>
+                    <th>Task / Library</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(dropsTab === "hf_trending"
+                    ? data.model_drops.huggingface_trending
+                    : data.model_drops.huggingface_recent
+                  )
+                    .slice(0, 20)
+                    .map((m) => (
+                      <tr key={m.id}>
+                        <td>
+                          <a href={m.url} target="_blank" rel="noopener noreferrer">
+                            {m.id}
+                          </a>
+                        </td>
+                        <td className="ic-mono">{formatPacificDatePT(m.created_utc)}</td>
+                        <td className="ic-mono">{formatCompactCount(m.downloads)}</td>
+                        <td className="ic-mono">{formatCompactCount(m.likes)}</td>
+                        <td>{[m.pipeline_tag, m.library_name].filter(Boolean).join(" / ") || "Not tagged"}</td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
           )}
-          <h3>Lab to campus</h3>
-          <p className="cm-note">
-            <Tag>FACT</Tag>
-            Epoch's user tags, with Epoch's confidence word, linked to a Hypergrid row id. This does not say a model runs at that campus. Epoch megawatts are not shown.
+        </section>
+
+        {/* 7. Where Models Run (provider and country only, explicit note: OpenRouter never names a data center) */}
+        <section className="cm-block" id="ic-where" aria-labelledby="h-where">
+          <h2 id="h-where">Where Models Run</h2>
+          <div className="ic-notice">
+            <p>
+              <span className="sig-tag">FACT</span> Source: OpenRouter /api/v1/models/*/endpoints and
+              /api/v1/providers, fetched {formatPacificPT(data.fetched_at)}. {data.where_models_run.note}
+            </p>
+          </div>
+
+          <div className="ic-chip-strip" aria-label="OpenRouter providers by country code">
+            {Object.entries(data.where_models_run.provider_countries)
+              .slice(0, 8)
+              .map(([cc, count]) => (
+                <div className="ic-mini-card" key={cc}>
+                  <span className="ic-mini-card__k">Country {cc}</span>
+                  <span className="ic-mini-card__v">{count} providers</span>
+                </div>
+              ))}
+          </div>
+
+          <label className="cm-search-label" htmlFor="ic-where-search">
+            Filter model endpoints by model, provider, or country code
+          </label>
+          <input
+            id="ic-where-search"
+            className="cm-search"
+            type="search"
+            value={whereQuery}
+            onChange={(e) => {
+              setWhereQuery(e.target.value);
+              setWhereLimit(30);
+            }}
+            placeholder="e.g. deepseek, wafer, US, FI"
+          />
+
+          <p className="cm-status">
+            Showing {Math.min(whereLimit, filteredWhere.length)} of {filteredWhere.length} tracked endpoints.
           </p>
-          <div className="idle-table-wrap">
-            <table className="idle-table">
-              <thead><tr><th>Epoch campus</th><th>Users</th><th>Hypergrid row</th></tr></thead>
-              <tbody>
-                {data.campuses.map((row) => (
-                  <tr key={row.hypergrid_id + row.epoch_name}>
-                    <td>{row.epoch_name}{row.country ? `, ${row.country}` : ""}</td>
-                    <td>{row.users.map((user) => `${user.name} (${user.confidence || "untagged"})`).join(", ")}</td>
-                    <td><a href={atlasHref(row.hypergrid_id)}>{row.hypergrid_id}</a></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
 
-        <section className="cm-block" aria-labelledby="structure">
-          <h2 id="structure">Provider tiers and gaps</h2>
-          <p className="cm-note">
-            <Tag>ESTIMATE</Tag>
-            Ranked by how many of the {data.queried_model_count || 0} queried models each provider serves. Weekly tokens by provider are not public, so they are not estimated.
-          </p>
-          <div className="idle-table-wrap">
-            <table className="idle-table">
-              <thead><tr><th>Provider</th><th>Models served</th><th>Share of queried models</th></tr></thead>
-              <tbody>
-                {data.tiers.slice(0, 15).map((row) => (
-                  <tr key={row.provider}>
-                    <td>{row.provider}</td>
-                    <td className="idle-num">{row.models_served}</td>
-                    <td className="idle-num">{row.share_of_queried_models == null ? "not listed" : pct(row.share_of_queried_models * 100)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <h3>Single-provider models</h3>
-          <p className="cm-note"><Tag>FACT</Tag> Among the models whose endpoints were queried this run.</p>
-          {data.single_provider_models.length === 0 && <p className="cm-status">None in this query set.</p>}
-          <ul className="cm-note">
-            {data.single_provider_models.map((row) => (
-              <li key={row.model_id}>{row.model_id}: only {row.provider}</li>
-            ))}
-          </ul>
-          <h3>Cheapest versus median prompt price</h3>
-          <p className="cm-note"><Tag>FACT</Tag> Within one model's providers. The median is the middle provider, not a blend across GPU rental sources.</p>
-          <div className="idle-table-wrap">
-            <table className="idle-table">
-              <thead><tr><th>Model</th><th>Cheapest</th><th>Median</th><th>Spread</th></tr></thead>
-              <tbody>
-                {data.price_spreads.map((row) => (
-                  <tr key={row.model_id}>
-                    <td>{row.model_id}</td>
-                    <td>{row.cheapest_provider} <span className="idle-num">${row.cheapest_prompt_usd_per_million.toFixed(3)}</span></td>
-                    <td className="idle-num">${row.median_prompt_usd_per_million.toFixed(3)}</td>
-                    <td className="idle-num">${row.spread_usd_per_million.toFixed(3)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="cm-block" aria-labelledby="uptime">
-          <h2 id="uptime">Uptime</h2>
-          <p className="cm-note"><Tag>FACT</Tag> OpenRouter endpoint uptime over 5 minutes, 30 minutes, and 1 day. Country only. No data center.</p>
-          <div className="idle-table-wrap">
-            <table className="idle-table">
-              <thead><tr><th>Model</th><th>Provider</th><th>Countries</th><th>5 min</th><th>30 min</th><th>1 day</th></tr></thead>
-              <tbody>
-                {data.uptime.slice(0, 30).map((row, index) => (
-                  <tr key={`${row.model_id}-${row.provider}-${index}`}>
-                    <td>{row.model_id}</td>
-                    <td>{row.provider}</td>
-                    <td>{row.country_codes.length ? row.country_codes.join(", ") : "not listed"}</td>
-                    <td className="idle-num">{pct(row.uptime_last_5m)}</td>
-                    <td className="idle-num">{pct(row.uptime_last_30m)}</td>
-                    <td className="idle-num">{pct(row.uptime_last_1d)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="cm-block" aria-labelledby="sources">
-          <h2 id="sources">Sources and freshness</h2>
-          <p className="cm-note">A source is marked stale after 3 failed runs in a row. io.net and Spheron are unofficial.</p>
-          <div className="idle-table-wrap">
-            <table className="idle-table">
+          <div className="sig-table-wrap">
+            <table className="sig-table">
               <thead>
-                <tr><th>Source</th><th>Method</th><th>Cadence</th><th>ToS</th><th>Status</th><th>HTTP</th><th>Checked</th></tr>
+                <tr>
+                  <th>Model</th>
+                  <th>Inference Provider</th>
+                  <th>Region Tag</th>
+                  <th>Countries</th>
+                  <th>Quant</th>
+                  <th>Blended / 1M</th>
+                </tr>
               </thead>
               <tbody>
-                {data.sources.map((row) => (
-                  <tr key={row.source}>
+                {filteredWhere.slice(0, whereLimit).map((ep, idx) => (
+                  <tr key={`${ep.model_id}-${ep.provider_name}-${ep.tag ?? ""}-${idx}`}>
                     <td>
-                      <a href={row.url}>{row.source}</a>
-                      {row.unofficial ? <Tag>UNOFFICIAL</Tag> : null}
+                      {ep.model_name}
+                      <span className="sig-id">{ep.model_id}</span>
                     </td>
-                    <td>{row.method}</td>
-                    <td>{row.cadence}</td>
-                    <td>{row.tos_status}</td>
-                    <td><Tag>{row.freshness.toUpperCase()}</Tag> {row.ok ? `${row.records} records` : row.error}</td>
-                    <td className="idle-num">{row.http_status ?? "none"}</td>
-                    <td>{formatPacific(row.fetched_at)}</td>
+                    <td>
+                      {ep.provider_name}
+                      {ep.hypergrid_overlap && <span className="sig-tag">HYPERGRID</span>}
+                    </td>
+                    <td className="ic-mono">{ep.tag || "Not tagged"}</td>
+                    <td className="ic-mono">
+                      {ep.countries.length > 0 ? ep.countries.join(", ") : "Not listed"}
+                    </td>
+                    <td className="ic-mono">{ep.quantization || "N/A"}</td>
+                    <td className="ic-mono">{formatMtok(ep.blended_per_mtok)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {whereLimit < filteredWhere.length && (
+            <button
+              type="button"
+              className="cm-more"
+              onClick={() => setWhereLimit((n) => n + 30)}
+            >
+              Show more endpoints
+            </button>
+          )}
+        </section>
+
+        {/* 8. Epoch Lab-to-Campus Panel (linked to Hypergrid data.json row IDs, NO MW) */}
+        <section className="cm-block" id="ic-epoch" aria-labelledby="h-epoch">
+          <h2 id="h-epoch">Epoch AI Lab-to-Campus Map</h2>
+          <p className="cm-note">
+            <span className="sig-tag">FACT</span>
+            Source: Epoch AI data_centers.csv (CC-BY), fetched {formatPacificPT(data.fetched_at)}.{" "}
+            {data.epoch_campuses.note} ({data.epoch_campuses.links.length} matched campuses out of{" "}
+            {data.epoch_campuses.total_epoch_rows} Epoch CSV rows). Each campus links directly to its verified
+            Hypergrid atlas row ID. No MW figures are shown or imported.
+          </p>
+
+          <div className="sig-table-wrap">
+            <table className="sig-table">
+              <thead>
+                <tr>
+                  <th>Epoch Campus</th>
+                  <th>Owner (Epoch)</th>
+                  <th>Lab Users (Epoch confidence)</th>
+                  <th>Hypergrid Row ID</th>
+                  <th>Country</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.epoch_campuses.links.map((link) => (
+                  <tr key={link.hypergrid_id}>
+                    <td>
+                      <strong>{link.epoch_campus}</strong>
+                    </td>
+                    <td>
+                      {link.owner || "Unknown"}
+                      {link.owner_confidence ? ` (${link.owner_confidence})` : ""}
+                    </td>
+                    <td>
+                      {link.users.length > 0
+                        ? link.users.map((u) => `${u.lab} (${u.confidence})`).join(", ")
+                        : "Not tagged"}
+                    </td>
+                    <td className="ic-mono">
+                      <a href={`/?row=${encodeURIComponent(link.hypergrid_id)}`}>{link.hypergrid_id}</a>
+                    </td>
+                    <td>{link.country || "N/A"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -612,170 +1156,366 @@ export default function IdleComputeView() {
           </div>
         </section>
 
-        <section className="cm-block" aria-labelledby="backtest">
-          <h2 id="backtest">FreeInference back-test</h2>
+        {/* 9. Provider Tiers */}
+        <section className="cm-block" id="ic-tiers" aria-labelledby="h-tiers">
+          <h2 id="h-tiers">Inference Provider Tiers</h2>
           <p className="cm-note">
-            <Tag>FACT</Tag>
-            {data.backtest.reason} {data.backtest.correlation == null ? "No correlation is reported." : `Correlation ${data.backtest.correlation}.`}
+            <span className="sig-tag">FACT</span> Source: OpenRouter /endpoints, fetched{" "}
+            {formatPacificPT(data.fetched_at)}. {data.provider_tiers.note}
           </p>
-          {data.backtest.evidence && <p className="cm-note">{data.backtest.evidence}</p>}
+
+          <div className="sig-table-wrap">
+            <table className="sig-table">
+              <thead>
+                <tr>
+                  <th>Provider</th>
+                  <th>Tier</th>
+                  <th>Models Served</th>
+                  <th>Tracked Share</th>
+                  <th>Countries</th>
+                  <th>Avg 1d Uptime</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.provider_tiers.providers.slice(0, 25).map((p) => (
+                  <tr key={p.provider_name}>
+                    <td>
+                      <strong>{p.provider_name}</strong>
+                      {p.hypergrid_overlap && <span className="sig-tag">HYPERGRID</span>}
+                    </td>
+                    <td>{p.tier}</td>
+                    <td className="ic-mono">
+                      {p.models_served} ({p.endpoints_count} eps)
+                    </td>
+                    <td className="ic-mono">{p.tracked_coverage_pct.toFixed(1)}%</td>
+                    <td className="ic-mono">{p.countries.length > 0 ? p.countries.join(", ") : "N/A"}</td>
+                    <td className="ic-mono">
+                      {p.avg_uptime_1d != null ? `${p.avg_uptime_1d.toFixed(2)}%` : "N/A"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
 
-        <section className="cm-block" aria-labelledby="limitations">
-          <h2 id="limitations">Known limitations</h2>
-          <ul className="cm-note">
-            {data.limitations.map((item) => <li key={item}>{item}</li>)}
+        {/* 10. Single-Provider Models */}
+        <section className="cm-block" id="ic-single" aria-labelledby="h-single">
+          <h2 id="h-single">Single-Provider Models (Supply Gaps)</h2>
+          <p className="cm-note">
+            <span className="sig-tag">FACT</span> Source: OpenRouter /endpoints, fetched{" "}
+            {formatPacificPT(data.fetched_at)}. Tracked models currently served by only one inference provider
+            on OpenRouter, indicating single-source concentration or onboarding opportunity.
+          </p>
+
+          <div className="sig-table-wrap">
+            <table className="sig-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Sole Provider</th>
+                  <th>Countries</th>
+                  <th>Prompt / 1M</th>
+                  <th>Completion / 1M</th>
+                  <th>1d Uptime</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.single_provider_models.map((m) => (
+                  <tr key={m.model_id}>
+                    <td>
+                      <strong>{m.model_name}</strong>
+                      <span className="sig-id">{m.model_id}</span>
+                    </td>
+                    <td>{m.provider_name}</td>
+                    <td className="ic-mono">{m.countries.length > 0 ? m.countries.join(", ") : "N/A"}</td>
+                    <td className="ic-mono">{formatMtok(m.prompt_per_mtok)}</td>
+                    <td className="ic-mono">{formatMtok(m.completion_per_mtok)}</td>
+                    <td className="ic-mono">
+                      {m.uptime_last_1d != null ? `${m.uptime_last_1d.toFixed(2)}%` : "N/A"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* 11. Cheapest vs Median Price Spread */}
+        <section className="cm-block" id="ic-spread" aria-labelledby="h-spread">
+          <h2 id="h-spread">Cheapest vs Median Provider Price Spread</h2>
+          <p className="cm-note">
+            <span className="sig-tag">FACT</span> Source: OpenRouter /endpoints, fetched{" "}
+            {formatPacificPT(data.fetched_at)}. Blended (8:1 input:output) token price spread across OpenRouter
+            providers serving the same model.
+          </p>
+
+          <div className="sig-table-wrap">
+            <table className="sig-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Providers</th>
+                  <th>Cheapest Provider</th>
+                  <th>Cheapest Blended</th>
+                  <th>Median Blended</th>
+                  <th>Discount vs Median</th>
+                  <th>Max / Min</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.price_spreads.map((s) => (
+                  <tr key={s.model_id}>
+                    <td>
+                      <strong>{s.model_name}</strong>
+                      <span className="sig-id">{s.model_id}</span>
+                    </td>
+                    <td className="ic-mono">{s.provider_count}</td>
+                    <td>{s.cheapest_provider}</td>
+                    <td className="ic-mono">{formatMtok(s.cheapest_blended_per_mtok)}</td>
+                    <td className="ic-mono">{formatMtok(s.median_blended_per_mtok)}</td>
+                    <td className="ic-mono">-{s.cheapest_vs_median_discount_pct.toFixed(1)}%</td>
+                    <td className="ic-mono">
+                      {s.max_to_min_ratio != null ? `${s.max_to_min_ratio.toFixed(2)}x` : "N/A"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* 12. Uptime Board */}
+        <section className="cm-block" id="ic-uptime" aria-labelledby="h-uptime">
+          <h2 id="h-uptime">Inference Endpoint Uptime Board</h2>
+          <p className="cm-note">
+            <span className="sig-tag">FACT</span> Source: OpenRouter /endpoints, fetched{" "}
+            {formatPacificPT(data.fetched_at)}. Live 5-minute, 30-minute, and 1-day uptime readings sorted with
+            lowest 30-minute uptime first as a stress signal. {degradedUptimeCount} of{" "}
+            {data.uptime_board.length} tracked endpoints are below 99.9% uptime.
+          </p>
+
+          <div className="sig-table-wrap">
+            <table className="sig-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Provider</th>
+                  <th>Tag</th>
+                  <th>5m Uptime</th>
+                  <th>30m Uptime</th>
+                  <th>1d Uptime</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.uptime_board.slice(0, uptimeLimit).map((u, idx) => (
+                  <tr key={`${u.model_id}-${u.provider_name}-${u.tag ?? ""}-${idx}`}>
+                    <td>{u.model_name}</td>
+                    <td>{u.provider_name}</td>
+                    <td className="ic-mono">{u.tag || "N/A"}</td>
+                    <td className="ic-mono">
+                      {u.uptime_last_5m != null ? `${u.uptime_last_5m.toFixed(1)}%` : "N/A"}
+                    </td>
+                    <td
+                      className={`ic-mono ${
+                        u.uptime_last_30m != null && u.uptime_last_30m < 99
+                          ? "ic-warn"
+                          : ""
+                      }`}
+                    >
+                      {u.uptime_last_30m != null ? `${u.uptime_last_30m.toFixed(1)}%` : "N/A"}
+                    </td>
+                    <td
+                      className={`ic-mono ${
+                        u.uptime_last_1d != null && u.uptime_last_1d < 99 ? "ic-warn" : ""
+                      }`}
+                    >
+                      {u.uptime_last_1d != null ? `${u.uptime_last_1d.toFixed(1)}%` : "N/A"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {uptimeLimit < data.uptime_board.length && (
+            <button
+              type="button"
+              className="cm-more"
+              onClick={() => setUptimeLimit((n) => n + 25)}
+            >
+              Show more uptime rows
+            </button>
+          )}
+        </section>
+
+        {/* 13. FreeInference Back-Test */}
+        <section className="cm-block" id="ic-backtest" aria-labelledby="h-backtest">
+          <h2 id="h-backtest">FreeInference Back-Test Correlation</h2>
+          <p className="cm-note">
+            <span className="sig-tag">ESTIMATE</span> Sources: FreeInference OpenInfra telemetry + Hypergrid
+            compute-market history snapshots. Computed {formatPacificPT(data.fetched_at)}. {bt.method}
+          </p>
+
+          <div className="ic-kpi-grid">
+            <article className="cm-kpi">
+              <p className="cm-kpi__unit">Overlapping UTC Hours (n)</p>
+              <p className="cm-kpi__value">{bt.sample_size}</p>
+              <p className="cm-kpi__time">
+                <span className="sig-tag">FACT</span>{" "}
+                {bt.window_start_utc && bt.window_end_utc
+                  ? `${formatPacificDatePT(bt.window_start_utc)} to ${formatPacificDatePT(bt.window_end_utc)}`
+                  : "No overlapping window"}
+              </p>
+            </article>
+            <article className="cm-kpi">
+              <p className="cm-kpi__unit">Fleet Basket Pearson r</p>
+              <p className="cm-kpi__value">
+                {bt.pearson_r != null ? bt.pearson_r.toFixed(3) : "N/A"}
+              </p>
+              <p className="cm-kpi__time">
+                <span className="sig-tag">ESTIMATE</span> Spearman rho:{" "}
+                {bt.spearman_rho != null ? bt.spearman_rho.toFixed(3) : "N/A"}
+              </p>
+            </article>
+            <article className="cm-kpi">
+              <p className="cm-kpi__unit">H200 Proxy Pearson r</p>
+              <p className="cm-kpi__value">
+                {bt.h200_pearson_r != null ? bt.h200_pearson_r.toFixed(3) : "N/A"}
+              </p>
+              <p className="cm-kpi__time">
+                <span className="sig-tag">ESTIMATE</span> Spearman rho:{" "}
+                {bt.h200_spearman_rho != null ? bt.h200_spearman_rho.toFixed(3) : "N/A"} (n=
+                {bt.h200_sample_size})
+              </p>
+            </article>
+            <article className="cm-kpi">
+              <p className="cm-kpi__unit">Live FreeInference Util</p>
+              <p className="cm-kpi__value">
+                {bt.freeinference_fleet?.avg_utilization_pct != null
+                  ? `${bt.freeinference_fleet.avg_utilization_pct.toFixed(1)}%`
+                  : "N/A"}
+              </p>
+              <p className="cm-kpi__time">
+                <span className="sig-tag">FACT</span> FreeInference,{" "}
+                {formatPacificPT(bt.freeinference_fleet?.generated_at_utc || data.fetched_at)} | Cache hit:{" "}
+                {bt.freeinference_fleet?.cache_hit_rate != null
+                  ? `${(bt.freeinference_fleet.cache_hit_rate * 100).toFixed(1)}%`
+                  : "N/A"}
+              </p>
+            </article>
+          </div>
+
+          <ul className="ic-list">
+            {bt.caveats.map((c, idx) => (
+              <li key={idx}>{c}</li>
+            ))}
+          </ul>
+        </section>
+
+        {/* 14. Sources and Freshness Badges */}
+        <section className="cm-block" id="ic-sources" aria-labelledby="h-sources">
+          <h2 id="h-sources">Sources and Freshness</h2>
+          <p className="cm-note">
+            <span className="sig-tag">FACT</span>
+            Every live connector and audited non-live source with its HTTP status, method, cadence, ToS status,
+            and last successful fetch in PT. Data-quality gate:{" "}
+            <strong>
+              {data.quality_gate?.passed === false ? "FAILED" : "PASSED"}
+            </strong>{" "}
+            ({data.quality_gate?.checked_quotes ?? data.quotes.length} priced quotes and{" "}
+            {data.quality_gate?.checked_indices ?? 0} index rows checked against per-GPU-class bounds;{" "}
+            {data.quality_gate?.degraded_sources?.length ?? 0} degraded sources).
+          </p>
+
+          <div className="sig-table-wrap">
+            <table className="sig-table">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Status</th>
+                  <th>HTTP</th>
+                  <th>Records</th>
+                  <th>Method / Cadence</th>
+                  <th>ToS</th>
+                  <th>Last Fetched (PT)</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.sources_status.map((s) => (
+                  <tr key={s.source}>
+                    <td>
+                      <a href={s.url} target="_blank" rel="noopener noreferrer">
+                        {s.source}
+                      </a>
+                      {s.unofficial && <span className="sig-tag ic-tag--unoff">UNOFFICIAL</span>}
+                    </td>
+                    <td>
+                      <span className={`ic-pill ic-pill--${s.status}`}>{s.status.replace("_", " ")}</span>
+                    </td>
+                    <td className="ic-mono">{s.http_status ?? "N/A"}</td>
+                    <td className="ic-mono">{s.records_count}</td>
+                    <td>
+                      {s.method} / {s.cadence}
+                    </td>
+                    <td>{s.tos_status}</td>
+                    <td className="ic-mono">
+                      {s.last_successful_fetch ? formatPacificPT(s.last_successful_fetch) : "Not fetched"}
+                    </td>
+                    <td>{s.note || s.last_error || ""}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* 15. Known Limitations */}
+        <section className="cm-block" id="ic-limits" aria-labelledby="h-limits">
+          <h2 id="h-limits">Known Limitations</h2>
+          <ul className="ic-list">
+            <li>
+              <strong>Proxy is an ESTIMATE, not true idle compute:</strong> No public API reports private
+              utilization inside hyperscalers or enterprise clusters. Proxy scores reflect public rental supply
+              and pricing slack only.
+            </li>
+            <li>
+              <strong>Never convert dollars to MW:</strong> GPU rental prices, token revenue estimates, and
+              OpenRouter statistics stay in dollars and tokens. They never enter Hypergrid data.json commitment
+              rows or MW totals.
+            </li>
+            <li>
+              <strong>OpenRouter never names a data center:</strong> The Where Models Run panel stops strictly
+              at provider name, region tag, and provider country codes.
+            </li>
+            <li>
+              <strong>Unofficial endpoints may break:</strong> io.net and Spheron use undocumented public
+              endpoints and are labeled UNOFFICIAL throughout the UI and data files.
+            </li>
+            <li>
+              <strong>Cloudflare blocking varies by runner IP:</strong> Akash Console API returned HTTP 200 on
+              this run, but Cloudflare may challenge GitHub Actions or curl clients on some IPs; the connector
+              detects HTML challenges and fails gracefully.
+            </li>
+            <li>
+              <strong>OpenRouter Datasets requires an API key:</strong> Weekly token totals stay in a clear key
+              not set state until OPENROUTER_API_KEY is configured. Web pages on openrouter.ai are never scraped.
+            </li>
+            <li>
+              <strong>FreeInference back-test is a small pilot:</strong> Current overlap is {bt.sample_size} UTC
+              hours over 3 days against a 6-online-GPU academic fleet. Longer hourly history is needed before
+              drawing statistical conclusions.
+            </li>
           </ul>
         </section>
 
         <p className="cm-credit">
           Built by{" "}
-          <a href="https://x.com/davidtphung" target="_blank" rel="noopener noreferrer">David T Phung</a>
+          <a href="https://x.com/davidtphung" target="_blank" rel="noopener noreferrer">
+            David T Phung
+          </a>
         </p>
       </div>
     </div>
-  );
-}
-
-function PriceChart({ series }: { series: Series[] }) {
-  if (series.length === 0) return <p className="cm-status">No price series for this GPU yet.</p>;
-  const width = 640;
-  const height = 200;
-  const pad = { l: 48, r: 12, t: 12, b: 28 };
-  const values = series.flatMap((item) => item.points.map((point) => point.v));
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const span = max - min || 1;
-  const times = series.flatMap((item) => item.points.map((point) => Date.parse(point.t))).filter((t) => !Number.isNaN(t));
-  const tMin = Math.min(...times);
-  const tMax = Math.max(...times);
-  const tSpan = tMax - tMin || 1;
-  const xOf = (t: string, index: number, count: number) => {
-    const parsed = Date.parse(t);
-    if (Number.isNaN(parsed) || tMax === tMin) {
-      return pad.l + ((count <= 1 ? 0.5 : index / Math.max(1, count - 1)) * (width - pad.l - pad.r));
-    }
-    return pad.l + ((parsed - tMin) / tSpan) * (width - pad.l - pad.r);
-  };
-  const yOf = (value: number) => pad.t + (1 - (value - min) / span) * (height - pad.t - pad.b);
-  return (
-    <figure className="idle-chart">
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Lowest price by source">
-        {[0, 0.5, 1].map((step) => {
-          const value = min + span * step;
-          const y = yOf(value);
-          return (
-            <g key={step}>
-              <line x1={pad.l} x2={width - pad.r} y1={y} y2={y} className="cm-chart__grid" />
-              <text x={4} y={y + 4} className="cm-chart__tick">{`$${value.toFixed(2)}`}</text>
-            </g>
-          );
-        })}
-        {series.map((item, index) => {
-          const color = COLORS[index % COLORS.length];
-          const points = item.points.map((point, pointIndex) => `${xOf(point.t, pointIndex, item.points.length)},${yOf(point.v)}`).join(" ");
-          return (
-            <g key={item.id}>
-              {item.points.length > 1 && <polyline fill="none" stroke={color} strokeWidth="2" points={points} />}
-              {item.points.map((point, pointIndex) => (
-                <circle key={point.t} cx={xOf(point.t, pointIndex, item.points.length)} cy={yOf(point.v)} r="3.5" fill={color} />
-              ))}
-            </g>
-          );
-        })}
-      </svg>
-      <ul className="cm-chart__legend">
-        {series.map((item, index) => (
-          <li key={item.id}>
-            <span className="cm-chart__swatch" style={{ background: COLORS[index % COLORS.length] }} />
-            {item.source}{item.billing_type ? `, ${item.billing_type}` : ""} <Tag>{item.kind || "FACT"}</Tag>
-          </li>
-        ))}
-      </ul>
-    </figure>
-  );
-}
-
-function Calculator({
-  data, rentIndex, setRentIndex, modelIndex, setModelIndex, speedId, setSpeedId, utilization, setUtilization,
-}: {
-  data: IdleData;
-  rentIndex: number;
-  setRentIndex: (value: number) => void;
-  modelIndex: number;
-  setModelIndex: (value: number) => void;
-  speedId: string;
-  setSpeedId: (value: string) => void;
-  utilization: number;
-  setUtilization: (value: number) => void;
-}) {
-  const rents = data.calculator.rents;
-  const models = data.token_prices.filter((model) => model.prompt_per_token != null && model.completion_per_token != null);
-  const speeds = data.calculator.throughput;
-  const rent = rents[rentIndex];
-  const model = models[modelIndex];
-  const speed = speeds.find((item) => item.id === speedId) || speeds[0];
-  const util = utilization / 100;
-  const full = rent && model && speed ? revenueAt(speed.tokens_per_s, model.prompt_per_token || 0, model.completion_per_token || 0, 1) : null;
-  const revenue = full == null ? null : full * util;
-  const breakeven = full && full > 0 && rent ? rent.price_per_gpu_hour_usd / full : null;
-  const breakevenPct = breakeven == null ? null : Math.max(0, Math.min(1, breakeven)) * 100;
-  return (
-    <section className="cm-block" aria-labelledby="calculator">
-      <h2 id="calculator">Rent versus revenue</h2>
-          <p className="cm-note">
-            <Tag>FACT</Tag> Inputs are the rent, the token price, and the InferenceX throughput.
-          </p>
-          <p className="cm-note">
-            <Tag>ESTIMATE</Tag> Output is revenue and the break-even utilization. Mix is {data.calculator.blend}.
-          </p>
-      <div className="idle-form">
-        <label>
-          GPU rent
-          <select value={rentIndex} onChange={(event) => setRentIndex(Number(event.target.value))}>
-            {rents.map((item, index) => (
-              <option key={`${item.instance_type}-${item.billing_type}-${index}`} value={index}>
-                {item.gpu_model} {item.instance_type} {item.billing_type} {money(item.price_per_gpu_hour_usd)} ({item.source})
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Token price
-          <select value={modelIndex} onChange={(event) => setModelIndex(Number(event.target.value))}>
-            {models.map((item, index) => (
-              <option key={item.id} value={index}>{item.name || item.id}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Per-user speed
-          <select value={speed?.id || ""} onChange={(event) => setSpeedId(event.target.value)}>
-            {speeds.map((item) => (
-              <option key={item.id} value={item.id}>{item.label} ({item.tokens_per_s} tok/s per GPU)</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Utilization assumption {utilization}%
-          <input type="range" min={0} max={100} value={utilization} onChange={(event) => setUtilization(Number(event.target.value))} />
-        </label>
-      </div>
-      {rent && model && speed && full != null && revenue != null && (
-        <div className="idle-callout">
-          <p><Tag>FACT</Tag> Rent {money(rent.price_per_gpu_hour_usd)} per GPU-hour. Prompt {perMillion(model.prompt_per_token)} and output {perMillion(model.completion_per_token)} per million tokens. Throughput {speed.tokens_per_s} tok/s.</p>
-          <p><Tag>ESTIMATE</Tag> Revenue at this utilization: {money(revenue)} per GPU-hour. Revenue if the GPU stayed full: {money(full)} per GPU-hour.</p>
-          <p><Tag>ESTIMATE</Tag> Break-even utilization: {breakeven == null ? "not defined" : `${(breakeven * 100).toFixed(1)}%`}.</p>
-          <div className="idle-bar" role="img" aria-label="Utilization against the break-even line">
-            <div className="idle-bar__track">
-              <div className="idle-bar__fill" style={{ width: `${utilization}%` }} />
-              {breakevenPct != null && <div className="idle-bar__mark" style={{ left: `${breakevenPct}%` }} />}
-            </div>
-          </div>
-          <p className="cm-note">The bar is the utilization you set. The mark is the break-even line.</p>
-          <p className="cm-note">{speed.source}. <a href={speed.url}>InferenceX</a></p>
-        </div>
-      )}
-    </section>
   );
 }

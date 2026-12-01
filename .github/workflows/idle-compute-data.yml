@@ -23,20 +23,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: "pip"
           cache-dependency-path: "monitor/requirements.txt"
-      
+
       - name: Install Python dependencies
         run: pip install -r monitor/requirements.txt
-      
+
       - name: Run pipeline
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SHADEFORM_API_KEY: ${{ secrets.SHADEFORM_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python -m monitor.pipeline
-        continue-on-error: true
-      
+
       - name: Commit data files when they change
         run: |
           git add public/data/idle-compute
@@ -55,15 +58,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
-      
+
       - run: npm ci
       - run: npm run build
-      
+
       - name: Deploy dist to gh-pages
         env:
           GH_TOKEN: ${{ github.token }}

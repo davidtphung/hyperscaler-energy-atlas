@@ -1,108 +1,143 @@
-"""Idle proxy formula. The score is an ESTIMATE and stays on a 0 to 100 scale."""
+"""Unit tests for the IdleProxyCalculator formula and confidence scoring."""
 
+import json
 from datetime import datetime, timezone
-from decimal import Decimal
-
 import pytest
 
 from monitor.lib.idle_proxy import IdleProxyCalculator
 
-
-def calc():
-    return IdleProxyCalculator()
+NOW = datetime(2026, 12, 1, 9, 0, 0, tzinfo=timezone.utc)
 
 
-def test_weights_sum_to_one():
-    weights = calc().weights
-    assert sum(weights.values()) == pytest.approx(1.0)
+def test_weights_validation_rejects_bad_sum_and_negative():
+    with pytest.raises(ValueError):
+        IdleProxyCalculator(weights={"availability": 0.5, "price_softness": 0.2})
+
+    with pytest.raises(ValueError):
+        IdleProxyCalculator(
+            weights={
+                "availability": 1.2,
+                "price_softness": -0.2,
+            }
+        )
 
 
-def test_full_signals_score_100_and_zero():
-    proxy = calc().calculate(
-        "Example",
-        "H100",
-        {
-            "num_sources": 2,
-            "in_stock": True,
-            "available_ratio": 1,
-            "price_per_gpu_hour_usd": 2,
-            "offered": 10,
-            "rented": 0,
+def test_full_slack_vs_full_tight_bounds():
+    calc = IdleProxyCalculator(min_sources=2, min_history_days=7)
+
+    tight = calc.calculate(
+        provider="Akash",
+        gpu_model="B300",
+        current_data={
+            "num_sources": 3,
+            "available_count": 0,
+            "total_count": 16,
+            "hired_count": 16,
+            "price_per_gpu_hour_usd": 12.0,
         },
-        {
-            "days_available": 7,
-            "price_history_7d": [3, 3, 3],
-            "price_24h_ago": 3,
-            "token_volume_trend": -0.2,
+        historical_data={
+            "days_available": 14,
+            "price_history_7d": [9.0, 9.5, 9.2],
+            "price_24h_ago": 9.0,
+            "token_volume_trend": 0.30,
         },
+        computed_at=NOW,
     )
-    assert float(proxy.score) == pytest.approx(100.0)
-    assert 0 <= float(proxy.confidence) <= 1
 
-    tight = calc().calculate(
-        "Example",
-        "H100",
-        {
-            "num_sources": 2,
-            "available_ratio": 0,
-            "price_per_gpu_hour_usd": 5,
-            "offered": 1,
-            "rented": 10,
+    slack = calc.calculate(
+        provider="Akash",
+        gpu_model="A100",
+        current_data={
+            "num_sources": 3,
+            "available_count": 16,
+            "total_count": 16,
+            "hired_count": 0,
+            "price_per_gpu_hour_usd": 0.70,
         },
-        {
-            "days_available": 7,
-            "price_history_7d": [3, 3, 3],
-            "price_24h_ago": 3,
-            "token_volume_trend": 0.2,
+        historical_data={
+            "days_available": 14,
+            "price_history_7d": [1.0, 1.05, 1.0],
+            "price_24h_ago": 1.0,
+            "token_volume_trend": -0.25,
         },
+        computed_at=NOW,
     )
-    assert float(tight.score) == pytest.approx(0.0)
+
+    assert float(tight.score) == pytest.approx(0.0, abs=0.01)
+    assert float(slack.score) == pytest.approx(100.0, abs=0.01)
+    assert float(tight.confidence) == pytest.approx(1.0, abs=0.01)
+    assert float(slack.confidence) == pytest.approx(1.0, abs=0.01)
+    # Never emit em or en dashes in explanations
+    assert "\u2014" not in (tight.explanation or "")
+    assert "\u2013" not in (tight.explanation or "")
 
 
-def test_missing_signals_are_not_treated_as_neutral_fills():
-    """A single present signal of 1 scores 100, with confidence pulled down."""
-    proxy = calc().calculate(
-        "Example",
-        "H100",
-        {"num_sources": 1, "available_ratio": 1, "price_per_gpu_hour_usd": None},
-        {"days_available": 0},
-    )
-    assert float(proxy.score) == pytest.approx(100.0)
-    assert float(proxy.confidence) < 0.8
+def test_runpod_stock_status_ordering():
+    calc = IdleProxyCalculator()
+    scores = {}
+    for status in ("Low", "Medium", "High"):
+        res = calc.calculate(
+            provider="RunPod",
+            gpu_model="H100",
+            current_data={"num_sources": 2, "stock_status": status},
+            historical_data={"days_available": 1},
+            computed_at=NOW,
+        )
+        scores[status] = float(res.score)
+
+    assert scores["Low"] < scores["Medium"] < scores["High"]
 
 
-def test_price_softness_and_momentum_directions():
-    calculator = calc()
-    soft = calculator._calc_price_softness(
-        {"price_per_gpu_hour_usd": 2.6},
-        {"price_history_7d": [3, 3, 3]},
+def test_missing_history_penalizes_confidence_not_score_scale():
+    calc = IdleProxyCalculator(min_sources=2, min_history_days=7)
+
+    day1 = calc.calculate(
+        provider="Shadeform",
+        gpu_model="H100",
+        current_data={
+            "num_sources": 1,
+            "available_count": 5,
+            "total_count": 100,
+            "hired_count": 95,
+        },
+        historical_data={"days_available": 1},
+        computed_at=NOW,
     )
-    tight = calculator._calc_price_softness(
-        {"price_per_gpu_hour_usd": 3.7},
-        {"price_history_7d": [3, 3, 3]},
+    day14 = calc.calculate(
+        provider="Shadeform",
+        gpu_model="H100",
+        current_data={
+            "num_sources": 3,
+            "available_count": 5,
+            "total_count": 100,
+            "hired_count": 95,
+            "price_per_gpu_hour_usd": 3.5,
+        },
+        historical_data={
+            "days_available": 14,
+            "price_history_7d": [3.5, 3.5, 3.5],
+            "price_24h_ago": 3.5,
+            "token_volume_trend": 0.0,
+        },
+        computed_at=NOW,
     )
-    assert soft == 1.0
-    assert tight == 0.0
-    falling = calculator._calc_price_momentum(
-        {"price_per_gpu_hour_usd": 2.5},
-        {"price_24h_ago": 3},
-    )
-    rising = calculator._calc_price_momentum(
-        {"price_per_gpu_hour_usd": 3.4},
-        {"price_24h_ago": 3},
-    )
-    assert falling == 1.0
-    assert rising == 0.0
+
+    assert float(day1.score) == pytest.approx(5.0, abs=0.1)
+    assert float(day1.confidence) < float(day14.confidence)
+    comps = json.loads(day1.components_json)
+    assert comps["availability"] == pytest.approx(0.05, abs=0.001)
+    assert comps["price_softness"] is None
+    assert comps["price_momentum"] is None
 
 
-def test_score_stays_inside_bounds():
-    proxy = calc().calculate(
-        "Example",
-        "A100",
-        {"num_sources": 1, "available_ratio": 0.31, "price_per_gpu_hour_usd": 1.5, "offered": 4, "rented": 2},
-        {"days_available": 1, "price_history_7d": [1.4], "price_24h_ago": 1.45, "token_volume_trend": 0.01},
+def test_no_signals_defaults_neutral_with_low_confidence():
+    calc = IdleProxyCalculator()
+    res = calc.calculate(
+        provider="Unknown",
+        gpu_model="H100",
+        current_data={"num_sources": 1},
+        historical_data={"days_available": 0},
+        computed_at=NOW,
     )
-    assert 0 <= float(proxy.score) <= 100
-    assert 0 <= float(proxy.confidence) <= 1
-    assert proxy.computed_at <= datetime.now(timezone.utc)
-    Decimal(proxy.score)
+    assert float(res.score) == 50.0
+    assert float(res.confidence) <= 0.20

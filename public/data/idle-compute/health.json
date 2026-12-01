@@ -1,8 +1,219 @@
 {
   "status": "ok",
-  "last_run": "2026-12-01T08:45:03+00:00",
-  "quotes_count": 635,
-  "proxies_count": 191,
-  "sources_ok": 11,
-  "sources_failed": 7
+  "last_run_utc": "2026-12-01T09:42:25+00:00",
+  "run_id": "e028fff2-00eb-4b02-b5e6-0811217851ec",
+  "sources_ok": 13,
+  "sources_total": 23,
+  "quotes_count": 545,
+  "proxies_count": 56,
+  "price_series_count": 104,
+  "sources": [
+    {
+      "source": "Shadeform",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 83,
+      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_error": null
+    },
+    {
+      "source": "Vast.ai",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 10,
+      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_error": null
+    },
+    {
+      "source": "RunPod",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 69,
+      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_error": null
+    },
+    {
+      "source": "Akash",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 29,
+      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_error": null
+    },
+    {
+      "source": "io.net (unofficial)",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": true,
+      "records_count": 11,
+      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_error": null
+    },
+    {
+      "source": "Spheron (unofficial)",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": true,
+      "records_count": 202,
+      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_error": null
+    },
+    {
+      "source": "OpenRouter",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 838,
+      "last_successful_fetch": "2026-12-01T09:42:27+00:00",
+      "last_error": null
+    },
+    {
+      "source": "Ornn OCPI",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 97,
+      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_error": null
+    },
+    {
+      "source": "Hugging Face",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 55,
+      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_error": null
+    },
+    {
+      "source": "Epoch AI",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 17,
+      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_error": null
+    },
+    {
+      "source": "Verda",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 31,
+      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_error": null
+    },
+    {
+      "source": "rentgpu.link",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 110,
+      "last_successful_fetch": "2026-12-01T09:42:26+00:00",
+      "last_error": null
+    },
+    {
+      "source": "FreeInference",
+      "status": "ok",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 496,
+      "last_successful_fetch": "2026-12-01T09:42:26+00:00",
+      "last_error": null
+    },
+    {
+      "source": "OpenRouter Datasets",
+      "status": "key_not_set",
+      "http_status": 401,
+      "unofficial": false,
+      "records_count": 0,
+      "last_successful_fetch": null,
+      "last_error": "OPENROUTER_API_KEY not set (endpoint returned HTTP 401 without key)"
+    },
+    {
+      "source": "Silicon Data GPU Index",
+      "status": "unavailable",
+      "http_status": 405,
+      "unofficial": false,
+      "records_count": 0,
+      "last_successful_fetch": null,
+      "last_error": "HTTP 405 on unauthenticated GET; docs confirm paid Plus/Pro Bearer subscription required"
+    },
+    {
+      "source": "AIMultiple GPU Pricing",
+      "status": "unavailable",
+      "http_status": 404,
+      "unofficial": false,
+      "records_count": 0,
+      "last_successful_fetch": null,
+      "last_error": "HTTP 404 Not Found on 1 Dec 2026"
+    },
+    {
+      "source": "GPUs.io",
+      "status": "secondary_skipped",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 0,
+      "last_successful_fetch": null,
+      "last_error": null
+    },
+    {
+      "source": "GetDeploying",
+      "status": "secondary_skipped",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 0,
+      "last_successful_fetch": null,
+      "last_error": null
+    },
+    {
+      "source": "Flopper.io",
+      "status": "secondary_skipped",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 0,
+      "last_successful_fetch": null,
+      "last_error": null
+    },
+    {
+      "source": "Prime Intellect",
+      "status": "key_not_set",
+      "http_status": 403,
+      "unofficial": false,
+      "records_count": 0,
+      "last_successful_fetch": null,
+      "last_error": "HTTP 403 Not authenticated without Bearer API key"
+    },
+    {
+      "source": "TensorDock",
+      "status": "key_not_set",
+      "http_status": 200,
+      "unofficial": false,
+      "records_count": 0,
+      "last_successful_fetch": null,
+      "last_error": "HTTP 200 empty locations list without Bearer token"
+    },
+    {
+      "source": "Lambda Cloud API",
+      "status": "key_not_set",
+      "http_status": 401,
+      "unofficial": false,
+      "records_count": 0,
+      "last_successful_fetch": null,
+      "last_error": "HTTP 401 invalid/missing API key"
+    },
+    {
+      "source": "SF Compute Order Book",
+      "status": "key_not_set",
+      "http_status": 400,
+      "unofficial": false,
+      "records_count": 0,
+      "last_successful_fetch": null,
+      "last_error": "HTTP 400/401 requires Bearer token"
+    }
+  ]
 }
