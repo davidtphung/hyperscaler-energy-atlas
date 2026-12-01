@@ -150,12 +150,26 @@ class IdleProxyCalculator:
         else:
             confidence_factors.append(0.5)  # Partial penalty
         
-        # Calculate weighted score
+        # Weighted score across the signals that exist.
+        # Missing signals lower confidence. They are not filled with a neutral value
+        # and they are not averaged in from another source.
+        present = {
+            name: value
+            for name, value in components.to_dict().items()
+            if value is not None
+        }
+        if not present:
+            raise ValueError("no proxy components")
+        weight_sum = sum(self.weights[name] for name in present)
         score = Decimal(0)
-        for component_name, weight in self.weights.items():
-            value = getattr(components, component_name)
-            if value is not None:
-                score += Decimal(str(value * weight * 100))
+        for name, value in present.items():
+            score += Decimal(str(value)) * Decimal(str(self.weights[name]))
+        score = (score / Decimal(str(weight_sum))) * Decimal(100)
+        if score < 0:
+            score = Decimal(0)
+        if score > 100:
+            score = Decimal(100)
+        score = score.quantize(Decimal("0.1"))
         
         # Calculate confidence
         num_sources = current_data.get("num_sources", 1)
@@ -192,6 +206,10 @@ class IdleProxyCalculator:
         
         Uses in_stock flags and listings_count, compared to 30-day history.
         """
+        if current.get("available_ratio") is not None:
+            ratio = float(current["available_ratio"])
+            return max(0.0, min(1.0, ratio))
+
         in_stock = current.get("in_stock")
         listings_count = current.get("listings_count")
         
@@ -290,8 +308,12 @@ class IdleProxyCalculator:
         
         Vast.ai specific: ratio of offered to rented GPUs.
         """
-        offered = current.get("vast_offered")
-        rented = current.get("vast_rented")
+        offered = current.get("offered")
+        if offered is None:
+            offered = current.get("vast_offered")
+        rented = current.get("rented")
+        if rented is None:
+            rented = current.get("vast_rented")
         
         if offered is None or rented is None:
             return None

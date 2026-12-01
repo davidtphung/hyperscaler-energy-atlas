@@ -11,7 +11,7 @@ Schema:
 """
 
 import logging
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 import duckdb
@@ -28,6 +28,37 @@ from monitor.lib.schema import (
 
 
 logger = logging.getLogger(__name__)
+
+
+def _as_naive_utc(value):
+    if value is None:
+        return None
+    if isinstance(value, datetime) and value.tzinfo is not None:
+        return value.astimezone(timezone.utc).replace(tzinfo=None)
+    return value
+
+
+def _quote_row(quote: Quote) -> dict:
+    billing = quote.billing_type.value if hasattr(quote.billing_type, "value") else str(quote.billing_type)
+    price = quote.price_per_gpu_hour_usd
+    return {
+        "quote_id": quote.quote_id,
+        "observed_at_utc": _as_naive_utc(quote.observed_at_utc),
+        "source": quote.source,
+        "provider": quote.provider,
+        "gpu_model": quote.gpu_model,
+        "gpu_count": quote.gpu_count,
+        "region": quote.region,
+        "billing_type": billing,
+        "price_per_gpu_hour_usd": float(price) if price is not None else None,
+        "currency_original": quote.currency_original,
+        "in_stock": quote.in_stock,
+        "listings_count": quote.listings_count,
+        "source_url": quote.source_url,
+        "source_timestamp": _as_naive_utc(quote.source_timestamp),
+        "ingest_run_id": quote.ingest_run_id,
+        "raw_payload_hash": quote.raw_payload_hash,
+    }
 
 
 class Storage:
@@ -172,13 +203,18 @@ class Storage:
         if not quotes:
             return
         
-        # Add quote_id based on deduplication key
+        rows = []
+        seen = set()
         for q in quotes:
-            hour = q.observed_at_utc.replace(minute=0, second=0, microsecond=0)
-            q.quote_id = f"{q.source}|{q.provider}|{q.gpu_model}|{hour.isoformat()}"  # type: ignore
-        
-        # Convert to DataFrame
-        rows = [q.model_dump() for q in quotes]
+            if not q.quote_id:
+                hour = q.observed_at_utc.replace(minute=0, second=0, microsecond=0)
+                region = q.region or ""
+                billing = q.billing_type.value if hasattr(q.billing_type, "value") else str(q.billing_type)
+                q.quote_id = f"{q.source}|{q.provider}|{q.gpu_model}|{q.gpu_count}|{region}|{billing}|{hour.isoformat()}"
+            if q.quote_id in seen:
+                continue
+            seen.add(q.quote_id)
+            rows.append(_quote_row(q))
         df = pl.DataFrame(rows)
         
         # Register as temp table
@@ -191,8 +227,18 @@ class Storage:
         """)
         
         self.conn.execute("""
-            INSERT INTO quotes
-            SELECT * FROM temp_quotes
+            INSERT INTO quotes (
+                quote_id, observed_at_utc, source, provider, gpu_model, gpu_count,
+                region, billing_type, price_per_gpu_hour_usd, currency_original,
+                in_stock, listings_count, source_url, source_timestamp,
+                ingest_run_id, raw_payload_hash
+            )
+            SELECT
+                quote_id, observed_at_utc, source, provider, gpu_model, gpu_count,
+                region, billing_type, price_per_gpu_hour_usd, currency_original,
+                in_stock, listings_count, source_url, source_timestamp,
+                ingest_run_id, raw_payload_hash
+            FROM temp_quotes
         """)
         
         self.conn.unregister("temp_quotes")
@@ -208,7 +254,13 @@ class Storage:
             hour = p.computed_at.replace(minute=0, second=0, microsecond=0)
             p.proxy_id = f"{p.provider}|{p.gpu_model}|{hour.isoformat()}"  # type: ignore
         
-        rows = [p.model_dump() for p in proxies]
+        rows = []
+        for p in proxies:
+            row = p.model_dump()
+            row["score"] = float(row["score"])
+            row["confidence"] = float(row["confidence"])
+            row["computed_at"] = _as_naive_utc(row["computed_at"])
+            rows.append(row)
         df = pl.DataFrame(rows)
         self.conn.register("temp_proxy", df)
         

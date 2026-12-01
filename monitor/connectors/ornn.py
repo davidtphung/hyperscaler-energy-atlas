@@ -1,74 +1,38 @@
-"""
-Connector for Ornn Compute Price Index (OCPI).
+"""Ornn OCPI daily index. Anonymous callers get the latest day."""
 
-Daily transaction-based index. Free tier gives 3 months of history.
-"""
-
+import json
 import logging
-from decimal import Decimal
-from dateutil.parser import parse as parse_date
-from monitor.connectors.base import BaseConnector, FetchResult
-from monitor.lib.schema import IndexValue
 
+from monitor.connectors.base import BaseConnector, fail_result, ok_result
+from monitor.connectors.parse import evidence_snippet, looks_like_html, parse_ornn
 
 logger = logging.getLogger(__name__)
 
 
 class OrnnConnector(BaseConnector):
-    """
-    Ornn Compute Price Index connector.
-    
-    Daily transacted GPU rental prices.
-    Free tier: 3 months history. Rate limited per IP.
-    """
-    
     API_URL = "https://api.ornnai.com/api/daily-index/all"
-    
-    def __init__(self):
+
+    def __init__(self, fixtures: dict | None = None):
         super().__init__(
             source_name="Ornn OCPI",
             source_url=self.API_URL,
             method="api",
             cadence="daily",
-            tos_status="allowed",
+            tos_status="free anonymous tier, rate limited per IP; history API needs a key",
             rate_limit_per_minute=10,
         )
-    
-    async def fetch(self, run_id: str) -> FetchResult:
-        """
-        Fetch daily index from Ornn.
-        
-        Expected response:
-        {
-          "indices": [
-            {
-              "date": "2026-11-30",
-              "gpu": "H100 SXM",
-              "price": 3.13
-            }
-          ]
-        }
-        """
+        self.fixtures = fixtures
+
+    async def fetch(self, run_id: str):
+        del run_id
+        http = await self._request(self.API_URL)
+        if http.error and http.status is None:
+            return fail_result(self, http, http.error, http.error)
+        if looks_like_html(http.text) or http.status != 200:
+            return fail_result(self, http, f"Ornn HTTP {http.status}", evidence_snippet(http.text))
         try:
-            data = await self._get_json(self.API_URL)
-            
-            indices_list = data.get("indices", [])
-            if not indices_list:
-                error_msg = "Ornn returned no indices"
-                logger.warning(error_msg)
-                self.metadata.last_error = error_msg
-                return FetchResult([], self.metadata)
-            
-            self.metadata.last_successful_fetch = self._now_utc()
-            self.metadata.last_error = None
-            
-            logger.info(f"Ornn: fetched {len(indices_list)} index values")
-            
-            # Note: Returns index values, not quotes
-            return FetchResult([], self.metadata)
-        
-        except Exception as e:
-            error_msg = f"Ornn fetch failed: {e}"
-            logger.error(error_msg)
-            self.metadata.last_error = error_msg
-            return FetchResult([], self.metadata, error_msg)
+            rows = parse_ornn(json.loads(http.text))
+        except Exception as exc:
+            return fail_result(self, http, f"Ornn parse failed: {exc}", evidence_snippet(http.text))
+        logger.info("Ornn: %s index rows", len(rows))
+        return ok_result(self, http, [], [], {"indices": rows})

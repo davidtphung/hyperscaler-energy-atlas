@@ -1,158 +1,47 @@
-"""
-Connector for Shadeform instance types API.
+"""Shadeform instance types. City-level availability. Prices are cents per instance."""
 
-Best source for idle map: availability by cloud and city.
-API: https://api.shadeform.ai/v1/instances/types
-"""
-
+import json
 import logging
-from decimal import Decimal
-from monitor.connectors.base import BaseConnector, FetchResult
-from monitor.lib.schema import Quote, BillingType, DataGap
 
+from monitor.connectors.base import BaseConnector, fail_result, ok_result
+from monitor.connectors.parse import evidence_snippet, looks_like_html, parse_shadeform
 
 logger = logging.getLogger(__name__)
 
 
 class ShadeformConnector(BaseConnector):
-    """
-    Shadeform instance types API connector.
-    
-    Returns 300+ instance types across 18 clouds with city-level availability.
-    Docs say API key but responded without one on 1 Dec 2026.
-    """
-    
     API_URL = "https://api.shadeform.ai/v1/instances/types"
-    
-    def __init__(self, api_key: str | None = None):
+
+    def __init__(self, api_key: str | None = None, fixtures: dict | None = None):
         super().__init__(
             source_name="Shadeform",
             source_url=self.API_URL,
             method="api",
-            cadence="on-demand",
-            tos_status="allowed",
-            rate_limit_per_minute=30,
+            cadence="hourly",
+            tos_status="documented API; a key is recommended and the endpoint answered without one on 1 Dec 2026",
         )
         self.api_key = api_key
-    
-    async def fetch(self, run_id: str) -> FetchResult:
-        """
-        Fetch instance types from Shadeform.
-        
-        Expected response:
-        {
-          "instance_types": [
-            {
-              "cloud": "lambda",
-              "instance_type": "gpu_1x_h100_sxm5",
-              "gpu_type": "H100",
-              "num_gpus": 1,
-              "regions": [
-                {
-                  "name": "us-tx-1",
-                  "city": "Austin",
-                  "state": "TX",
-                  "country": "US",
-                  "available": true
-                }
-              ],
-              "price": {"on_demand": 2.49, "spot": null}
-            }
-          ]
-        }
-        """
+        self.fixtures = fixtures
+
+    async def fetch(self, run_id: str):
+        headers = {}
+        if self.api_key:
+            headers["X-API-Key"] = self.api_key
+        http = await self._request(self.API_URL, headers=headers or None)
+        if http.error and http.status is None:
+            return fail_result(self, http, http.error, http.error)
+        if looks_like_html(http.text) or http.status != 200:
+            evidence = evidence_snippet(http.text) if http.text else f"HTTP {http.status}"
+            return fail_result(self, http, f"Shadeform HTTP {http.status}", evidence)
         try:
-            headers = {}
-            if self.api_key:
-                headers["Authorization"] = f"Bearer {self.api_key}"
-            
-            data = await self._get_json(self.API_URL, headers)
-            raw_hash = self._hash_payload(str(data))
-            
-            instance_types = data.get("instance_types", [])
-            if not instance_types:
-                error_msg = "Shadeform returned no instance types"
-                logger.warning(error_msg)
-                self.metadata.last_error = error_msg
-                return FetchResult([], self.metadata, error_msg)
-            
-            quotes: list[Quote] = []
-            gaps: list[DataGap] = []
-            observed_at = self._now_utc()
-            
-            for inst in instance_types:
-                cloud = inst.get("cloud")
-                gpu_type = inst.get("gpu_type")
-                num_gpus = inst.get("num_gpus", 1)
-                regions = inst.get("regions", [])
-                price_data = inst.get("price", {})
-                
-                if not cloud or not gpu_type:
-                    continue
-                
-                # Process each region
-                for region in regions:
-                    available = region.get("available")
-                    region_name = region.get("name")
-                    city = region.get("city")
-                    state = region.get("state")
-                    country = region.get("country")
-                    
-                    # Build location string
-                    location_parts = []
-                    if country:
-                        location_parts.append(country)
-                    if city:
-                        location_parts.append(city)
-                    if state:
-                        location_parts.append(state)
-                    location = ", ".join(location_parts) if location_parts else region_name
-                    
-                    # On-demand price
-                    on_demand = price_data.get("on_demand")
-                    if on_demand and available:
-                        try:
-                            quote = Quote(
-                                observed_at_utc=observed_at,
-                                source_timestamp=None,
-                                source=self.source_name,
-                                source_url=self.API_URL,
-                                provider=cloud,
-                                gpu_model=gpu_type,
-                                gpu_count=num_gpus,
-                                region=location,
-                                billing_type=BillingType.ON_DEMAND,
-                                price_per_gpu_hour_usd=Decimal(str(on_demand)),
-                                currency_original="USD",
-                                in_stock=True,
-                                listings_count=None,
-                                ingest_run_id=run_id,
-                                raw_payload_hash=raw_hash,
-                            )
-                            quotes.append(quote)
-                        except Exception as e:
-                            logger.warning(f"Failed to parse Shadeform quote: {e}")
-                    
-                    elif not available:
-                        gaps.append(DataGap(
-                            source=self.source_name,
-                            provider=cloud,
-                            gpu_model=gpu_type,
-                            reason=f"not available in {location}",
-                            observed_at=observed_at,
-                        ))
-            
-            self.metadata.last_successful_fetch = observed_at
-            self.metadata.last_error = None
-            
-            logger.info(
-                f"Shadeform: fetched {len(quotes)} quotes, {len(gaps)} gaps"
+            data = json.loads(http.text)
+            observed = self._now_utc()
+            quotes, rows, extras = parse_shadeform(
+                data, run_id, observed, self._hash_payload(http.text), self.API_URL
             )
-            
-            return FetchResult(quotes, self.metadata)
-        
-        except Exception as e:
-            error_msg = f"Shadeform fetch failed: {e}"
-            logger.error(error_msg)
-            self.metadata.last_error = error_msg
-            return FetchResult([], self.metadata, error_msg)
+        except Exception as exc:
+            return fail_result(self, http, f"Shadeform parse failed: {exc}", evidence_snippet(http.text))
+        if not quotes and not extras.get("summaries"):
+            return fail_result(self, http, "Shadeform returned no instance types", "empty instance_types")
+        logger.info("Shadeform: %s available quotes", len(quotes))
+        return ok_result(self, http, quotes, rows, extras)

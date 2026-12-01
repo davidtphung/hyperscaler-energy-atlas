@@ -31,14 +31,10 @@ jobs:
           cache-dependency-path: "monitor/requirements.txt"
       
       - name: Install Python dependencies
-        run: |
-          cd monitor
-          pip install -r requirements.txt
+        run: pip install -r monitor/requirements.txt
       
       - name: Run pipeline
-        run: |
-          cd monitor
-          python -m monitor.pipeline
+        run: python -m monitor.pipeline
         continue-on-error: true
       
       - name: Commit data files when they change

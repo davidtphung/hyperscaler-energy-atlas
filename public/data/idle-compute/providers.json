@@ -1,0 +1,854 @@
+[
+  {
+    "name": "ParetoAlpha",
+    "slug": "pareto-alpha",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Ionstream",
+    "slug": "ionstream",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Reka",
+    "slug": "reka",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Alibaba",
+    "slug": "alibaba",
+    "headquarters": "SG",
+    "country_codes": [
+      "SG",
+      "CN"
+    ]
+  },
+  {
+    "name": "Moonshot AI",
+    "slug": "moonshotai",
+    "headquarters": "SG",
+    "country_codes": [
+      "SG"
+    ]
+  },
+  {
+    "name": "Recursive",
+    "slug": "recursive",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Novita",
+    "slug": "novita",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Claude Platform on AWS",
+    "slug": "claude-on-aws",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Google",
+    "slug": "google-vertex",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Doubleword",
+    "slug": "doubleword",
+    "headquarters": "GB",
+    "country_codes": [
+      "US",
+      "AU",
+      "JP",
+      "IN",
+      "DE",
+      "IL",
+      "GB",
+      "FR",
+      "FI",
+      "ES",
+      "IS",
+      "CA",
+      "IE",
+      "NL",
+      "SE",
+      "BE",
+      "IT",
+      "PL",
+      "SG",
+      "KR"
+    ]
+  },
+  {
+    "name": "GMICloud",
+    "slug": "gmicloud",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Arcee AI",
+    "slug": "arcee-ai",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Particle AI",
+    "slug": "particle-ai",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Darkbloom",
+    "slug": "darkbloom",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Modal",
+    "slug": "modal",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Sail Research",
+    "slug": "sail-research",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Stealth",
+    "slug": "stealth",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Pareto Inference",
+    "slug": "pareto-inference",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Switchpoint",
+    "slug": "switchpoint",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Pearl Research",
+    "slug": "pearl-research",
+    "headquarters": "IL",
+    "country_codes": [
+      "US",
+      "DE",
+      "CZ",
+      "ES",
+      "SE",
+      "AU",
+      "IL"
+    ]
+  },
+  {
+    "name": "Ollama",
+    "slug": "ollama",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Perplexity",
+    "slug": "perplexity",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Sourceful",
+    "slug": "sourceful",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Mara",
+    "slug": "mara",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Amazon Nova",
+    "slug": "amazon-nova",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "KT",
+    "slug": "kt",
+    "headquarters": "KR",
+    "country_codes": [
+      "KR"
+    ]
+  },
+  {
+    "name": "Groq",
+    "slug": "groq",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "AI21",
+    "slug": "ai21",
+    "headquarters": "IL",
+    "country_codes": []
+  },
+  {
+    "name": "Decart",
+    "slug": "decart",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "PrimaLabs",
+    "slug": "primalabs",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Crucible",
+    "slug": "crucible",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Mancer 2",
+    "slug": "mancer",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Venice",
+    "slug": "venice",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "River",
+    "slug": "river",
+    "headquarters": "US",
+    "country_codes": [
+      "FI",
+      "IS"
+    ]
+  },
+  {
+    "name": "Recraft",
+    "slug": "recraft",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "ModelRun",
+    "slug": "modelrun",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "DekaLLM",
+    "slug": "dekallm",
+    "headquarters": "ID",
+    "country_codes": [
+      "ID"
+    ]
+  },
+  {
+    "name": "Inferact vLLM",
+    "slug": "inferact-vllm",
+    "headquarters": "US",
+    "country_codes": [
+      "US",
+      "FI"
+    ]
+  },
+  {
+    "name": "Minimax",
+    "slug": "minimax",
+    "headquarters": "SG",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "CoreWeave",
+    "slug": "coreweave",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Modular",
+    "slug": "modular",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Ambient",
+    "slug": "ambient",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Baidu",
+    "slug": "baidu",
+    "headquarters": "CN",
+    "country_codes": []
+  },
+  {
+    "name": "Cirrascale",
+    "slug": "cirrascale",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Inceptron",
+    "slug": "inceptron",
+    "headquarters": "SE",
+    "country_codes": [
+      "FI"
+    ]
+  },
+  {
+    "name": "Nex AGI",
+    "slug": "nex-agi",
+    "headquarters": "CN",
+    "country_codes": [
+      "SG"
+    ]
+  },
+  {
+    "name": "DeepSeek",
+    "slug": "deepseek",
+    "headquarters": "CN",
+    "country_codes": []
+  },
+  {
+    "name": "NextBit",
+    "slug": "nextbit",
+    "headquarters": "ES",
+    "country_codes": [
+      "ES"
+    ]
+  },
+  {
+    "name": "Xiaomi",
+    "slug": "xiaomi",
+    "headquarters": "CN",
+    "country_codes": [
+      "SG",
+      "NL"
+    ]
+  },
+  {
+    "name": "Parallel",
+    "slug": "parallel",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Tencent",
+    "slug": "tencent",
+    "headquarters": "CN",
+    "country_codes": [
+      "SG"
+    ]
+  },
+  {
+    "name": "Speechify",
+    "slug": "speechify",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Infermatic",
+    "slug": "infermatic",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Databricks",
+    "slug": "databricks",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Featherless",
+    "slug": "featherless",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Makora",
+    "slug": "makora",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Nvidia",
+    "slug": "nvidia",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "TypeSafe",
+    "slug": "typesafe",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Avian",
+    "slug": "avian",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Clarifai",
+    "slug": "clarifai",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Near AI",
+    "slug": "near-ai",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Quiver",
+    "slug": "quiver",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "StreamLake",
+    "slug": "streamlake",
+    "headquarters": "CN",
+    "country_codes": []
+  },
+  {
+    "name": "Z.AI",
+    "slug": "z-ai",
+    "headquarters": "SG",
+    "country_codes": [
+      "SG"
+    ]
+  },
+  {
+    "name": "AionLabs",
+    "slug": "aion-labs",
+    "headquarters": "IL",
+    "country_codes": []
+  },
+  {
+    "name": "AkashML",
+    "slug": "akashml",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Tenstorrent",
+    "slug": "tenstorrent",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Unbiased",
+    "slug": "unbiased",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "ScaleDown",
+    "slug": "scaledown",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Wafer",
+    "slug": "wafer",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Respan",
+    "slug": "respan",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "OpenInference",
+    "slug": "open-inference",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "xAI",
+    "slug": "xai",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Fish Audio",
+    "slug": "fish-audio",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Upstage",
+    "slug": "upstage",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Sakana AI",
+    "slug": "sakana",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Mistral",
+    "slug": "mistral",
+    "headquarters": "FR",
+    "country_codes": []
+  },
+  {
+    "name": "HeyGen",
+    "slug": "heygen",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Seed",
+    "slug": "seed",
+    "headquarters": "SG",
+    "country_codes": []
+  },
+  {
+    "name": "ElevenLabs",
+    "slug": "elevenlabs",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Liquid",
+    "slug": "liquid",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "AtlasCloud",
+    "slug": "atlas-cloud",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "FakeProvider",
+    "slug": "fake-provider",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Phala",
+    "slug": "phala",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Anthropic",
+    "slug": "anthropic",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "OpenAI",
+    "slug": "openai",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Google AI Studio",
+    "slug": "google-ai-studio",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Inception",
+    "slug": "inception",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Friendli",
+    "slug": "friendli",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Ant Digital",
+    "slug": "antdigital",
+    "headquarters": "SG",
+    "country_codes": [
+      "SG",
+      "MY"
+    ]
+  },
+  {
+    "name": "DigitalOcean",
+    "slug": "digitalocean",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Krea",
+    "slug": "krea",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Poolside",
+    "slug": "poolside",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Meta",
+    "slug": "meta",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Azure",
+    "slug": "azure",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Amazon Bedrock",
+    "slug": "amazon-bedrock",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Cohere",
+    "slug": "cohere",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "VoyageAI by MongoDB",
+    "slug": "voyageai",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Black Forest Labs",
+    "slug": "black-forest-labs",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Runway",
+    "slug": "runway",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Deepgram",
+    "slug": "deepgram",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "StepFun",
+    "slug": "stepfun",
+    "headquarters": "CN",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Thinking Machines",
+    "slug": "thinkingmachines",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Perceptron",
+    "slug": "perceptron",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Inflection",
+    "slug": "inflection",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "AssemblyAI",
+    "slug": "assemblyai",
+    "headquarters": null,
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Relace",
+    "slug": "relace",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Morph",
+    "slug": "morph",
+    "headquarters": "US",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "PrimeIntellect",
+    "slug": "primeintellect",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Cosine",
+    "slug": "cosine",
+    "headquarters": null,
+    "country_codes": []
+  },
+  {
+    "name": "Cerebras",
+    "slug": "cerebras",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Together",
+    "slug": "together",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Fireworks",
+    "slug": "fireworks",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "DeepInfra",
+    "slug": "deepinfra",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "BaseTen",
+    "slug": "baseten",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Parasail",
+    "slug": "parasail",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "SambaNova",
+    "slug": "sambanova",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Nebius",
+    "slug": "nebius",
+    "headquarters": "NL",
+    "country_codes": []
+  },
+  {
+    "name": "Chutes",
+    "slug": "chutes",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "SiliconFlow",
+    "slug": "siliconflow",
+    "headquarters": "SG",
+    "country_codes": [
+      "US"
+    ]
+  },
+  {
+    "name": "Crusoe",
+    "slug": "crusoe",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Io Net",
+    "slug": "io-net",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "InferenceNet",
+    "slug": "inference-net",
+    "headquarters": "US",
+    "country_codes": []
+  },
+  {
+    "name": "Cloudflare",
+    "slug": "cloudflare",
+    "headquarters": "US",
+    "country_codes": []
+  }
+]

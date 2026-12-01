@@ -16,6 +16,24 @@ from monitor.lib.schema import Quote, SourceMetadata
 logger = logging.getLogger(__name__)
 
 
+class HttpResult:
+    """One HTTP call, including failures that still have a status or a body."""
+
+    def __init__(
+        self,
+        status: Optional[int],
+        content_type: str,
+        text: str,
+        error: Optional[str] = None,
+        url: str = "",
+    ):
+        self.status = status
+        self.content_type = content_type
+        self.text = text
+        self.error = error
+        self.url = url
+
+
 class FetchResult:
     """Result of a connector fetch operation."""
     
@@ -24,15 +42,42 @@ class FetchResult:
         quotes: list[Quote],
         metadata: SourceMetadata,
         error: Optional[str] = None,
+        http_status: Optional[int] = None,
+        evidence: Optional[str] = None,
+        rows: Optional[list] = None,
+        extras: Optional[dict] = None,
     ):
         self.quotes = quotes
         self.metadata = metadata
         self.error = error
         self.success = error is None
+        self.http_status = http_status
+        self.evidence = evidence
+        self.rows = rows or []
+        self.extras = extras or {}
     
     def __repr__(self) -> str:
         status = "success" if self.success else f"error: {self.error}"
         return f"<FetchResult {self.metadata.source}: {len(self.quotes)} quotes, {status}>"
+
+
+def fail_result(connector: "BaseConnector", http: Optional[HttpResult], message: str, evidence: Optional[str] = None) -> FetchResult:
+    connector.metadata.last_error = message
+    status = http.status if http else None
+    return FetchResult([], connector.metadata, message, status, evidence or message)
+
+
+def ok_result(
+    connector: "BaseConnector",
+    http: Optional[HttpResult],
+    quotes: list[Quote],
+    rows: Optional[list] = None,
+    extras: Optional[dict] = None,
+) -> FetchResult:
+    connector.metadata.last_successful_fetch = connector._now_utc()
+    connector.metadata.last_error = None
+    status = http.status if http else None
+    return FetchResult(quotes, connector.metadata, None, status, None, rows or [], extras or {})
 
 
 class BaseConnector(ABC):
@@ -66,6 +111,8 @@ class BaseConnector(ABC):
         self.rate_limit_per_minute = rate_limit_per_minute
         self.timeout_seconds = timeout_seconds
         self.max_retries = max_retries
+        # url substring -> (status, body). None means a live request.
+        self.fixtures: Optional[dict] = None
         
         self.metadata = SourceMetadata(
             source=source_name,
@@ -88,6 +135,65 @@ class BaseConnector(ABC):
         """
         pass
     
+    def _user_agent(self) -> str:
+        return (
+            "hypergrid-atlas/1.0 (+https://hypergrid.davidtphung.com; "
+            "public GPU price monitoring)"
+        )
+
+    async def _request(
+        self,
+        url: str,
+        method: str = "GET",
+        headers: Optional[dict] = None,
+        json_body: Optional[dict] = None,
+    ) -> HttpResult:
+        """
+        HTTP request that keeps the status and body when the server
+        returns an error page. Network failures are retried.
+        """
+        if self.fixtures is not None:
+            matches = [item for item in self.fixtures.items() if item[0] in url]
+            if matches:
+                _key, payload = max(matches, key=lambda item: len(item[0]))
+                status, body = payload
+                return HttpResult(status, "", body, None, url)
+            return HttpResult(None, "", "", f"no fixture for {url}", url)
+
+        import asyncio
+
+        hdrs = {"Accept": "application/json, text/csv, text/html;q=0.8", "User-Agent": self._user_agent()}
+        if headers:
+            hdrs.update(headers)
+        attempt = 0
+        last_error = None
+        while attempt < self.max_retries:
+            try:
+                async with httpx.AsyncClient(timeout=self.timeout_seconds, follow_redirects=True) as client:
+                    response = await client.request(method, url, headers=hdrs, json=json_body)
+                    text = response.text
+                    if response.status_code >= 500 and attempt + 1 < self.max_retries:
+                        last_error = f"HTTP {response.status_code}"
+                        attempt += 1
+                        await asyncio.sleep(2 ** attempt)
+                        continue
+                    return HttpResult(
+                        response.status_code,
+                        response.headers.get("content-type", ""),
+                        text,
+                        None,
+                        str(response.url),
+                    )
+            except (httpx.HTTPError, httpx.TimeoutException) as e:
+                last_error = f"{type(e).__name__}: {e}"
+                attempt += 1
+                if attempt < self.max_retries:
+                    logger.warning(
+                        f"{self.source_name}: Attempt {attempt} failed, retrying: {e}"
+                    )
+                    await asyncio.sleep(2 ** attempt)
+        return HttpResult(None, "", "", f"{self.source_name}: {last_error}", url)
+
     async def _get_json(self, url: str, headers: Optional[dict] = None) -> dict:
         """
         HTTP GET returning JSON.

@@ -1,158 +1,108 @@
-"""
-Connector for Vast.ai API.
+"""Vast.ai public bundles search. Place strings are not treated as cities."""
 
-Public API for GPU rental marketplace.
-"""
-
+import asyncio
+import json
 import logging
-from decimal import Decimal
-from monitor.connectors.base import BaseConnector, FetchResult
-from monitor.lib.schema import Quote, BillingType, DataGap
+from urllib.parse import quote
 
+from monitor.connectors.base import BaseConnector, fail_result, ok_result
+from monitor.connectors.parse import evidence_snippet, looks_like_html, parse_vast_offers
 
 logger = logging.getLogger(__name__)
 
+VAST_NAMES = [
+    "H100 PCIE",
+    "H100 NVL",
+    "H100 SXM",
+    "H100",
+    "H200 NVL",
+    "H200 SXM",
+    "H200",
+    "A100 PCIE",
+    "A100 SXM4",
+    "B200",
+    "B300",
+    "GB300",
+    "GB200",
+    "GH200",
+    "L40S",
+    "RTX 4090",
+]
+
 
 class VastAIConnector(BaseConnector):
-    """
-    Vast.ai public API connector.
-    
-    API: https://cloud.vast.ai/api/v0/bundles/
-    Returns available GPU rental offers.
-    """
-    
-    API_URL = "https://cloud.vast.ai/api/v0/bundles/"
-    
-    GPU_MODELS = [
-        "H100 SXM",
-        "H100 PCIe",
-        "H200",
-        "A100 SXM4 80GB",
-        "A100 PCIe 80GB",
-        "A100 SXM4 40GB",
-        "B200",
-        "GH200",
-        "L40S",
-        "RTX 4090",
-    ]
-    
-    def __init__(self):
+    API_URL = "https://console.vast.ai/api/v0/bundles/"
+
+    def __init__(self, fixtures: dict | None = None):
         super().__init__(
             source_name="Vast.ai",
-            source_url="https://vast.ai",
+            source_url=self.API_URL,
             method="api",
-            cadence="on-demand",
-            tos_status="check terms",
+            cadence="hourly",
+            tos_status="documented public search API; terms not fully reviewed",
             rate_limit_per_minute=20,
         )
-    
-    async def fetch(self, run_id: str) -> FetchResult:
-        """
-        Fetch GPU offers from Vast.ai API.
-        
-        Query parameters:
-        - rentable=true - Only rentable offers
-        - num_gpus=1 - Single GPU offers
-        - type=on-demand - On-demand pricing
-        - gpu_name - GPU model filter
-        """
+        self.fixtures = fixtures
+
+    def _url(self, query: dict) -> str:
+        return f"{self.API_URL}?q={quote(json.dumps(query, separators=(',', ':')))}"
+
+    async def fetch(self, run_id: str):
+        offers = []
+        errors = []
+        last_http = None
+        queries = [
+            {
+                "rentable": {"eq": True},
+                "type": "ondemand",
+                "order": [["dph_total", "asc"]],
+                "limit": 64,
+            }
+        ]
+        for name in VAST_NAMES:
+            queries.append({
+                "rentable": {"eq": True},
+                "num_gpus": {"eq": 1},
+                "gpu_frac": {"eq": 1},
+                "type": "ondemand",
+                "gpu_name": {"eq": name},
+                "order": [["dph_total", "asc"]],
+                "limit": 3,
+            })
+        raw_chunks = []
+        for index, query in enumerate(queries):
+            http = await self._request(self._url(query))
+            last_http = http
+            if http.error and http.status is None:
+                errors.append(http.error)
+                continue
+            if looks_like_html(http.text) or http.status != 200:
+                errors.append(f"HTTP {http.status}: {evidence_snippet(http.text)}")
+                continue
+            try:
+                data = json.loads(http.text)
+            except json.JSONDecodeError:
+                errors.append("body was not JSON")
+                continue
+            raw_chunks.append(http.text[:200])
+            batch = data.get("offers") if isinstance(data, dict) else None
+            if isinstance(batch, list):
+                offers.extend(batch)
+            if self.fixtures is not None:
+                break
+            if index + 1 < len(queries):
+                await asyncio.sleep(0.15)
+        if not offers:
+            evidence = errors[0] if errors else "no offers"
+            return fail_result(self, last_http, f"Vast.ai returned no offers. {evidence}", evidence)
         try:
-            quotes: list[Quote] = []
-            gaps: list[DataGap] = []
-            observed_at = self._now_utc()
-            
-            for gpu_model in self.GPU_MODELS:
-                try:
-                    # Build query
-                    query = {
-                        "rentable": {"eq": True},
-                        "num_gpus": {"eq": 1},
-                        "gpu_frac": {"eq": 1.0},
-                        "type": "on-demand",
-                        "gpu_name": {"eq": gpu_model},
-                        "order": [["dph_total", "asc"]],
-                        "limit": 10,  # Top 10 cheapest
-                    }
-                    
-                    import json
-                    query_json = json.dumps(query)
-                    url = f"{self.API_URL}?q={query_json}"
-                    
-                    data = await self._get_json(url)
-                    raw_hash = self._hash_payload(str(data))
-                    
-                    offers = data.get("offers", [])
-                    
-                    if not offers:
-                        gaps.append(DataGap(
-                            source=self.source_name,
-                            provider="Vast.ai",
-                            gpu_model=gpu_model,
-                            reason="no offers returned",
-                            observed_at=observed_at,
-                        ))
-                        continue
-                    
-                    # Take cheapest offer
-                    offer = offers[0]
-                    
-                    price = offer.get("dph_total")
-                    if price is None:
-                        gaps.append(DataGap(
-                            source=self.source_name,
-                            provider="Vast.ai",
-                            gpu_model=gpu_model,
-                            reason="price field missing",
-                            observed_at=observed_at,
-                        ))
-                        continue
-                    
-                    quote = Quote(
-                        observed_at_utc=observed_at,
-                        source_timestamp=None,
-                        source=self.source_name,
-                        source_url=self.API_URL,
-                        provider="Vast.ai",
-                        gpu_model=gpu_model,
-                        gpu_count=1,
-                        region=offer.get("geolocation"),
-                        billing_type=BillingType.ON_DEMAND,
-                        price_per_gpu_hour_usd=Decimal(str(price)),
-                        currency_original="USD",
-                        in_stock=True,  # If in offers, it's available
-                        listings_count=len(offers),
-                        ingest_run_id=run_id,
-                        raw_payload_hash=raw_hash,
-                    )
-                    quotes.append(quote)
-                    
-                    # Small delay between requests
-                    import asyncio
-                    await asyncio.sleep(0.2)
-                
-                except Exception as e:
-                    logger.warning(f"Vast.ai fetch failed for {gpu_model}: {e}")
-                    gaps.append(DataGap(
-                        source=self.source_name,
-                        provider="Vast.ai",
-                        gpu_model=gpu_model,
-                        reason=f"fetch error: {e}",
-                        observed_at=observed_at,
-                    ))
-            
-            if quotes:
-                self.metadata.last_successful_fetch = observed_at
-                self.metadata.last_error = None
-            else:
-                error_msg = "Vast.ai returned no valid quotes"
-                self.metadata.last_error = error_msg
-            
-            logger.info(f"Vast.ai: fetched {len(quotes)} quotes, {len(gaps)} gaps")
-            
-            return FetchResult(quotes, self.metadata)
-        
-        except Exception as e:
-            error_msg = f"Vast.ai fetch failed: {e}"
-            logger.error(error_msg)
-            self.metadata.last_error = error_msg
-            return FetchResult([], self.metadata, error_msg)
+            observed = self._now_utc()
+            quotes, rows, extras = parse_vast_offers(
+                offers, run_id, observed, self._hash_payload("".join(raw_chunks)), self.API_URL
+            )
+        except Exception as exc:
+            return fail_result(self, last_http, f"Vast.ai parse failed: {exc}", str(exc))
+        if errors:
+            extras["partial_errors"] = errors[:5]
+        logger.info("Vast.ai: %s offers", len(rows))
+        return ok_result(self, last_http, quotes, rows, extras)

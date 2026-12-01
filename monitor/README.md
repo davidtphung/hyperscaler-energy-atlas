@@ -1,178 +1,107 @@
-# GPU Idle Compute & Inference Capacity Monitor
+# GPU Idle Compute monitor
 
-Production-grade hourly monitor for GPU availability, pricing, and demand signals across cloud compute providers.
+Hourly readings of public GPU rental feeds and token prices. The site tab is `/idle-compute`. The pipeline writes `public/data/idle-compute/`. It does not edit Hypergrid commitment rows, and it does not convert prices or dollars to MW.
 
-## Honesty Constraint
+No public source reports true idle compute. The tab shows an idle proxy from 0 to 100. That score is an ESTIMATE. Confidence falls when history is short or a signal is missing. Missing signals are not filled in.
 
-**No public source reports true idle compute.** This system computes a **clearly labeled proxy score (0-100)** derived from:
-- Listing counts and in-stock flags
-- Price vs 7-day median (softness indicator)
-- Price momentum (24h change)
-- Marketplace supply/demand where available
-- Demand pressure (inverse of token-sales trend)
+Labels used on the tab:
 
-Each row includes a **confidence score**. The formula is documented in `lib/idle_proxy.py`.
+| Label | Meaning |
+| --- | --- |
+| FACT | A reading from a primary source, with a timestamp in Pacific Time |
+| ESTIMATE | Derived math, including the proxy, revenue, and break-even utilization |
+| CLAIM | Something a person or vendor said that this monitor did not verify |
 
-## Data Sources
+## Source table
 
-| Source | Method | Cadence | ToS Status | URL |
-|--------|--------|---------|------------|-----|
-| rentgpu.link | API (keyless JSON) | ~45 min | Allowed | https://rentgpu.link/api/prices |
-| Vast.ai | API (public) | On-demand | Check terms | https://cloud.vast.ai |
-| GPUs.io | Scrape | Hourly | robots.txt check | https://gpus.io |
-| GetDeploying | Scrape | Static | robots.txt check | https://getdeploying.com |
-| Flopper.io | Scrape | On-demand | robots.txt check | https://flopper.io |
-| Silicon Data Index | Dataset | Daily | Allowed | https://silicondata.ai |
-| FreeInference | API (public) | 1-20 min | Allowed | https://data.freeinference.org |
-| HuggingFace VIDraft | Dataset | Daily | CC BY 4.0 | https://huggingface.co/datasets/VIDraft/ai-model-market-daily |
+Checked from this pipeline. io.net and Spheron are unofficial.
 
-## Setup
+| Source | Method | Cadence | ToS status | What happened |
+| --- | --- | --- | --- | --- |
+| Shadeform | API `GET /v1/instances/types` | Hourly | Documented API. A key is recommended. The endpoint answered without one. | Works. `hourly_price` is cents for the instance. City comes from `display_name`. |
+| Vast.ai | API `GET /api/v0/bundles/` | Hourly | Documented public search. Terms were not fully reviewed. | Works. Place strings are not treated as cities. |
+| RunPod | API GraphQL `gpuTypes` | Hourly | Public query, no key. | Works. Stock is High, Medium, or Low. |
+| io.net | API market snapshot | Hourly | Unofficial explorer endpoint. No public docs found. | Works. Labeled unofficial. |
+| Spheron | API `GET /api/gpu-offers` | Hourly | Unofficial app endpoint. | Works. Labeled unofficial. Multi-GPU per-GPU prices are ESTIMATE (price divided by gpuCount). |
+| Akash | API `GET /v1/gpu-prices` | Hourly | Public console read. Cloudflare may block some clients. | Works from this runner (HTTP 200 JSON). The recorded curl fixture is a Cloudflare HTML block page, and the connector logs that instead of parsing it. |
+| OpenRouter models, providers, endpoints | API only | Hourly | Documented API. Scraping the site is not allowed and is not done. | Works. Country codes come from the providers API. No data center is named. |
+| OpenRouter Datasets | API `GET /api/v1/datasets/rankings-daily` | Daily | CC BY 4.0. Needs any OpenRouter API key. 500 calls a day. | HTTP 401 when `OPENROUTER_API_KEY` is unset. The tab says key not set. The rankings page is not scraped. |
+| Ornn OCPI | API `GET /api/daily-index/all` | Daily | Anonymous tier, rate limited per IP. History on data.ornn.com needs a key (HTTP 401). | Works for the latest day only. H100 SXM, B200, and B300 match the published index. |
+| Hugging Face | API `GET /api/models?sort=createdAt` | Daily | Public Hub API, rate limited. | Works. |
+| Hugging Face VIDraft | Dataset server rows API | Daily | CC BY 4.0 if the server is up. | HTTP 500 from the dataset server. Not used. |
+| Verda | API `GET https://api.datacrunch.io/v1/instance-types` | Hourly | Documented open instance-types endpoint. | Works. List price per GPU. Availability is not in this feed. The pricing HTML page is not parsed. |
+| Epoch AI | Dataset CSV, CC-BY | Weekly | CC-BY. | Works. Power, capital cost, and H100-equivalent columns are not read. Campuses link to Hypergrid row ids. |
+| rentgpu.link | Claimed `GET /api/prices` | Unknown | Not confirmed. | `/api/prices` timed out. The site root is an HTML page, not a JSON feed. Logged unavailable. |
+| FreeInference | Claimed `/api/dashboard` and `/api/history` | Not available | The host is a dataset hub (Harvard MadSys). | Both API paths return HTTP 404. The root is an HTML catalog. No utilization series, so no back-test correlation. |
+| GPUs.io | Page fetch | Not scheduled | Cloudflare challenge. No public JSON API confirmed. | HTTP 403 challenge HTML. Logged unavailable. |
+| GetDeploying | Page fetch | Not scheduled | Public HTML catalog. No JSON price API found. | HTTP 200 HTML ("Compare 130 Cloud Providers"). Logged unavailable as a price feed. |
+| Flopper | Page fetch | Not scheduled | Cloudflare challenge. No public JSON API confirmed. | HTTP 403 challenge HTML. Logged unavailable. |
+| Silicon Data | API `GET /api/gpu-index/index` | Daily with a subscription | Paid. Anonymous GET is not the documented method. | HTTP 200 body says method not allowed (405). Logged unavailable. |
 
-### Quick Start (Docker)
+## Run
+
+From the repo root:
 
 ```bash
-# Build and run with docker-compose
-docker-compose up -d
-
-# API available at http://localhost:8000
-# Health check: http://localhost:8000/health
-```
-
-### Local Development
-
-```bash
-# Install Python 3.12+
-python -m venv venv
-source venv/bin/activate  # or venv\Scripts\activate on Windows
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the pipeline once
+pip install -r monitor/requirements.txt
 python -m monitor.pipeline
-
-# Start the API server
-python -m monitor.api.main
+pytest monitor/tests
 ```
 
-### Environment Variables
+Optional: `OPENROUTER_API_KEY` for the Datasets rankings feed. `SHADEFORM_API_KEY` is sent when set.
+
+Docker:
 
 ```bash
-# Optional: Enable LLM-powered features
-OPENAI_API_KEY=sk-...  # For agent layer (summary, Q&A)
-
-# Optional: Alerting (disabled when unset)
-SLACK_WEBHOOK_URL=https://hooks.slack.com/services/...
-EMAIL_WEBHOOK_URL=https://...
-ALERT_WEBHOOK_URL=https://...
-
-# Optional: Custom config
-CONFIG_PATH=./config.yaml
+docker compose -f monitor/docker-compose.yml up -d
 ```
 
-## Architecture
-
-```
-monitor/
-├── connectors/          # Pluggable data source connectors
-│   ├── base.py         # Base connector interface
-│   ├── rentgpu.py      # rentgpu.link API
-│   ├── vast.py         # Vast.ai API
-│   ├── gpus_io.py      # GPUs.io scraper
-│   ├── getdeploying.py # GetDeploying scraper
-│   ├── flopper.py      # Flopper.io scraper
-│   ├── indices.py      # Silicon, AIMultiple, Ornn indices
-│   ├── freeinference.py # FreeInference API
-│   └── huggingface.py  # HuggingFace dataset
-├── lib/
-│   ├── schema.py       # Pydantic models
-│   ├── storage.py      # DuckDB + Parquet
-│   ├── idle_proxy.py   # Proxy calculation
-│   ├── currency.py     # USD conversion
-│   ├── alerts.py       # Webhook alerting
-│   └── agent.py        # Optional LLM layer
-├── api/
-│   ├── main.py         # FastAPI app
-│   └── routes.py       # Endpoints
-├── tests/
-│   ├── fixtures/       # Recorded API responses
-│   ├── test_connectors.py
-│   ├── test_schema.py
-│   ├── test_idle_proxy.py
-│   └── test_pipeline.py
-├── pipeline.py         # Main orchestrator
-├── config.yaml         # Weights, thresholds
-├── requirements.txt
-├── Dockerfile
-└── docker-compose.yml
-```
-
-## Pipeline Flow
-
-1. **Fetch**: Each connector retrieves data with rate limits, retries, ETag caching
-2. **Validate**: Pydantic models enforce schema
-3. **Normalize**: Convert to unified schema, USD currency
-4. **Upsert**: Dedupe on (source, provider, gpu, observed_at hour) → DuckDB
-5. **Compute Proxy**: Calculate idle capacity score 0-100
-6. **Publish**: Write JSON files to `public/data/idle-compute/`
-7. **Alert**: Send notifications on big changes
+GitHub Actions runs `.github/workflows/idle-compute-data.yml` hourly at minute 05. It commits `public/data/idle-compute/` when the JSON changes. It does not deploy unless the repo variable `DEPLOY_ON_DATA` is true or a manual run asks for a deploy.
 
 ## Outputs
 
-### Static JSON (for gh-pages site)
+- `public/data/idle-compute/latest.json` is the tab snapshot.
+- `public/data/idle-compute/price-history.json` appends one point per source, GPU, and billing type. Sources stay separate.
+- `public/data/idle-compute/history/YYYY-MM-DD.json` is that day's source table.
+- `public/data/idle-compute/health.json` is the run health summary.
+- DuckDB at `monitor/data/monitor.db` stores quotes for the optional API.
 
-- `public/data/idle-compute/latest.json` - Current snapshot
-- `public/data/idle-compute/history/*.parquet` - Daily history
-- `public/data/idle-compute/providers.json` - Provider list
-- `public/data/idle-compute/health.json` - Data freshness
-- `public/data/idle-compute/idle_proxy.json` - Proxy scores
-- `public/data/idle-compute/data-quality.json` - Per-run quality report
+## Idle proxy
 
-### API Endpoints (self-hosted)
+Weights in `config.yaml` must sum to 1: availability 0.30, price softness 0.25, price momentum 0.20, marketplace slack 0.15, demand pressure 0.10.
 
-- `GET /latest` - Current prices and proxy scores
-- `GET /history?provider=&gpu=&hours=24` - Historical data
-- `GET /providers` - Provider metadata
-- `GET /health` - System health
+The score uses only the signals present for that provider and GPU, then rescales those weights so the result stays on 0 to 100. Confidence is lower with one source, no history, or missing signals.
 
-## Data Quality
+Availability ratio, when the source gives a count: Shadeform available regions over regions, Akash and io.net available over total. RunPod stock words map to 0.85, 0.50, and 0.20 only inside the proxy. The stock word on the table is the FACT.
 
-Each run produces a quality report:
-- Null rate per field
-- Outlier detection (IQR method)
-- Duplicate rate
-- Source staleness (last updated)
-- Coverage (providers × GPUs)
+## Rent versus revenue
 
-## Known Limitations
-
-- **Proxy is not idle capacity**: It's a signal derived from public market data.
-- **No real-time**: Data is as fresh as the slowest source (up to 1 hour).
-- **Coverage gaps**: Not all providers list all GPUs publicly.
-- **Terms of Service**: Some sources may disallow scraping; check `dropped_sources` in output.
-- **Confidence varies**: Low when fewer than 2 sources cover a provider/GPU pair.
-
-## Testing
-
-```bash
-# Run all tests
-pytest
-
-# Run with coverage
-pytest --cov=monitor --cov-report=html
-
-# Run smoke test (full pipeline with fixtures)
-pytest -v tests/test_pipeline.py::test_full_pipeline_smoke
+```
+blend per token = (8 * prompt + completion) / 9
+revenue per GPU-hour = tokens per second * 3600 * blend * utilization
+break-even utilization = rent / revenue at full utilization
 ```
 
-## Contributing
+Throughput inputs are the InferenceX DeepSeek R1 on GB300 NVL72 measurements (50, 75, and 100 tok/s per user, plus the peak). They are cited, not scraped. Output is an ESTIMATE.
 
-1. Add new connectors in `monitor/connectors/`
-2. Implement the `BaseConnector` interface
-3. Add fixtures in `tests/fixtures/`
-4. Update `config.yaml` weights if needed
-5. Run tests before PR
+## Known limitations
 
-## License
+- The proxy is not a count of idle GPUs.
+- Prices are not megawatts.
+- City is filled only when Shadeform names one.
+- OpenRouter never names a data center.
+- io.net and Spheron can change without notice.
+- Akash may be blocked by Cloudflare on other networks, including GitHub runners.
+- Ornn's free endpoint is one day, not the full history.
+- Verda does not say whether a SKU is in stock.
+- A chart with one point is the first stored reading, not a trend.
+- FreeInference could not be joined to the proxy, so there is no correlation.
+- Provider tiers count queried models. Token volume by provider is not public and is not estimated.
 
-MIT (same as parent project)
+## Tests
+
+```bash
+pytest monitor/tests
+```
+
+Covers each connector parser on the recorded fixtures, schema bounds, the proxy formula, the revenue formula, and a full pipeline smoke run on fixtures with no network.

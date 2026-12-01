@@ -1,0 +1,89 @@
+{
+  "sources": {
+    "Shadeform": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "Vast.ai": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "RunPod": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "io.net (unofficial)": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "Spheron (unofficial)": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "Akash": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "OpenRouter": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "Ornn OCPI": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "Hugging Face": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "Verda": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "Epoch AI": {
+      "consecutive_failures": 0,
+      "last_ok": "2026-12-01T08:45:03+00:00",
+      "last_error": null
+    },
+    "rentgpu.link": {
+      "consecutive_failures": 3,
+      "last_ok": null,
+      "last_error": "rentgpu.link /api/prices did not return data"
+    },
+    "FreeInference": {
+      "consecutive_failures": 3,
+      "last_ok": null,
+      "last_error": "FreeInference utilization API was not found, so no back-test correlation is computed"
+    },
+    "GPUs.io": {
+      "consecutive_failures": 3,
+      "last_ok": null,
+      "last_error": "GPUs.io: HTTP 403. Direct fetch is a bot challenge."
+    },
+    "GetDeploying": {
+      "consecutive_failures": 3,
+      "last_ok": null,
+      "last_error": "GetDeploying: HTTP 200. HTML comparison site, not a machine-readable price feed."
+    },
+    "Flopper": {
+      "consecutive_failures": 3,
+      "last_ok": null,
+      "last_error": "Flopper: HTTP 403. Direct fetch is a bot challenge."
+    },
+    "Silicon Data": {
+      "consecutive_failures": 3,
+      "last_ok": null,
+      "last_error": "Silicon Data: HTTP 200 body says 405. 405, Method Not Allowed"
+    }
+  }
+}
