@@ -1,20 +1,20 @@
 {
   "status": "ok",
-  "last_run_utc": "2026-12-01T09:42:25+00:00",
-  "run_id": "e028fff2-00eb-4b02-b5e6-0811217851ec",
+  "last_run_utc": "2026-12-01T16:02:19+00:00",
+  "run_id": "e132f33d-d2d9-4f33-974a-aca68645394d",
   "sources_ok": 13,
   "sources_total": 23,
-  "quotes_count": 545,
-  "proxies_count": 56,
-  "price_series_count": 104,
+  "quotes_count": 613,
+  "proxies_count": 55,
+  "price_series_count": 105,
   "sources": [
     {
       "source": "Shadeform",
       "status": "ok",
       "http_status": 200,
       "unofficial": false,
-      "records_count": 83,
-      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "records_count": 102,
+      "last_successful_fetch": "2026-12-01T16:02:20+00:00",
       "last_error": null
     },
     {
@@ -23,7 +23,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 10,
-      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_successful_fetch": "2026-12-01T16:02:19+00:00",
       "last_error": null
     },
     {
@@ -32,7 +32,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 69,
-      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_successful_fetch": "2026-12-01T16:02:19+00:00",
       "last_error": null
     },
     {
@@ -41,7 +41,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 29,
-      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_successful_fetch": "2026-12-01T16:02:19+00:00",
       "last_error": null
     },
     {
@@ -50,7 +50,7 @@
       "http_status": 200,
       "unofficial": true,
       "records_count": 11,
-      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_successful_fetch": "2026-12-01T16:02:19+00:00",
       "last_error": null
     },
     {
@@ -58,8 +58,8 @@
       "status": "ok",
       "http_status": 200,
       "unofficial": true,
-      "records_count": 202,
-      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "records_count": 251,
+      "last_successful_fetch": "2026-12-01T16:02:19+00:00",
       "last_error": null
     },
     {
@@ -67,8 +67,8 @@
       "status": "ok",
       "http_status": 200,
       "unofficial": false,
-      "records_count": 838,
-      "last_successful_fetch": "2026-12-01T09:42:27+00:00",
+      "records_count": 834,
+      "last_successful_fetch": "2026-12-01T16:02:20+00:00",
       "last_error": null
     },
     {
@@ -77,7 +77,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 97,
-      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_successful_fetch": "2026-12-01T16:02:19+00:00",
       "last_error": null
     },
     {
@@ -86,7 +86,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 55,
-      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_successful_fetch": "2026-12-01T16:02:19+00:00",
       "last_error": null
     },
     {
@@ -95,7 +95,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 17,
-      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_successful_fetch": "2026-12-01T16:02:19+00:00",
       "last_error": null
     },
     {
@@ -104,7 +104,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 31,
-      "last_successful_fetch": "2026-12-01T09:42:25+00:00",
+      "last_successful_fetch": "2026-12-01T16:02:19+00:00",
       "last_error": null
     },
     {
@@ -113,7 +113,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 110,
-      "last_successful_fetch": "2026-12-01T09:42:26+00:00",
+      "last_successful_fetch": "2026-12-01T16:02:30+00:00",
       "last_error": null
     },
     {
@@ -121,8 +121,8 @@
       "status": "ok",
       "http_status": 200,
       "unofficial": false,
-      "records_count": 496,
-      "last_successful_fetch": "2026-12-01T09:42:26+00:00",
+      "records_count": 537,
+      "last_successful_fetch": "2026-12-01T16:02:20+00:00",
       "last_error": null
     },
     {
