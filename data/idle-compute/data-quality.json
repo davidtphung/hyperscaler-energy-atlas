@@ -1,0 +1,20 @@
+{
+  "run_id": "e028fff2-00eb-4b02-b5e6-0811217851ec",
+  "computed_at": "2026-12-01T09:42:25Z",
+  "total_quotes": 545,
+  "unique_providers": 41,
+  "unique_gpus": 172,
+  "provider_gpu_pairs": 334,
+  "null_rate_price": 0.0257,
+  "null_rate_in_stock": 0.1211,
+  "null_rate_listings": 0.1835,
+  "outlier_count": 1,
+  "duplicate_count": 37,
+  "stale_sources": [
+    "Silicon Data GPU Index",
+    "AIMultiple GPU Pricing"
+  ],
+  "degraded_sources": [],
+  "quality_gate_passed": true,
+  "proxy_utilization_correlation": -0.5831
+}

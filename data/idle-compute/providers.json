@@ -1,0 +1,310 @@
+[
+  {
+    "provider": "Akash",
+    "quote_count": 29,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 29,
+    "sources_count": 1
+  },
+  {
+    "provider": "RunPod Community",
+    "quote_count": 47,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 47,
+    "sources_count": 1
+  },
+  {
+    "provider": "RunPod Secure",
+    "quote_count": 42,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 42,
+    "sources_count": 1
+  },
+  {
+    "provider": "Shadeform (all clouds)",
+    "quote_count": 11,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 11,
+    "sources_count": 1
+  },
+  {
+    "provider": "Vast.ai",
+    "quote_count": 25,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 13,
+    "sources_count": 1
+  },
+  {
+    "provider": "Verda",
+    "quote_count": 31,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 15,
+    "sources_count": 1
+  },
+  {
+    "provider": "aistation",
+    "quote_count": 3,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 3,
+    "sources_count": 1
+  },
+  {
+    "provider": "boostrun",
+    "quote_count": 1,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 1,
+    "sources_count": 1
+  },
+  {
+    "provider": "chenjian",
+    "quote_count": 3,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 3,
+    "sources_count": 1
+  },
+  {
+    "provider": "cloudrift",
+    "quote_count": 2,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 2,
+    "sources_count": 1
+  },
+  {
+    "provider": "compshare",
+    "quote_count": 6,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 6,
+    "sources_count": 1
+  },
+  {
+    "provider": "crusoe",
+    "quote_count": 16,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 7,
+    "sources_count": 2
+  },
+  {
+    "provider": "data-crunch",
+    "quote_count": 44,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 11,
+    "sources_count": 1
+  },
+  {
+    "provider": "denvr",
+    "quote_count": 7,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 4,
+    "sources_count": 1
+  },
+  {
+    "provider": "excesssupply",
+    "quote_count": 6,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 3,
+    "sources_count": 1
+  },
+  {
+    "provider": "featurize",
+    "quote_count": 1,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 1,
+    "sources_count": 1
+  },
+  {
+    "provider": "gcore",
+    "quote_count": 4,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 4,
+    "sources_count": 1
+  },
+  {
+    "provider": "gongji",
+    "quote_count": 18,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 18,
+    "sources_count": 1
+  },
+  {
+    "provider": "gpushare",
+    "quote_count": 6,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 6,
+    "sources_count": 1
+  },
+  {
+    "provider": "hyperstack",
+    "quote_count": 14,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 10,
+    "sources_count": 2
+  },
+  {
+    "provider": "io.net (unofficial)",
+    "quote_count": 11,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 11,
+    "sources_count": 1
+  },
+  {
+    "provider": "jarvislabs",
+    "quote_count": 10,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 5,
+    "sources_count": 1
+  },
+  {
+    "provider": "jygpu",
+    "quote_count": 2,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 2,
+    "sources_count": 1
+  },
+  {
+    "provider": "lambda",
+    "quote_count": 4,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 4,
+    "sources_count": 1
+  },
+  {
+    "provider": "lambdalabs",
+    "quote_count": 25,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 7,
+    "sources_count": 1
+  },
+  {
+    "provider": "latitude",
+    "quote_count": 6,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 3,
+    "sources_count": 2
+  },
+  {
+    "provider": "linode",
+    "quote_count": 2,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 2,
+    "sources_count": 1
+  },
+  {
+    "provider": "massed",
+    "quote_count": 8,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 8,
+    "sources_count": 1
+  },
+  {
+    "provider": "massed-compute",
+    "quote_count": 19,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 7,
+    "sources_count": 1
+  },
+  {
+    "provider": "massedcompute",
+    "quote_count": 6,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 4,
+    "sources_count": 1
+  },
+  {
+    "provider": "matpool",
+    "quote_count": 5,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 5,
+    "sources_count": 1
+  },
+  {
+    "provider": "nebius",
+    "quote_count": 7,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 7,
+    "sources_count": 2
+  },
+  {
+    "provider": "paperspace",
+    "quote_count": 19,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 11,
+    "sources_count": 2
+  },
+  {
+    "provider": "ppio",
+    "quote_count": 3,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 3,
+    "sources_count": 1
+  },
+  {
+    "provider": "runpod",
+    "quote_count": 15,
+    "last_seen": "2026-12-01T09:17:01Z",
+    "gpu_models": 15,
+    "sources_count": 1
+  },
+  {
+    "provider": "salad",
+    "quote_count": 3,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 3,
+    "sources_count": 1
+  },
+  {
+    "provider": "spheron-ai",
+    "quote_count": 36,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 11,
+    "sources_count": 1
+  },
+  {
+    "provider": "spheron-es",
+    "quote_count": 30,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 6,
+    "sources_count": 1
+  },
+  {
+    "provider": "spheron-ms",
+    "quote_count": 67,
+    "last_seen": "2026-12-01T09:42:25Z",
+    "gpu_models": 20,
+    "sources_count": 1
+  },
+  {
+    "provider": "suanjiayun",
+    "quote_count": 6,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 6,
+    "sources_count": 1
+  },
+  {
+    "provider": "thunder",
+    "quote_count": 4,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 4,
+    "sources_count": 1
+  },
+  {
+    "provider": "vast",
+    "quote_count": 4,
+    "last_seen": "2026-12-01T09:17:01Z",
+    "gpu_models": 4,
+    "sources_count": 1
+  },
+  {
+    "provider": "verda",
+    "quote_count": 11,
+    "last_seen": "2026-12-01T09:17:01Z",
+    "gpu_models": 11,
+    "sources_count": 2
+  },
+  {
+    "provider": "vultr",
+    "quote_count": 4,
+    "last_seen": "2026-12-01T09:42:26Z",
+    "gpu_models": 3,
+    "sources_count": 2
+  }
+]
