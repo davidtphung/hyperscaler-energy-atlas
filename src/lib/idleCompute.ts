@@ -186,7 +186,7 @@ export interface SourceStatusRow {
   cadence: string;
   tos_status: string;
   unofficial: boolean;
-  status: "ok" | "key_not_set" | "unavailable" | "secondary_skipped" | "pending";
+  status: "ok" | "degraded" | "key_not_set" | "unavailable" | "secondary_skipped" | "pending";
   http_status: number | null;
   records_count: number;
   last_successful_fetch: string | null;
@@ -304,8 +304,11 @@ export interface IdleComputeData {
     throughput_presets: Array<{
       id: string;
       label: string;
-      tokens_per_sec_per_gpu: number;
+      output_tok_s_per_gpu: number;
+      total_tok_s_per_gpu: number;
+      basis: string;
       source: string;
+      url?: string;
       evidence: string;
     }>;
     model_presets: OpenRouterModelDrop[];
@@ -381,7 +384,16 @@ export interface IdleComputeData {
     outlier_count: number;
     duplicate_count: number;
     stale_sources: string[];
+    degraded_sources?: string[];
+    quality_gate_passed?: boolean;
     proxy_utilization_correlation: number | null;
+  };
+  quality_gate?: {
+    passed: boolean;
+    checked_quotes: number;
+    checked_indices: number;
+    degraded_sources: string[];
+    price_violations: Array<Record<string, unknown>>;
   };
 }
 
@@ -442,36 +454,72 @@ export function formatCompactCount(val: number | null | undefined): string {
 }
 
 export interface RentVsRevenueResult {
-  blendedPerMtok: number;
+  outputTokPerSec: number;
+  inputTokPerSec: number;
+  totalTokPerSec: number;
+  outputRevenueAt100Pct: number;
+  inputRevenueAt100Pct: number;
   revenueAt100Pct: number;
+  outputRevenueAtUtil: number;
+  inputRevenueAtUtil: number;
   revenueAtUtil: number;
   netMarginPerHour: number;
   breakevenUtilPct: number | null;
+  outputOnlyBreakevenUtilPct: number | null;
 }
 
+export function outputFromTotalTokPerSec(totalTokPerSec: number, inputOutputRatio = 8): number {
+  const ratio = Math.max(0, inputOutputRatio);
+  return Math.max(0, totalTokPerSec) / (ratio + 1);
+}
+
+/**
+ * Decomposed Rent vs Revenue model (ESTIMATE from FACT inputs):
+ *   input_tok_s        = output_tok_s * input_output_ratio
+ *   output_revenue_100 = (output_tok_s * 3,600 / 1,000,000) * output_price_per_1M
+ *   input_revenue_100  = (input_tok_s  * 3,600 / 1,000,000) * input_price_per_1M
+ *   total_revenue_100  = output_revenue_100 + input_revenue_100
+ *   breakeven_util_pct = (rent_per_gpu_hour / total_revenue_100) * 100
+ */
 export function calcRentVsRevenue(params: {
   rentPerGpuHour: number;
-  tokensPerSecPerGpu: number;
+  outputTokPerSec: number;
   promptPerMtok: number;
   completionPerMtok: number;
   inputOutputRatio: number;
   utilizationPct: number;
 }): RentVsRevenueResult {
+  const rent = Math.max(0, params.rentPerGpuHour);
+  const outputTokPerSec = Math.max(0, params.outputTokPerSec);
   const ratio = Math.max(0, params.inputOutputRatio);
-  const blendedPerMtok =
-    (ratio * params.promptPerMtok + params.completionPerMtok) / (ratio + 1);
-  const tokensPerHour100 = Math.max(0, params.tokensPerSecPerGpu) * 3600;
-  const revenueAt100Pct = (tokensPerHour100 / 1_000_000) * blendedPerMtok;
+  const inputTokPerSec = outputTokPerSec * ratio;
+  const totalTokPerSec = outputTokPerSec + inputTokPerSec;
+
+  const outputRevenueAt100Pct = ((outputTokPerSec * 3600) / 1_000_000) * Math.max(0, params.completionPerMtok);
+  const inputRevenueAt100Pct = ((inputTokPerSec * 3600) / 1_000_000) * Math.max(0, params.promptPerMtok);
+  const revenueAt100Pct = outputRevenueAt100Pct + inputRevenueAt100Pct;
+
   const utilFrac = Math.max(0, Math.min(100, params.utilizationPct)) / 100;
-  const revenueAtUtil = revenueAt100Pct * utilFrac;
-  const netMarginPerHour = revenueAtUtil - params.rentPerGpuHour;
-  const breakevenUtilPct =
-    revenueAt100Pct > 0 ? (params.rentPerGpuHour / revenueAt100Pct) * 100 : null;
+  const outputRevenueAtUtil = outputRevenueAt100Pct * utilFrac;
+  const inputRevenueAtUtil = inputRevenueAt100Pct * utilFrac;
+  const revenueAtUtil = outputRevenueAtUtil + inputRevenueAtUtil;
+  const netMarginPerHour = revenueAtUtil - rent;
+
+  const breakevenUtilPct = revenueAt100Pct > 0 ? (rent / revenueAt100Pct) * 100 : null;
+  const outputOnlyBreakevenUtilPct = outputRevenueAt100Pct > 0 ? (rent / outputRevenueAt100Pct) * 100 : null;
+
   return {
-    blendedPerMtok,
+    outputTokPerSec,
+    inputTokPerSec,
+    totalTokPerSec,
+    outputRevenueAt100Pct,
+    inputRevenueAt100Pct,
     revenueAt100Pct,
+    outputRevenueAtUtil,
+    inputRevenueAtUtil,
     revenueAtUtil,
     netMarginPerHour,
     breakevenUtilPct,
+    outputOnlyBreakevenUtilPct,
   };
 }

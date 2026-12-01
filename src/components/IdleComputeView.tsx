@@ -62,11 +62,19 @@ export default function IdleComputeView() {
   const [whereLimit, setWhereLimit] = useState(30);
   const [uptimeLimit, setUptimeLimit] = useState(25);
 
-  // Rent vs Revenue calculator state (defaults from FACT brief: Verda GB300 $15.01, InferenceX 50 tok/s = 6,079, DeepSeek R1-0528 $0.50/$2.18)
+  // Rent vs Revenue calculator state
+  // Default: Verda GB300 $15.01/hr (FACT), InferenceX Peak GB300 DeepSeek R1
+  // 2,035.67 output tok/s/GPU (from 18,321 total tok/s/GPU on 8k in / 1k out, FACT),
+  // DeepSeek R1-0528 $0.50 in / $2.18 out per 1M (OpenRouter FACT).
   const [rentUsd, setRentUsd] = useState(15.01);
-  const [tokPerSec, setTokPerSec] = useState(6079);
+  const [rentSourceLabel, setRentSourceLabel] = useState("Verda pricing page");
+  const [outputTokPerSec, setOutputTokPerSec] = useState(2035.67);
+  const [throughputSourceLabel, setThroughputSourceLabel] = useState(
+    "SemiAnalysis InferenceX (run 2026-06-17, 8k in / 1k out, per GPU)",
+  );
   const [promptPerMtok, setPromptPerMtok] = useState(0.5);
   const [completionPerMtok, setCompletionPerMtok] = useState(2.18);
+  const [modelSourceLabel, setModelSourceLabel] = useState("OpenRouter /api/v1/models (DeepSeek R1 0528)");
   const [ioRatio, setIoRatio] = useState(8);
   const [utilPct, setUtilPct] = useState(50);
 
@@ -81,14 +89,18 @@ export default function IdleComputeView() {
       .then((json: IdleComputeData) => {
         if (cancelled) return;
         setData(json);
-        const gb300Rent = json.calculator_anchors?.rent_presets?.[0]?.usd_per_gpu_hour;
-        if (typeof gb300Rent === "number" && gb300Rent > 0) setRentUsd(gb300Rent);
+        const gb300Preset = json.calculator_anchors?.rent_presets?.[0];
+        if (gb300Preset && gb300Preset.usd_per_gpu_hour > 0) {
+          setRentUsd(gb300Preset.usd_per_gpu_hour);
+          setRentSourceLabel(gb300Preset.source);
+        }
         const r1 = json.calculator_anchors?.model_presets?.find((m) =>
           m.id.includes("deepseek-r1"),
         );
         if (r1?.prompt_per_mtok != null && r1?.completion_per_mtok != null) {
           setPromptPerMtok(r1.prompt_per_mtok);
           setCompletionPerMtok(r1.completion_per_mtok);
+          setModelSourceLabel(`OpenRouter /api/v1/models (${r1.name})`);
         }
         setLoading(false);
       })
@@ -106,13 +118,13 @@ export default function IdleComputeView() {
     () =>
       calcRentVsRevenue({
         rentPerGpuHour: rentUsd,
-        tokensPerSecPerGpu: tokPerSec,
+        outputTokPerSec,
         promptPerMtok,
         completionPerMtok,
         inputOutputRatio: ioRatio,
         utilizationPct: utilPct,
       }),
-    [rentUsd, tokPerSec, promptPerMtok, completionPerMtok, ioRatio, utilPct],
+    [rentUsd, outputTokPerSec, promptPerMtok, completionPerMtok, ioRatio, utilPct],
   );
 
   const filteredProxies = useMemo(() => {
@@ -238,7 +250,7 @@ export default function IdleComputeView() {
               {liveSourcesOk} / {totalSourcesCount}
             </p>
             <p className="cm-kpi__time">
-              <span className="sig-tag">FACT</span> Keyless APIs + verified datasets
+              <span className="sig-tag">FACT</span> Pipeline run, {formatPacificPT(data.fetched_at)}
             </p>
           </article>
           <article className="cm-kpi">
@@ -247,7 +259,7 @@ export default function IdleComputeView() {
               {akashAvail.available_gpus ?? "N/A"} / {akashAvail.total_gpus ?? "N/A"}
             </p>
             <p className="cm-kpi__time">
-              <span className="sig-tag">FACT</span> All GPU models on Akash Console
+              <span className="sig-tag">FACT</span> Akash Console API, {formatPacificPT(data.fetched_at)}
             </p>
           </article>
           <article className="cm-kpi">
@@ -257,7 +269,7 @@ export default function IdleComputeView() {
             </p>
             <p className="cm-kpi__time">
               <span className="sig-tag">FACT</span> <span className="sig-tag ic-tag--unoff">UNOFFICIAL</span>{" "}
-              Explorer market snapshot
+              io.net explorer, {formatPacificPT(data.fetched_at)}
             </p>
           </article>
           <article className="cm-kpi">
@@ -269,7 +281,8 @@ export default function IdleComputeView() {
             </p>
             <p className="cm-kpi__time">
               <span className="sig-tag">FACT</span>{" "}
-              {bt.freeinference_fleet?.gpus_online ?? 0} online GPUs (Harvard MadSys)
+              FreeInference OpenInfra ({bt.freeinference_fleet?.gpus_online ?? 0} GPUs),{" "}
+              {formatPacificPT(bt.freeinference_fleet?.generated_at_utc || data.fetched_at)}
             </p>
           </article>
         </section>
@@ -327,6 +340,9 @@ export default function IdleComputeView() {
                   {p.components.price_momentum != null && ` | 24h Mom ${(p.components.price_momentum * 100).toFixed(0)}%`}
                 </p>
                 {p.explanation && <p className="cm-card__src">{p.explanation}</p>}
+                <p className="cm-card__src">
+                  Source: {p.provider} | Computed {formatPacificPT(p.computed_at)}
+                </p>
               </article>
             ))}
           </div>
@@ -516,15 +532,18 @@ export default function IdleComputeView() {
             <div className="ic-subblock">
               <h3>Ornn OCPI Daily Transacted Index</h3>
               <p className="cm-note">
-                <span className="sig-tag">FACT</span> Transaction-based daily index from api.ornnai.com, kept
-                separate from posted list prices.
+                <span className="sig-tag">FACT</span> Transaction-based daily index from Ornn OCPI
+                (api.ornnai.com), fetched {formatPacificPT(data.fetched_at)}, kept separate from posted list
+                prices.
               </p>
               <div className="ic-chip-strip">
                 {data.ornn_daily_index.map((row) => (
                   <div className="ic-mini-card" key={row.series}>
-                    <span className="ic-mini-card__k">{row.gpu_model}</span>
+                    <span className="ic-mini-card__k">Ornn OCPI {row.gpu_model}</span>
                     <span className="ic-mini-card__v">{formatUsd(row.value_usd)}/hr</span>
-                    <span className="ic-mini-card__sub">{formatPacificDatePT(row.date_utc)}</span>
+                    <span className="ic-mini-card__sub">
+                      FACT | Index {formatPacificDatePT(row.date_utc)}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -532,14 +551,20 @@ export default function IdleComputeView() {
           )}
         </section>
 
-        {/* 4. Rent vs Revenue Calculator (FACT inputs, ESTIMATE output, break-even utilization line) */}
+        {/* 4. Rent vs Revenue Calculator (FACT inputs, ESTIMATE outputs, separate output + input pieces) */}
         <section className="cm-block" id="ic-calc" aria-labelledby="h-calc">
           <h2 id="h-calc">Rent vs Revenue Calculator</h2>
           <p className="cm-note">
-            <span className="sig-tag">FACT</span> inputs (hourly rent from Verda/Ornn, token prices from
-            OpenRouter, measured throughput from SemiAnalysis InferenceX) produce an{" "}
-            <span className="sig-tag">ESTIMATE</span> hourly revenue curve and break-even utilization line.
-            Formula: revenue/GPU-hr = tok/s/GPU x 3,600 x blended $/token x utilization.
+            <span className="sig-tag">FACT</span> inputs (hourly rent from Verda or Ornn OCPI, token prices
+            from OpenRouter, throughput from SemiAnalysis InferenceX) produce{" "}
+            <span className="sig-tag">ESTIMATE</span> outputs with output (decode) and input (prefill) revenue
+            shown separately. As of {formatPacificPT(data.fetched_at)}.
+          </p>
+          <p className="ic-formula">
+            <strong>Plain-English formula:</strong> Output revenue per GPU-hour = output tok/s x 3,600 /
+            1,000,000 x output $/1M. Input tok/s = output tok/s x input:output ratio. Input revenue per
+            GPU-hour = input tok/s x 3,600 / 1,000,000 x input $/1M. Total revenue at 100% = output revenue +
+            input revenue. Break-even utilization (%) = (hourly rent / total revenue at 100%) x 100.
           </p>
 
           <div className="ic-calc-grid">
@@ -548,13 +573,16 @@ export default function IdleComputeView() {
                 Inputs <span className="sig-tag">FACT</span>
               </h3>
               <label className="ic-field">
-                <span>Rent preset (FACT anchor)</span>
+                <span>Rent preset (FACT anchor, fetched {formatPacificPT(data.fetched_at)})</span>
                 <select
                   onChange={(e) => {
                     const hit = data.calculator_anchors.rent_presets.find(
                       (p) => p.id === e.target.value,
                     );
-                    if (hit) setRentUsd(hit.usd_per_gpu_hour);
+                    if (hit) {
+                      setRentUsd(hit.usd_per_gpu_hour);
+                      setRentSourceLabel(hit.source);
+                    }
                   }}
                   defaultValue={data.calculator_anchors.rent_presets[0]?.id}
                 >
@@ -567,7 +595,7 @@ export default function IdleComputeView() {
               </label>
 
               <label className="ic-field">
-                <span>GPU rent ($/GPU-hour)</span>
+                <span>GPU rent ($/GPU-hour) | Source: {rentSourceLabel}</span>
                 <input
                   type="number"
                   min={0.01}
@@ -578,38 +606,41 @@ export default function IdleComputeView() {
               </label>
 
               <label className="ic-field">
-                <span>Throughput preset (InferenceX FACT)</span>
+                <span>Throughput preset (InferenceX GB300 NVL72 DeepSeek R1)</span>
                 <select
                   onChange={(e) => {
                     const hit = data.calculator_anchors.throughput_presets.find(
                       (p) => p.id === e.target.value,
                     );
-                    if (hit) setTokPerSec(hit.tokens_per_sec_per_gpu);
+                    if (hit) {
+                      setOutputTokPerSec(hit.output_tok_s_per_gpu);
+                      setThroughputSourceLabel(hit.source);
+                    }
                   }}
-                  defaultValue="gb300-50tps"
+                  defaultValue="gb300-peak"
                 >
                   {data.calculator_anchors.throughput_presets.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {p.label} ({p.tokens_per_sec_per_gpu.toLocaleString()} tok/s)
+                      {p.label}
                     </option>
                   ))}
                 </select>
               </label>
 
               <label className="ic-field">
-                <span>Throughput (tokens/s per GPU)</span>
+                <span>Output (decode) throughput (tok/s per GPU) | Source: {throughputSourceLabel}</span>
                 <input
                   type="number"
-                  min={10}
-                  step={100}
-                  value={tokPerSec}
-                  onChange={(e) => setTokPerSec(Math.max(0, Number(e.target.value) || 0))}
+                  min={0}
+                  step={50}
+                  value={outputTokPerSec}
+                  onChange={(e) => setOutputTokPerSec(Math.max(0, Number(e.target.value) || 0))}
                 />
               </label>
 
               {data.calculator_anchors.model_presets.length > 0 && (
                 <label className="ic-field">
-                  <span>Model token price preset (OpenRouter FACT)</span>
+                  <span>Model token price preset (OpenRouter FACT, {formatPacificPT(data.fetched_at)})</span>
                   <select
                     onChange={(e) => {
                       const hit = data.calculator_anchors.model_presets.find(
@@ -618,6 +649,7 @@ export default function IdleComputeView() {
                       if (hit?.prompt_per_mtok != null && hit?.completion_per_mtok != null) {
                         setPromptPerMtok(hit.prompt_per_mtok);
                         setCompletionPerMtok(hit.completion_per_mtok);
+                        setModelSourceLabel(`OpenRouter /api/v1/models (${hit.name})`);
                       }
                     }}
                     defaultValue={
@@ -637,7 +669,7 @@ export default function IdleComputeView() {
 
               <div className="ic-two-col">
                 <label className="ic-field">
-                  <span>Input ($/1M tok)</span>
+                  <span>Input price ($/1M tok)</span>
                   <input
                     type="number"
                     min={0}
@@ -647,7 +679,7 @@ export default function IdleComputeView() {
                   />
                 </label>
                 <label className="ic-field">
-                  <span>Output ($/1M tok)</span>
+                  <span>Output price ($/1M tok)</span>
                   <input
                     type="number"
                     min={0}
@@ -657,16 +689,19 @@ export default function IdleComputeView() {
                   />
                 </label>
               </div>
+              <p className="cm-card__src">
+                <span className="sig-tag">FACT</span> Token price source: {modelSourceLabel}
+              </p>
 
               <div className="ic-two-col">
                 <label className="ic-field">
-                  <span>Input:Output ratio</span>
+                  <span>Input:Output ratio (derived input: {Math.round(calc.inputTokPerSec).toLocaleString()} tok/s)</span>
                   <input
                     type="number"
-                    min={0.5}
+                    min={0}
                     step={1}
                     value={ioRatio}
-                    onChange={(e) => setIoRatio(Math.max(0.1, Number(e.target.value) || 1))}
+                    onChange={(e) => setIoRatio(Math.max(0, Number(e.target.value) || 0))}
                   />
                 </label>
                 <label className="ic-field">
@@ -689,16 +724,29 @@ export default function IdleComputeView() {
               </h3>
               <div className="ic-calc-stats">
                 <div className="ic-mini-card">
-                  <span className="ic-mini-card__k">Blended token price</span>
-                  <span className="ic-mini-card__v">{formatMtok(calc.blendedPerMtok)}</span>
+                  <span className="ic-mini-card__k">Output (decode) rev at 100%</span>
+                  <span className="ic-mini-card__v">{formatUsd(calc.outputRevenueAt100Pct)}/hr</span>
+                  <span className="ic-mini-card__sub">
+                    {Math.round(calc.outputTokPerSec).toLocaleString()} out tok/s | At {utilPct}%:{" "}
+                    {formatUsd(calc.outputRevenueAtUtil)}/hr
+                  </span>
                 </div>
                 <div className="ic-mini-card">
-                  <span className="ic-mini-card__k">100% util potential</span>
+                  <span className="ic-mini-card__k">Input (prefill) rev at 100%</span>
+                  <span className="ic-mini-card__v">{formatUsd(calc.inputRevenueAt100Pct)}/hr</span>
+                  <span className="ic-mini-card__sub">
+                    {Math.round(calc.inputTokPerSec).toLocaleString()} in tok/s | At {utilPct}%:{" "}
+                    {formatUsd(calc.inputRevenueAtUtil)}/hr
+                  </span>
+                </div>
+                <div className="ic-mini-card">
+                  <span className="ic-mini-card__k">Combined gross rev at 100%</span>
                   <span className="ic-mini-card__v">{formatUsd(calc.revenueAt100Pct)}/hr</span>
-                </div>
-                <div className="ic-mini-card">
-                  <span className="ic-mini-card__k">Revenue at {utilPct}% util</span>
-                  <span className="ic-mini-card__v">{formatUsd(calc.revenueAtUtil)}/hr</span>
+                  <span className="ic-mini-card__sub">
+                    At {utilPct}%: {formatUsd(calc.revenueAtUtil)}/hr (net{" "}
+                    {calc.netMarginPerHour >= 0 ? "+" : "-"}
+                    {formatUsd(Math.abs(calc.netMarginPerHour))}/hr)
+                  </span>
                 </div>
                 <div className="ic-mini-card">
                   <span className="ic-mini-card__k">Break-even utilization</span>
@@ -710,19 +758,101 @@ export default function IdleComputeView() {
                         : `${calc.breakevenUtilPct.toFixed(1)}%`}
                   </span>
                   <span className="ic-mini-card__sub">
-                    Net at {utilPct}%: {calc.netMarginPerHour >= 0 ? "+" : "-"}
-                    {formatUsd(Math.abs(calc.netMarginPerHour))}/hr
+                    Output-only BE:{" "}
+                    {calc.outputOnlyBreakevenUtilPct == null
+                      ? "N/A"
+                      : `${calc.outputOnlyBreakevenUtilPct.toFixed(1)}%`}
                   </span>
                 </div>
               </div>
 
               <BreakevenChart
                 rentPerGpuHour={rentUsd}
+                outputRevenueAt100Pct={calc.outputRevenueAt100Pct}
                 revenueAt100Pct={calc.revenueAt100Pct}
                 utilizationPct={utilPct}
                 breakevenUtilPct={calc.breakevenUtilPct}
               />
             </div>
+          </div>
+
+          {/* Primary-source InferenceX verification and reconciliation */}
+          <div className="ic-notice">
+            <p>
+              <span className="sig-tag">FACT</span>{" "}
+              <strong>Primary-source check on InferenceX GB300 NVL72 DeepSeek R1:</strong>{" "}
+              <a
+                href="https://inferencex.semianalysis.com/run/deepseek-r1-on-gb300-nvl72"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                inferencex.semianalysis.com/run/deepseek-r1-on-gb300-nvl72
+              </a>{" "}
+              (run date Jun 17, 2026; verified Dec 1, 2026 PT). The headline 6,079 tokens/s figure is confirmed{" "}
+              <strong>per GPU</strong> (not per rack or per node) and measures <strong>total tokens/s</strong>{" "}
+              (8k input + 1k output = 9 parts total: InferenceX Table 1 shows $2.31/GPU-hr / 21.88M tokens/hr =
+              $0.11 per 1M total tokens, and $5.00/GPU-hr = $0.23 per 1M total tokens). Splitting by 9 (8:1)
+              gives 675.4 output tok/s + 5,403.6 input tok/s per GPU.
+            </p>
+          </div>
+
+          <div className="sig-table-wrap">
+            <table className="sig-table">
+              <thead>
+                <tr>
+                  <th>Operating Point (R1 $0.50/$2.18 vs Verda $15.01)</th>
+                  <th>Label</th>
+                  <th>Out tok/s</th>
+                  <th>In tok/s (8:1)</th>
+                  <th>Out $/hr</th>
+                  <th>In $/hr</th>
+                  <th>Total $/hr</th>
+                  <th>Break-even</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>InferenceX 50 tok/s/user (6,079 total tok/s/GPU)</td>
+                  <td><span className="sig-tag">ESTIMATE</span></td>
+                  <td className="ic-mono">675.4</td>
+                  <td className="ic-mono">5,403.6</td>
+                  <td className="ic-mono">$5.30</td>
+                  <td className="ic-mono">$9.73</td>
+                  <td className="ic-mono">$15.03</td>
+                  <td className="ic-mono">99.9%</td>
+                </tr>
+                <tr>
+                  <td>Morph / skeptrune ~$34/hr case (~13,750 total tok/s/GPU)</td>
+                  <td><span className="sig-tag">CLAIM</span></td>
+                  <td className="ic-mono">1,527.8</td>
+                  <td className="ic-mono">12,222.2</td>
+                  <td className="ic-mono">$11.99</td>
+                  <td className="ic-mono">$22.00</td>
+                  <td className="ic-mono">$33.99</td>
+                  <td className="ic-mono">44.2%</td>
+                </tr>
+                <tr>
+                  <td>InferenceX Peak batch (18,321 total tok/s/GPU, slow per-user)</td>
+                  <td><span className="sig-tag">ESTIMATE</span></td>
+                  <td className="ic-mono">2,035.7</td>
+                  <td className="ic-mono">16,285.3</td>
+                  <td className="ic-mono">$15.98</td>
+                  <td className="ic-mono">$29.31</td>
+                  <td className="ic-mono">$45.29</td>
+                  <td className="ic-mono">33.1%</td>
+                </tr>
+                <tr>
+                  <td>Sensitivity: if 6,079 were decode-only (54,711 total, 3x above InferenceX peak)</td>
+                  <td><span className="sig-tag">ESTIMATE</span></td>
+                  <td className="ic-mono">6,079.0</td>
+                  <td className="ic-mono">48,632.0</td>
+                  <td className="ic-mono">$47.71</td>
+                  <td className="ic-mono">$87.54</td>
+                  <td className="ic-mono">$135.25</td>
+                  <td className="ic-mono">11.1%</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
@@ -732,7 +862,8 @@ export default function IdleComputeView() {
           <p className="cm-note">
             <span className="sig-tag">FACT</span>
             Sanctioned token volume comes from the OpenRouter Datasets API (CC BY 4.0) behind{" "}
-            <code>OPENROUTER_API_KEY</code>. OpenRouter web pages are never scraped.
+            <code>OPENROUTER_API_KEY</code>. Checked {formatPacificPT(data.fetched_at)}. OpenRouter web pages
+            are never scraped.
           </p>
 
           {datasets.status === "key_not_set" ? (
@@ -794,8 +925,8 @@ export default function IdleComputeView() {
           <h2 id="h-drops">Model Drops</h2>
           <p className="cm-note">
             <span className="sig-tag">FACT</span>
-            Newest model releases from OpenRouter (/api/v1/models created dates) and Hugging Face open-weight
-            Hub API. Timestamps in PT.
+            Newest model releases from OpenRouter (/api/v1/models created dates) and Hugging Face Hub API.
+            Fetched {formatPacificPT(data.fetched_at)}. Timestamps in PT.
           </p>
 
           <div className="cm-scrollchips" role="group" aria-label="Model drops feed selector">
@@ -897,7 +1028,8 @@ export default function IdleComputeView() {
           <h2 id="h-where">Where Models Run</h2>
           <div className="ic-notice">
             <p>
-              <span className="sig-tag">FACT</span> {data.where_models_run.note}
+              <span className="sig-tag">FACT</span> Source: OpenRouter /api/v1/models/*/endpoints and
+              /api/v1/providers, fetched {formatPacificPT(data.fetched_at)}. {data.where_models_run.note}
             </p>
           </div>
 
@@ -981,6 +1113,7 @@ export default function IdleComputeView() {
           <h2 id="h-epoch">Epoch AI Lab-to-Campus Map</h2>
           <p className="cm-note">
             <span className="sig-tag">FACT</span>
+            Source: Epoch AI data_centers.csv (CC-BY), fetched {formatPacificPT(data.fetched_at)}.{" "}
             {data.epoch_campuses.note} ({data.epoch_campuses.links.length} matched campuses out of{" "}
             {data.epoch_campuses.total_epoch_rows} Epoch CSV rows). Each campus links directly to its verified
             Hypergrid atlas row ID. No MW figures are shown or imported.
@@ -1027,7 +1160,8 @@ export default function IdleComputeView() {
         <section className="cm-block" id="ic-tiers" aria-labelledby="h-tiers">
           <h2 id="h-tiers">Inference Provider Tiers</h2>
           <p className="cm-note">
-            <span className="sig-tag">FACT</span> {data.provider_tiers.note}
+            <span className="sig-tag">FACT</span> Source: OpenRouter /endpoints, fetched{" "}
+            {formatPacificPT(data.fetched_at)}. {data.provider_tiers.note}
           </p>
 
           <div className="sig-table-wrap">
@@ -1069,9 +1203,9 @@ export default function IdleComputeView() {
         <section className="cm-block" id="ic-single" aria-labelledby="h-single">
           <h2 id="h-single">Single-Provider Models (Supply Gaps)</h2>
           <p className="cm-note">
-            <span className="sig-tag">FACT</span>
-            Tracked models currently served by only one inference provider on OpenRouter, indicating
-            single-source concentration or onboarding opportunity.
+            <span className="sig-tag">FACT</span> Source: OpenRouter /endpoints, fetched{" "}
+            {formatPacificPT(data.fetched_at)}. Tracked models currently served by only one inference provider
+            on OpenRouter, indicating single-source concentration or onboarding opportunity.
           </p>
 
           <div className="sig-table-wrap">
@@ -1111,8 +1245,9 @@ export default function IdleComputeView() {
         <section className="cm-block" id="ic-spread" aria-labelledby="h-spread">
           <h2 id="h-spread">Cheapest vs Median Provider Price Spread</h2>
           <p className="cm-note">
-            <span className="sig-tag">FACT</span>
-            Blended (8:1 input:output) token price spread across OpenRouter providers serving the same model.
+            <span className="sig-tag">FACT</span> Source: OpenRouter /endpoints, fetched{" "}
+            {formatPacificPT(data.fetched_at)}. Blended (8:1 input:output) token price spread across OpenRouter
+            providers serving the same model.
           </p>
 
           <div className="sig-table-wrap">
@@ -1154,10 +1289,10 @@ export default function IdleComputeView() {
         <section className="cm-block" id="ic-uptime" aria-labelledby="h-uptime">
           <h2 id="h-uptime">Inference Endpoint Uptime Board</h2>
           <p className="cm-note">
-            <span className="sig-tag">FACT</span>
-            Live 5-minute, 30-minute, and 1-day uptime readings from OpenRouter /endpoints, sorted with lowest
-            30-minute uptime first as a stress signal. {degradedUptimeCount} of {data.uptime_board.length}{" "}
-            tracked endpoints are below 99.9% uptime.
+            <span className="sig-tag">FACT</span> Source: OpenRouter /endpoints, fetched{" "}
+            {formatPacificPT(data.fetched_at)}. Live 5-minute, 30-minute, and 1-day uptime readings sorted with
+            lowest 30-minute uptime first as a stress signal. {degradedUptimeCount} of{" "}
+            {data.uptime_board.length} tracked endpoints are below 99.9% uptime.
           </p>
 
           <div className="sig-table-wrap">
@@ -1217,7 +1352,8 @@ export default function IdleComputeView() {
         <section className="cm-block" id="ic-backtest" aria-labelledby="h-backtest">
           <h2 id="h-backtest">FreeInference Back-Test Correlation</h2>
           <p className="cm-note">
-            <span className="sig-tag">ESTIMATE</span> {bt.method}
+            <span className="sig-tag">ESTIMATE</span> Sources: FreeInference OpenInfra telemetry + Hypergrid
+            compute-market history snapshots. Computed {formatPacificPT(data.fetched_at)}. {bt.method}
           </p>
 
           <div className="ic-kpi-grid">
@@ -1225,6 +1361,7 @@ export default function IdleComputeView() {
               <p className="cm-kpi__unit">Overlapping UTC Hours (n)</p>
               <p className="cm-kpi__value">{bt.sample_size}</p>
               <p className="cm-kpi__time">
+                <span className="sig-tag">FACT</span>{" "}
                 {bt.window_start_utc && bt.window_end_utc
                   ? `${formatPacificDatePT(bt.window_start_utc)} to ${formatPacificDatePT(bt.window_end_utc)}`
                   : "No overlapping window"}
@@ -1236,7 +1373,8 @@ export default function IdleComputeView() {
                 {bt.pearson_r != null ? bt.pearson_r.toFixed(3) : "N/A"}
               </p>
               <p className="cm-kpi__time">
-                Spearman rho: {bt.spearman_rho != null ? bt.spearman_rho.toFixed(3) : "N/A"}
+                <span className="sig-tag">ESTIMATE</span> Spearman rho:{" "}
+                {bt.spearman_rho != null ? bt.spearman_rho.toFixed(3) : "N/A"}
               </p>
             </article>
             <article className="cm-kpi">
@@ -1245,7 +1383,8 @@ export default function IdleComputeView() {
                 {bt.h200_pearson_r != null ? bt.h200_pearson_r.toFixed(3) : "N/A"}
               </p>
               <p className="cm-kpi__time">
-                Spearman rho: {bt.h200_spearman_rho != null ? bt.h200_spearman_rho.toFixed(3) : "N/A"} (n=
+                <span className="sig-tag">ESTIMATE</span> Spearman rho:{" "}
+                {bt.h200_spearman_rho != null ? bt.h200_spearman_rho.toFixed(3) : "N/A"} (n=
                 {bt.h200_sample_size})
               </p>
             </article>
@@ -1257,7 +1396,8 @@ export default function IdleComputeView() {
                   : "N/A"}
               </p>
               <p className="cm-kpi__time">
-                Cache hit:{" "}
+                <span className="sig-tag">FACT</span> FreeInference,{" "}
+                {formatPacificPT(bt.freeinference_fleet?.generated_at_utc || data.fetched_at)} | Cache hit:{" "}
                 {bt.freeinference_fleet?.cache_hit_rate != null
                   ? `${(bt.freeinference_fleet.cache_hit_rate * 100).toFixed(1)}%`
                   : "N/A"}
@@ -1278,7 +1418,13 @@ export default function IdleComputeView() {
           <p className="cm-note">
             <span className="sig-tag">FACT</span>
             Every live connector and audited non-live source with its HTTP status, method, cadence, ToS status,
-            and last successful fetch in PT.
+            and last successful fetch in PT. Data-quality gate:{" "}
+            <strong>
+              {data.quality_gate?.passed === false ? "FAILED" : "PASSED"}
+            </strong>{" "}
+            ({data.quality_gate?.checked_quotes ?? data.quotes.length} priced quotes and{" "}
+            {data.quality_gate?.checked_indices ?? 0} index rows checked against per-GPU-class bounds;{" "}
+            {data.quality_gate?.degraded_sources?.length ?? 0} degraded sources).
           </p>
 
           <div className="sig-table-wrap">

@@ -201,11 +201,13 @@ export function IdlePriceChart({
 
 export function BreakevenChart({
   rentPerGpuHour,
+  outputRevenueAt100Pct,
   revenueAt100Pct,
   utilizationPct,
   breakevenUtilPct,
 }: {
   rentPerGpuHour: number;
+  outputRevenueAt100Pct: number;
   revenueAt100Pct: number;
   utilizationPct: number;
   breakevenUtilPct: number | null;
@@ -227,8 +229,8 @@ export function BreakevenChart({
   }, []);
 
   const width = Math.max(290, boxW);
-  const height = 220;
-  const pad = { l: 54, r: 20, t: 24, b: 34 };
+  const height = 225;
+  const pad = { l: 58, r: 20, t: 24, b: 34 };
 
   const yMax = Math.max(rentPerGpuHour * 1.3, revenueAt100Pct * 1.15, 5);
   const x = scaleLinear().domain([0, 100]).range([pad.l, width - pad.r]);
@@ -245,7 +247,7 @@ export function BreakevenChart({
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label="Estimated gross revenue per GPU-hour across 0 to 100 percent utilization compared with hourly rent and break-even utilization line."
+        aria-label="Estimated output-only and combined gross revenue per GPU-hour across 0 to 100 percent utilization compared with hourly rent and break-even utilization line."
       >
         {yTicks.map((val, i) => (
           <g key={i}>
@@ -282,7 +284,18 @@ export function BreakevenChart({
           Rent {formatUsd(rentPerGpuHour)}/hr
         </text>
 
-        {/* Gross revenue diagonal from 0% to 100% */}
+        {/* Output (decode) only revenue line */}
+        <line
+          x1={x(0)}
+          y1={y(0)}
+          x2={x(100)}
+          y2={y(outputRevenueAt100Pct)}
+          stroke="#f0b56a"
+          strokeWidth="1.5"
+          strokeDasharray="4 3"
+        />
+
+        {/* Combined (output + input) gross revenue diagonal */}
         <line
           x1={x(0)}
           y1={y(0)}
@@ -324,7 +337,11 @@ export function BreakevenChart({
       <ul className="cm-chart__legend">
         <li>
           <span className="cm-chart__swatch" style={{ background: "#c8f135" }} />
-          Estimated revenue/GPU-hr (ESTIMATE)
+          Combined revenue: output + input (ESTIMATE)
+        </li>
+        <li>
+          <span className="cm-chart__swatch" style={{ background: "#f0b56a" }} />
+          Output (decode) revenue alone (ESTIMATE)
         </li>
         <li>
           <span className="cm-chart__swatch" style={{ background: "#f3a7a0" }} />

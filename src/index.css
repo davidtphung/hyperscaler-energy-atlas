@@ -2154,6 +2154,21 @@ a { color: inherit; }
   background: var(--signal-soft);
   color: var(--signal);
 }
+.ic-pill--degraded {
+  border-color: rgba(240, 181, 106, 0.45);
+  background: rgba(240, 181, 106, 0.14);
+  color: #f0b56a;
+}
+.ic-formula {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--signal);
+  background: var(--ink-800);
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 78ch;
+}
 .ic-pill--key_not_set {
   border-color: rgba(127, 196, 236, 0.35);
   background: rgba(127, 196, 236, 0.12);
