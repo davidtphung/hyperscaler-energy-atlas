@@ -1,0 +1,2435 @@
+{
+  "data": [
+    {
+      "gpuType": "B300_SXM6",
+      "gpuModel": "B300_SXM6",
+      "baseGpuType": "B300_SXM6",
+      "interconnectVariants": [
+        "SXM6"
+      ],
+      "hasMultipleVariants": false,
+      "displayName": "B300 SXM6",
+      "popularity": 1,
+      "totalAvailable": 7,
+      "lowestPrice": 5.866087500000001,
+      "highestPrice": 65.3188,
+      "averagePrice": 26.965641071428568,
+      "providers": [
+        "data-crunch",
+        "spheron-ai",
+        "spheron-es",
+        "spheron-ms"
+      ],
+      "offers": [
+        {
+          "provider": "data-crunch",
+          "offerId": "8B300.240V_us-southwest-1_200_spot",
+          "name": "8x B300 SXM6 268GB",
+          "description": "8x B300 SXM6 268GB, 240 vCPUs, 2040GB RAM.",
+          "vcpus": 240,
+          "memory": 2040,
+          "storage": 200,
+          "gpuCount": 8,
+          "price": 65.3188,
+          "available": true,
+          "clusters": [
+            "us-southwest-1"
+          ],
+          "gpu_memory": 262,
+          "spot_price": 65.3188,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "original_config_id": "8B300.240V_us-southwest-1_200_spot",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "UK South 1::gpu-b300-sxm::1gpu-24vcpu-346gb",
+          "name": "1x B300_SXM6 - 1gpu-24vcpu-346gb (UK South 1)",
+          "description": "UK South 1 - gpu-b300-sxm - 1gpu-24vcpu-346gb",
+          "vcpus": 24,
+          "memory": 346,
+          "storage": 512,
+          "gpuCount": 1,
+          "price": 12.415000000000001,
+          "available": true,
+          "clusters": [
+            "UK South 1"
+          ],
+          "gpu_memory": 262,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 LTS (CUDA 13)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "original_config_id": "UK South 1::gpu-b300-sxm::1gpu-24vcpu-346gb",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 1,
+              "gpu_type": "B300_SXM6",
+              "platform": "gpu-b300-sxm",
+              "units_available": 2,
+              "availability_level": "AVAILABILITY_LEVEL_LOW"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "UK South 1::gpu-b300-sxm::1gpu-24vcpu-346gb::spot",
+          "name": "1x B300_SXM6 - 1gpu-24vcpu-346gb (UK South 1) (Spot)",
+          "description": "UK South 1 - gpu-b300-sxm - 1gpu-24vcpu-346gb (Spot)",
+          "vcpus": 24,
+          "memory": 346,
+          "storage": 256,
+          "gpuCount": 1,
+          "price": 5.866087500000001,
+          "available": true,
+          "clusters": [
+            "UK South 1"
+          ],
+          "gpu_memory": 262,
+          "spot_price": 5.866087500000001,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 LTS (CUDA 13)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "live_spot_price": true,
+            "original_config_id": "UK South 1::gpu-b300-sxm::1gpu-24vcpu-346gb::spot",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 1,
+              "gpu_type": "B300_SXM6",
+              "platform": "gpu-b300-sxm",
+              "units_available": 31,
+              "availability_level": "AVAILABILITY_LEVEL_MEDIUM"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "EU West 2::gpu-b300-sxm::1gpu-24vcpu-346gb::spot",
+          "name": "1x B300_SXM6 - 1gpu-24vcpu-346gb (EU West 2) (Spot)",
+          "description": "EU West 2 - gpu-b300-sxm - 1gpu-24vcpu-346gb (Spot)",
+          "vcpus": 24,
+          "memory": 346,
+          "storage": 256,
+          "gpuCount": 1,
+          "price": 5.866087500000001,
+          "available": true,
+          "clusters": [
+            "EU West 2"
+          ],
+          "gpu_memory": 262,
+          "spot_price": 5.866087500000001,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "live_spot_price": true,
+            "original_config_id": "EU West 2::gpu-b300-sxm::1gpu-24vcpu-346gb::spot",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 1,
+              "gpu_type": "B300_SXM6",
+              "platform": "gpu-b300-sxm",
+              "units_available": 20,
+              "availability_level": "AVAILABILITY_LEVEL_HIGH"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "EU West 2::gpu-b300-sxm::8gpu-192vcpu-2768gb::spot",
+          "name": "8x B300_SXM6 - 8gpu-192vcpu-2768gb (EU West 2) (Spot)",
+          "description": "EU West 2 - gpu-b300-sxm - 8gpu-192vcpu-2768gb (Spot)",
+          "vcpus": 192,
+          "memory": 2768,
+          "storage": 256,
+          "gpuCount": 8,
+          "price": 46.71371249999999,
+          "available": true,
+          "clusters": [
+            "EU West 2"
+          ],
+          "gpu_memory": 262,
+          "spot_price": 46.71371249999999,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "live_spot_price": true,
+            "original_config_id": "EU West 2::gpu-b300-sxm::8gpu-192vcpu-2768gb::spot",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 8,
+              "gpu_type": "B300_SXM6",
+              "platform": "gpu-b300-sxm",
+              "units_available": 17,
+              "availability_level": "AVAILABILITY_LEVEL_MEDIUM"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "US North 1::gpu-b300-sxm::1gpu-24vcpu-346gb::spot",
+          "name": "1x B300_SXM6 - 1gpu-24vcpu-346gb (US North 1) (Spot)",
+          "description": "US North 1 - gpu-b300-sxm - 1gpu-24vcpu-346gb (Spot)",
+          "vcpus": 24,
+          "memory": 346,
+          "storage": 256,
+          "gpuCount": 1,
+          "price": 5.866087500000001,
+          "available": true,
+          "clusters": [
+            "US North 1"
+          ],
+          "gpu_memory": 262,
+          "spot_price": 5.866087500000001,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "live_spot_price": true,
+            "original_config_id": "US North 1::gpu-b300-sxm::1gpu-24vcpu-346gb::spot",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 1,
+              "gpu_type": "B300_SXM6",
+              "platform": "gpu-b300-sxm",
+              "units_available": 18,
+              "availability_level": "AVAILABILITY_LEVEL_HIGH"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "US North 1::gpu-b300-sxm::8gpu-192vcpu-2768gb::spot",
+          "name": "8x B300_SXM6 - 8gpu-192vcpu-2768gb (US North 1) (Spot)",
+          "description": "US North 1 - gpu-b300-sxm - 8gpu-192vcpu-2768gb (Spot)",
+          "vcpus": 192,
+          "memory": 2768,
+          "storage": 256,
+          "gpuCount": 8,
+          "price": 46.71371249999999,
+          "available": true,
+          "clusters": [
+            "US North 1"
+          ],
+          "gpu_memory": 262,
+          "spot_price": 46.71371249999999,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "live_spot_price": true,
+            "original_config_id": "US North 1::gpu-b300-sxm::8gpu-192vcpu-2768gb::spot",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 8,
+              "gpu_type": "B300_SXM6",
+              "platform": "gpu-b300-sxm",
+              "units_available": 7,
+              "availability_level": "AVAILABILITY_LEVEL_MEDIUM"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        }
+      ],
+      "spotProviders": [],
+      "dedicatedProviders": []
+    },
+    {
+      "gpuType": "B200_SXM6",
+      "gpuModel": "B200_SXM6",
+      "baseGpuType": "B200_SXM6",
+      "interconnectVariants": [
+        "SXM6"
+      ],
+      "hasMultipleVariants": false,
+      "displayName": "B200 SXM6",
+      "popularity": 2,
+      "totalAvailable": 10,
+      "lowestPrice": 5.251837500000001,
+      "highestPrice": 88.465,
+      "averagePrice": 24.329394999999998,
+      "providers": [
+        "data-crunch",
+        "spheron-ai",
+        "spheron-es",
+        "spheron-ms"
+      ],
+      "offers": [
+        {
+          "provider": "data-crunch",
+          "offerId": "1B200.30V_FIN-03_500",
+          "name": "1x B200 SXM6 180GB",
+          "description": "1x B200 SXM6 180GB, 30 vCPUs, 170GB RAM.",
+          "vcpus": 30,
+          "memory": 170,
+          "storage": 500,
+          "gpuCount": 1,
+          "price": 12.156,
+          "available": true,
+          "clusters": [
+            "Finland 3"
+          ],
+          "gpu_memory": 192,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "original_config_id": "1B200.30V_FIN-03_500",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "data-crunch",
+          "offerId": "1B200.30V_FIN-03_1000",
+          "name": "1x B200 SXM6 180GB",
+          "description": "1x B200 SXM6 180GB, 30 vCPUs, 170GB RAM.",
+          "vcpus": 30,
+          "memory": 170,
+          "storage": 1000,
+          "gpuCount": 1,
+          "price": 12.3204,
+          "available": true,
+          "clusters": [
+            "Finland 3"
+          ],
+          "gpu_memory": 192,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "original_config_id": "1B200.30V_FIN-03_1000",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "data-crunch",
+          "offerId": "1B200.30V_FIN-03_200_spot",
+          "name": "1x B200 SXM6 180GB",
+          "description": "1x B200 SXM6 180GB, 30 vCPUs, 170GB RAM.",
+          "vcpus": 30,
+          "memory": 170,
+          "storage": 200,
+          "gpuCount": 1,
+          "price": 6.315,
+          "available": true,
+          "clusters": [
+            "Finland 3"
+          ],
+          "gpu_memory": 192,
+          "spot_price": 6.315,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "original_config_id": "1B200.30V_FIN-03_200_spot",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "ME West 1::gpu-b200-sxm-a::1gpu-20vcpu-224gb",
+          "name": "1x B200_SXM6 - 1gpu-20vcpu-224gb (ME West 1)",
+          "description": "ME West 1 - gpu-b200-sxm-a - 1gpu-20vcpu-224gb",
+          "vcpus": 20,
+          "memory": 224,
+          "storage": 512,
+          "gpuCount": 1,
+          "price": 11.115000000000002,
+          "available": true,
+          "clusters": [
+            "ME West 1"
+          ],
+          "gpu_memory": 192,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 (CUDA 12)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "original_config_id": "ME West 1::gpu-b200-sxm-a::1gpu-20vcpu-224gb",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 1,
+              "gpu_type": "B200_SXM6",
+              "platform": "gpu-b200-sxm-a",
+              "units_available": 6,
+              "availability_level": "AVAILABILITY_LEVEL_LOW"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "ME West 1::gpu-b200-sxm-a::1gpu-20vcpu-224gb::spot",
+          "name": "1x B200_SXM6 - 1gpu-20vcpu-224gb (ME West 1) (Spot)",
+          "description": "ME West 1 - gpu-b200-sxm-a - 1gpu-20vcpu-224gb (Spot)",
+          "vcpus": 20,
+          "memory": 224,
+          "storage": 256,
+          "gpuCount": 1,
+          "price": 6.115500000000001,
+          "available": true,
+          "clusters": [
+            "ME West 1"
+          ],
+          "gpu_memory": 192,
+          "spot_price": 6.115500000000001,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 (CUDA 12)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "live_spot_price": true,
+            "original_config_id": "ME West 1::gpu-b200-sxm-a::1gpu-20vcpu-224gb::spot",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 1,
+              "gpu_type": "B200_SXM6",
+              "platform": "gpu-b200-sxm-a",
+              "units_available": 28,
+              "availability_level": "AVAILABILITY_LEVEL_MEDIUM"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "ME West 1::gpu-b200-sxm-a::8gpu-160vcpu-1792gb::spot",
+          "name": "8x B200_SXM6 - 8gpu-160vcpu-1792gb (ME West 1) (Spot)",
+          "description": "ME West 1 - gpu-b200-sxm-a - 8gpu-160vcpu-1792gb (Spot)",
+          "vcpus": 160,
+          "memory": 1792,
+          "storage": 256,
+          "gpuCount": 8,
+          "price": 48.6405,
+          "available": true,
+          "clusters": [
+            "ME West 1"
+          ],
+          "gpu_memory": 192,
+          "spot_price": 48.6405,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 (CUDA 12)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "live_spot_price": true,
+            "original_config_id": "ME West 1::gpu-b200-sxm-a::8gpu-160vcpu-1792gb::spot",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 8,
+              "gpu_type": "B200_SXM6",
+              "platform": "gpu-b200-sxm-a",
+              "units_available": 2,
+              "availability_level": "AVAILABILITY_LEVEL_MEDIUM"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "US Central 1::gpu-b200-sxm::1gpu-20vcpu-224gb",
+          "name": "1x B200_SXM6 - 1gpu-20vcpu-224gb (US Central 1)",
+          "description": "US Central 1 - gpu-b200-sxm - 1gpu-20vcpu-224gb",
+          "vcpus": 20,
+          "memory": 224,
+          "storage": 512,
+          "gpuCount": 1,
+          "price": 11.115000000000002,
+          "available": true,
+          "clusters": [
+            "US Central 1"
+          ],
+          "gpu_memory": 192,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 (CUDA 12)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "original_config_id": "US Central 1::gpu-b200-sxm::1gpu-20vcpu-224gb",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 1,
+              "gpu_type": "B200_SXM6",
+              "platform": "gpu-b200-sxm",
+              "units_available": 29,
+              "availability_level": "AVAILABILITY_LEVEL_MEDIUM"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "US Central 1::gpu-b200-sxm::1gpu-20vcpu-224gb::spot",
+          "name": "1x B200_SXM6 - 1gpu-20vcpu-224gb (US Central 1) (Spot)",
+          "description": "US Central 1 - gpu-b200-sxm - 1gpu-20vcpu-224gb (Spot)",
+          "vcpus": 20,
+          "memory": 224,
+          "storage": 256,
+          "gpuCount": 1,
+          "price": 5.251837500000001,
+          "available": true,
+          "clusters": [
+            "US Central 1"
+          ],
+          "gpu_memory": 192,
+          "spot_price": 5.251837500000001,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 (CUDA 12)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "live_spot_price": true,
+            "original_config_id": "US Central 1::gpu-b200-sxm::1gpu-20vcpu-224gb::spot",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 1,
+              "gpu_type": "B200_SXM6",
+              "platform": "gpu-b200-sxm",
+              "units_available": 62,
+              "availability_level": "AVAILABILITY_LEVEL_MEDIUM"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "US Central 1::gpu-b200-sxm::8gpu-160vcpu-1792gb",
+          "name": "8x B200_SXM6 - 8gpu-160vcpu-1792gb (US Central 1)",
+          "description": "US Central 1 - gpu-b200-sxm - 8gpu-160vcpu-1792gb",
+          "vcpus": 160,
+          "memory": 1792,
+          "storage": 512,
+          "gpuCount": 8,
+          "price": 88.465,
+          "available": true,
+          "clusters": [
+            "US Central 1"
+          ],
+          "gpu_memory": 192,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 (CUDA 12)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "original_config_id": "US Central 1::gpu-b200-sxm::8gpu-160vcpu-1792gb",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 8,
+              "gpu_type": "B200_SXM6",
+              "platform": "gpu-b200-sxm",
+              "units_available": 3,
+              "availability_level": "AVAILABILITY_LEVEL_HIGH"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "US Central 1::gpu-b200-sxm::8gpu-160vcpu-1792gb::spot",
+          "name": "8x B200_SXM6 - 8gpu-160vcpu-1792gb (US Central 1) (Spot)",
+          "description": "US Central 1 - gpu-b200-sxm - 8gpu-160vcpu-1792gb (Spot)",
+          "vcpus": 160,
+          "memory": 1792,
+          "storage": 256,
+          "gpuCount": 8,
+          "price": 41.799712500000005,
+          "available": true,
+          "clusters": [
+            "US Central 1"
+          ],
+          "gpu_memory": 192,
+          "spot_price": 41.799712500000005,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 (CUDA 12)",
+            "Ubuntu 24.04",
+            "Ubuntu 22.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM6",
+          "interconnectDescription": "SXM6 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM6",
+            "nvlink": true,
+            "live_spot_price": true,
+            "original_config_id": "US Central 1::gpu-b200-sxm::8gpu-160vcpu-1792gb::spot",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 8,
+              "gpu_type": "B200_SXM6",
+              "platform": "gpu-b200-sxm",
+              "units_available": 1,
+              "availability_level": "AVAILABILITY_LEVEL_MEDIUM"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        }
+      ],
+      "spotProviders": [],
+      "dedicatedProviders": []
+    },
+    {
+      "gpuType": "H100_SXM5",
+      "gpuModel": "H100_SXM5",
+      "baseGpuType": "H100_SXM5",
+      "interconnectVariants": [
+        "SXM5"
+      ],
+      "hasMultipleVariants": false,
+      "displayName": "H100 SXM5",
+      "popularity": 4,
+      "totalAvailable": 16,
+      "lowestPrice": 2.7948375,
+      "highestPrice": 46.864999999999995,
+      "averagePrice": 14.96957109375,
+      "providers": [
+        "data-crunch",
+        "massed-compute",
+        "spheron-ai",
+        "spheron-es",
+        "spheron-ms"
+      ],
+      "offers": [
+        {
+          "provider": "data-crunch",
+          "offerId": "1H100.80S.30V_FIN-02_200_spot",
+          "name": "1x H100 SXM5 80GB",
+          "description": "1x H100 SXM5 80GB, 30 vCPUs, 120GB RAM.",
+          "vcpus": 30,
+          "memory": 120,
+          "storage": 200,
+          "gpuCount": 1,
+          "price": 3.5113,
+          "available": true,
+          "clusters": [
+            "Finland 2"
+          ],
+          "gpu_memory": 80,
+          "spot_price": 3.5113,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "original_config_id": "1H100.80S.30V_FIN-02_200_spot",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "data-crunch",
+          "offerId": "1H100.80S.32V_FIN-02_500",
+          "name": "1x H100 SXM5 80GB",
+          "description": "1x H100 SXM5 80GB, 32 vCPUs, 170GB RAM.",
+          "vcpus": 32,
+          "memory": 170,
+          "storage": 500,
+          "gpuCount": 1,
+          "price": 6.774,
+          "available": true,
+          "clusters": [
+            "Finland 2"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "original_config_id": "1H100.80S.32V_FIN-02_500",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "data-crunch",
+          "offerId": "1H100.80S.32V_FIN-02_1000",
+          "name": "1x H100 SXM5 80GB",
+          "description": "1x H100 SXM5 80GB, 32 vCPUs, 170GB RAM.",
+          "vcpus": 32,
+          "memory": 170,
+          "storage": 1000,
+          "gpuCount": 1,
+          "price": 6.9384,
+          "available": true,
+          "clusters": [
+            "Finland 2"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "original_config_id": "1H100.80S.32V_FIN-02_1000",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "data-crunch",
+          "offerId": "1H100.80S.32V_FIN-02_200_spot",
+          "name": "1x H100 SXM5 80GB",
+          "description": "1x H100 SXM5 80GB, 32 vCPUs, 170GB RAM.",
+          "vcpus": 32,
+          "memory": 170,
+          "storage": 200,
+          "gpuCount": 1,
+          "price": 3.5113,
+          "available": true,
+          "clusters": [
+            "Finland 2"
+          ],
+          "gpu_memory": 80,
+          "spot_price": 3.5113,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "original_config_id": "1H100.80S.32V_FIN-02_200_spot",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "data-crunch",
+          "offerId": "4H100.80S.176V_FIN-03_500",
+          "name": "4x H100 SXM5 80GB",
+          "description": "4x H100 SXM5 80GB, 176 vCPUs, 680GB RAM.",
+          "vcpus": 176,
+          "memory": 680,
+          "storage": 500,
+          "gpuCount": 4,
+          "price": 26.6004,
+          "available": true,
+          "clusters": [
+            "Finland 3"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "original_config_id": "4H100.80S.176V_FIN-03_500",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "data-crunch",
+          "offerId": "4H100.80S.176V_FIN-03_1000",
+          "name": "4x H100 SXM5 80GB",
+          "description": "4x H100 SXM5 80GB, 176 vCPUs, 680GB RAM.",
+          "vcpus": 176,
+          "memory": 680,
+          "storage": 1000,
+          "gpuCount": 4,
+          "price": 26.7648,
+          "available": true,
+          "clusters": [
+            "Finland 3"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "original_config_id": "4H100.80S.176V_FIN-03_1000",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "data-crunch",
+          "offerId": "4H100.80S.176V_FIN-03_200_spot",
+          "name": "4x H100 SXM5 80GB",
+          "description": "4x H100 SXM5 80GB, 176 vCPUs, 680GB RAM.",
+          "vcpus": 176,
+          "memory": 680,
+          "storage": 200,
+          "gpuCount": 4,
+          "price": 13.8438,
+          "available": true,
+          "clusters": [
+            "Finland 3"
+          ],
+          "gpu_memory": 80,
+          "spot_price": 13.8438,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "original_config_id": "4H100.80S.176V_FIN-03_200_spot",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "data-crunch",
+          "offerId": "8H100.80S.176V_FIN-02_200_spot",
+          "name": "8x H100 SXM5 80GB",
+          "description": "8x H100 SXM5 80GB, 176 vCPUs, 1360GB RAM.",
+          "vcpus": 176,
+          "memory": 1360,
+          "storage": 200,
+          "gpuCount": 8,
+          "price": 27.6063,
+          "available": true,
+          "clusters": [
+            "Finland 2"
+          ],
+          "gpu_memory": 80,
+          "spot_price": 27.6063,
+          "os_options": [
+            "Ubuntu 24.04",
+            "Ubuntu 24.04 + CUDA 12.9 Open",
+            "Ubuntu 24.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.0 Open",
+            "Ubuntu 24.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.2 Open",
+            "Ubuntu 24.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 24.04 + CUDA 13.4 Open",
+            "Ubuntu 24.04 + CUDA 13.4 Open + Docker",
+            "Ubuntu 26.04",
+            "Ubuntu 26.04 + CUDA 12.9 Open",
+            "Ubuntu 26.04 + CUDA 12.9 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.0 Open",
+            "Ubuntu 26.04 + CUDA 13.0 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Docker",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.33.13",
+            "Ubuntu 26.04 + CUDA 13.2 Open + Kubernetes 1.34.9",
+            "Ubuntu 26.04 + CUDA 13.4 Open",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Docker",
+            "Jupyter",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.35.8",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.36.4",
+            "Ubuntu 26.04 + CUDA 13.4 Open + Kubernetes 1.37.0",
+            "Debian 13",
+            "Debian 13 + CUDA 13.4 Open (driver 595)",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.35.8",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.36.4",
+            "Debian 13 + CUDA 13.4 Open (driver 595) + Kubernetes 1.37.0"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "original_config_id": "8H100.80S.176V_FIN-02_200_spot",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Verda does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "EU North 1::gpu-h100-sxm::1gpu-16vcpu-200gb",
+          "name": "1x H100_SXM5 - 1gpu-16vcpu-200gb (EU North 1)",
+          "description": "EU North 1 - gpu-h100-sxm - 1gpu-16vcpu-200gb",
+          "vcpus": 16,
+          "memory": 200,
+          "storage": 512,
+          "gpuCount": 1,
+          "price": 5.915,
+          "available": true,
+          "clusters": [
+            "EU North 1"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 (CUDA 12)",
+            "Ubuntu 22.04 (CUDA 12)",
+            "Ubuntu 24.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "original_config_id": "EU North 1::gpu-h100-sxm::1gpu-16vcpu-200gb",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 1,
+              "gpu_type": "H100_SXM5",
+              "platform": "gpu-h100-sxm",
+              "units_available": 46,
+              "availability_level": "AVAILABILITY_LEVEL_HIGH"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "EU North 1::gpu-h100-sxm::1gpu-16vcpu-200gb::spot",
+          "name": "1x H100_SXM5 - 1gpu-16vcpu-200gb (EU North 1) (Spot)",
+          "description": "EU North 1 - gpu-h100-sxm - 1gpu-16vcpu-200gb (Spot)",
+          "vcpus": 16,
+          "memory": 200,
+          "storage": 256,
+          "gpuCount": 1,
+          "price": 2.7948375,
+          "available": true,
+          "clusters": [
+            "EU North 1"
+          ],
+          "gpu_memory": 80,
+          "spot_price": 2.7948375,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 (CUDA 12)",
+            "Ubuntu 22.04 (CUDA 12)",
+            "Ubuntu 24.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "live_spot_price": true,
+            "original_config_id": "EU North 1::gpu-h100-sxm::1gpu-16vcpu-200gb::spot",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 1,
+              "gpu_type": "H100_SXM5",
+              "platform": "gpu-h100-sxm",
+              "units_available": 221,
+              "availability_level": "AVAILABILITY_LEVEL_MEDIUM"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-es",
+          "offerId": "EU North 1::gpu-h100-sxm::8gpu-128vcpu-1600gb",
+          "name": "8x H100_SXM5 - 8gpu-128vcpu-1600gb (EU North 1)",
+          "description": "EU North 1 - gpu-h100-sxm - 8gpu-128vcpu-1600gb",
+          "vcpus": 128,
+          "memory": 1600,
+          "storage": 512,
+          "gpuCount": 8,
+          "price": 46.864999999999995,
+          "available": true,
+          "clusters": [
+            "EU North 1"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu 24.04 (CUDA 13)",
+            "Ubuntu 24.04 (CUDA 12)",
+            "Ubuntu 22.04 (CUDA 12)",
+            "Ubuntu 24.04"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "original_config_id": "EU North 1::gpu-h100-sxm::8gpu-128vcpu-1600gb",
+            "technical": {
+              "nvlink": true,
+              "gpu_count": 8,
+              "gpu_type": "H100_SXM5",
+              "platform": "gpu-h100-sxm",
+              "units_available": 5,
+              "availability_level": "AVAILABILITY_LEVEL_HIGH"
+            },
+            "capabilities": {
+              "images": true,
+              "firewall": {
+                "support": "live",
+                "portRanges": false
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ms",
+          "offerId": "H100_sxm5__daf1e228__austin-usa-1",
+          "name": "1x H100_SXM5",
+          "description": "1x H100_SXM5, 26 vCPU, 225GB RAM, 2816GB storage in US, Austin, TX",
+          "vcpus": 26,
+          "memory": 225,
+          "storage": 2816,
+          "gpuCount": 1,
+          "price": 5.232,
+          "available": true,
+          "clusters": [
+            "daf1e228:austin-usa-1"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "ubuntu22.04_cuda12.4_shade_os"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "sxm5",
+            "nvlink": false,
+            "gpu_manufacturer": "nvidia",
+            "original_config_id": "H100_sxm5__daf1e228__austin-usa-1",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "deploy-only",
+                "portRanges": true
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "Spheron MS does not support stopping an instance. It keeps billing at the full hourly rate until you destroy it."
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-1-od-200g__noida-india",
+          "name": "1x H100_SXM5",
+          "description": "1x H100_SXM5, 24 vCPU, 200GB RAM, 200GB disk in noida-india",
+          "vcpus": 24,
+          "memory": 200,
+          "storage": 200,
+          "gpuCount": 1,
+          "price": 4.2216,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": false,
+            "original_config_id": "H100_SXM5-1-od-200g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-1-od-500g__noida-india",
+          "name": "1x H100_SXM5",
+          "description": "1x H100_SXM5, 24 vCPU, 200GB RAM, 500GB disk in noida-india",
+          "vcpus": 24,
+          "memory": 200,
+          "storage": 500,
+          "gpuCount": 1,
+          "price": 4.272,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": true,
+            "original_config_id": "H100_SXM5-1-od-500g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-1-od-1000g__noida-india",
+          "name": "1x H100_SXM5",
+          "description": "1x H100_SXM5, 24 vCPU, 200GB RAM, 1000GB disk in noida-india",
+          "vcpus": 24,
+          "memory": 200,
+          "storage": 1000,
+          "gpuCount": 1,
+          "price": 4.356,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": false,
+            "original_config_id": "H100_SXM5-1-od-1000g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-2-od-200g__noida-india",
+          "name": "2x H100_SXM5",
+          "description": "2x H100_SXM5, 48 vCPU, 400GB RAM, 200GB disk in noida-india",
+          "vcpus": 48,
+          "memory": 400,
+          "storage": 200,
+          "gpuCount": 2,
+          "price": 8.4096,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": false,
+            "original_config_id": "H100_SXM5-2-od-200g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-2-od-500g__noida-india",
+          "name": "2x H100_SXM5",
+          "description": "2x H100_SXM5, 48 vCPU, 400GB RAM, 500GB disk in noida-india",
+          "vcpus": 48,
+          "memory": 400,
+          "storage": 500,
+          "gpuCount": 2,
+          "price": 8.46,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": true,
+            "original_config_id": "H100_SXM5-2-od-500g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-2-od-1000g__noida-india",
+          "name": "2x H100_SXM5",
+          "description": "2x H100_SXM5, 48 vCPU, 400GB RAM, 1000GB disk in noida-india",
+          "vcpus": 48,
+          "memory": 400,
+          "storage": 1000,
+          "gpuCount": 2,
+          "price": 8.544,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": false,
+            "original_config_id": "H100_SXM5-2-od-1000g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-4-od-200g__noida-india",
+          "name": "4x H100_SXM5",
+          "description": "4x H100_SXM5, 96 vCPU, 800GB RAM, 200GB disk in noida-india",
+          "vcpus": 96,
+          "memory": 800,
+          "storage": 200,
+          "gpuCount": 4,
+          "price": 16.7856,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": false,
+            "original_config_id": "H100_SXM5-4-od-200g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-4-od-500g__noida-india",
+          "name": "4x H100_SXM5",
+          "description": "4x H100_SXM5, 96 vCPU, 800GB RAM, 500GB disk in noida-india",
+          "vcpus": 96,
+          "memory": 800,
+          "storage": 500,
+          "gpuCount": 4,
+          "price": 16.836,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": true,
+            "original_config_id": "H100_SXM5-4-od-500g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-4-od-1000g__noida-india",
+          "name": "4x H100_SXM5",
+          "description": "4x H100_SXM5, 96 vCPU, 800GB RAM, 1000GB disk in noida-india",
+          "vcpus": 96,
+          "memory": 800,
+          "storage": 1000,
+          "gpuCount": 4,
+          "price": 16.92,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": false,
+            "original_config_id": "H100_SXM5-4-od-1000g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-8-od-200g__noida-india",
+          "name": "8x H100_SXM5",
+          "description": "8x H100_SXM5, 192 vCPU, 1600GB RAM, 200GB disk in noida-india",
+          "vcpus": 192,
+          "memory": 1600,
+          "storage": 200,
+          "gpuCount": 8,
+          "price": 33.5376,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": false,
+            "original_config_id": "H100_SXM5-8-od-200g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-8-od-500g__noida-india",
+          "name": "8x H100_SXM5",
+          "description": "8x H100_SXM5, 192 vCPU, 1600GB RAM, 500GB disk in noida-india",
+          "vcpus": 192,
+          "memory": 1600,
+          "storage": 500,
+          "gpuCount": 8,
+          "price": 33.588,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": true,
+            "original_config_id": "H100_SXM5-8-od-500g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        },
+        {
+          "provider": "spheron-ai",
+          "offerId": "H100_SXM5-8-od-1000g__noida-india",
+          "name": "8x H100_SXM5",
+          "description": "8x H100_SXM5, 192 vCPU, 1600GB RAM, 1000GB disk in noida-india",
+          "vcpus": 192,
+          "memory": 1600,
+          "storage": 1000,
+          "gpuCount": 8,
+          "price": 33.672,
+          "available": true,
+          "clusters": [
+            "noida-india"
+          ],
+          "gpu_memory": 80,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R580 CUDA 13.0 with Docker"
+          ],
+          "maintenance": false,
+          "interconnectType": "SXM5",
+          "interconnectDescription": "SXM5 interface with NVLink",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "SXM5",
+            "nvlink": true,
+            "storage_selectable": true,
+            "storage_options_gb": [
+              200,
+              500,
+              1000
+            ],
+            "default_storage_gb": 500,
+            "storage_default": false,
+            "original_config_id": "H100_SXM5-8-od-1000g__noida-india",
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "none",
+                "portRanges": false
+              },
+              "endpoints": false
+            }
+          },
+          "instanceType": "DEDICATED",
+          "supportsCloudInit": false,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": null
+        }
+      ],
+      "spotProviders": [],
+      "dedicatedProviders": []
+    },
+    {
+      "gpuType": "H100_NVL",
+      "gpuModel": "H100_NVL",
+      "baseGpuType": "H100_NVL",
+      "interconnectVariants": [
+        "PCIE"
+      ],
+      "hasMultipleVariants": false,
+      "displayName": "H100 NVL",
+      "popularity": 6,
+      "totalAvailable": 1,
+      "lowestPrice": 26.6074,
+      "highestPrice": 26.6074,
+      "averagePrice": 26.6074,
+      "providers": [
+        "spheron-ai"
+      ],
+      "offers": [
+        {
+          "provider": "spheron-ai",
+          "offerId": "n3-H100x8-NVLink-spot__CANADA-1",
+          "name": "n3-H100x8-NVLink Spot (CA)",
+          "description": "[SPOT] 8x H100-80G-PCIe-NVLink-spot GPUs, 252 vCPUs, 1440GB RAM, 6600GB storage. Region: CANADA-1. Spot instance \u2014 no guaranteed uptime.",
+          "vcpus": 252,
+          "memory": 1440,
+          "storage": 6600,
+          "gpuCount": 8,
+          "price": 26.6074,
+          "available": true,
+          "clusters": [
+            "CANADA-1"
+          ],
+          "gpu_memory": 80,
+          "spot_price": 26.6074,
+          "os_options": [
+            "Ubuntu Server 22.04 LTS R570 CUDA 12.8 with Docker",
+            "Ubuntu Server 24.04 LTS R570 CUDA 12.8 with Docker",
+            "Ubuntu Server 22.04 LTS R570 CUDA 12.8",
+            "Ubuntu Server 24.04 LTS R570 CUDA 12.8",
+            "Ubuntu Server 22.04 LTS R550 CUDA 12.4 with Docker",
+            "Ubuntu Server 22.04 LTS R550 CUDA 12.4",
+            "Ubuntu Server 22.04 LTS R535 CUDA 12.2 with Docker",
+            "Ubuntu Server 22.04 LTS R535 CUDA 12.2",
+            "AlmaLinux 9 Plain",
+            "Debian 12 Plain",
+            "Ubuntu Server 22.04 LTS (Jammy Jellyfish)",
+            "Ubuntu Server 24.04 LTS (Noble Numbat)"
+          ],
+          "maintenance": false,
+          "interconnectType": "PCIE",
+          "interconnectDescription": "PCIe interface",
+          "extras": {
+            "deployment_type": "vm",
+            "interconnect": "PCIE",
+            "nvlink": true,
+            "root_storage_gb": 100,
+            "ephemeral_storage_gb": 6500,
+            "original_config_id": "n3-H100x8-NVLink-spot__CANADA-1",
+            "lifecycle": {
+              "canPause": false,
+              "canRestart": true
+            },
+            "capabilities": {
+              "images": false,
+              "firewall": {
+                "support": "live",
+                "portRanges": true
+              },
+              "endpoints": true
+            }
+          },
+          "instanceType": "SPOT",
+          "supportsCloudInit": true,
+          "minimumRuntimeMinutes": 20,
+          "pauseUnsupportedReason": "This machine type cannot be stopped. It keeps billing at the full hourly rate until you destroy it. Other machine types from this provider can be stopped."
+        }
+      ],
+      "spotProviders": [],
+      "dedicatedProviders": []
+    }
+  ],
+  "total": 31,
+  "page": 1,
+  "limit": 10,
+  "totalPages": 1
+}
