@@ -24,7 +24,7 @@ import json
 import logging
 from dataclasses import dataclass
 from decimal import Decimal
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 from monitor.lib.schema import IdleProxy
 
@@ -180,7 +180,7 @@ class IdleProxyCalculator:
             score=score,
             confidence=confidence,
             components_json=json.dumps(components.to_dict()),
-            computed_at=datetime.utcnow().replace(microsecond=0),
+            computed_at=datetime.now(timezone.utc).replace(microsecond=0),
             explanation=explanation,
         )
     

@@ -15,7 +15,7 @@ import json
 import logging
 import sys
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
 import yaml
@@ -68,7 +68,7 @@ class Pipeline:
             self.config = yaml.safe_load(f)
         
         self.run_id = str(uuid.uuid4())
-        self.started_at = datetime.utcnow().replace(microsecond=0)
+        self.started_at = datetime.now(timezone.utc).replace(microsecond=0)
         
         # Initialize storage
         db_path = Path(__file__).parent / "data" / "monitor.db"
@@ -132,7 +132,7 @@ class Pipeline:
             await self._check_alerts(all_quotes, proxies)
             
             # Record successful run
-            completed_at = datetime.utcnow().replace(microsecond=0)
+            completed_at = datetime.now(timezone.utc).replace(microsecond=0)
             duration = (completed_at - self.started_at).total_seconds()
             
             run = PipelineRun(
@@ -155,7 +155,7 @@ class Pipeline:
         except Exception as e:
             logger.error(f"Pipeline run {self.run_id} failed: {e}", exc_info=True)
             
-            completed_at = datetime.utcnow().replace(microsecond=0)
+            completed_at = datetime.now(timezone.utc).replace(microsecond=0)
             duration = (completed_at - self.started_at).total_seconds()
             
             run = PipelineRun(
@@ -258,7 +258,7 @@ class Pipeline:
         if total == 0:
             return DataQualityReport(
                 run_id=self.run_id,
-                computed_at=datetime.utcnow().replace(microsecond=0),
+                computed_at=datetime.now(timezone.utc).replace(microsecond=0),
                 total_quotes=0,
                 unique_providers=0,
                 unique_gpus=0,
@@ -283,7 +283,7 @@ class Pipeline:
         
         return DataQualityReport(
             run_id=self.run_id,
-            computed_at=datetime.utcnow().replace(microsecond=0),
+            computed_at=datetime.now(timezone.utc).replace(microsecond=0),
             total_quotes=total,
             unique_providers=len(providers),
             unique_gpus=len(gpus),
@@ -310,7 +310,7 @@ class Pipeline:
         
         # Latest snapshot
         latest = {
-            "fetched_at": datetime.utcnow().isoformat(),
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
             "run_id": self.run_id,
             "quotes": [
                 {
@@ -347,7 +347,7 @@ class Pipeline:
         # Health status
         health = {
             "status": "ok",
-            "last_run": datetime.utcnow().isoformat(),
+            "last_run": datetime.now(timezone.utc).isoformat(),
             "quotes_count": len(quotes),
             "proxies_count": len(proxies),
         }

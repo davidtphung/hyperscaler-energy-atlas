@@ -27,7 +27,10 @@ class Quote(BaseModel):
     One quote = one provider offering one GPU model at one price point,
     observed at one moment. No aggregation.
     """
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(str_strip_whitespace=True, extra='allow')
+    
+    # Deduplication
+    quote_id: Optional[str] = Field(None, description="Deduplication key (generated)")
     
     # Temporal
     observed_at_utc: datetime = Field(description="When this quote was captured (UTC)")
@@ -116,6 +119,9 @@ class IdleProxy(BaseModel):
     0 = likely high demand / low slack
     100 = likely low demand / high slack
     """
+    model_config = ConfigDict(extra='allow')
+    
+    proxy_id: Optional[str] = Field(None, description="Deduplication key (generated)")
     provider: str = Field(description="Provider name")
     gpu_model: str = Field(description="GPU model")
     score: Decimal = Field(ge=0, le=100, description="Proxy score 0-100")

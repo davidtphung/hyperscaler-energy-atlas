@@ -7,7 +7,7 @@ All connectors must inherit from BaseConnector and implement fetch().
 import hashlib
 import logging
 from abc import ABC, abstractmethod
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 import httpx
 from monitor.lib.schema import Quote, SourceMetadata
@@ -56,7 +56,7 @@ class BaseConnector(ABC):
         tos_status: str,
         rate_limit_per_minute: int = 30,
         timeout_seconds: int = 30,
-        max_retries: int = 4,
+        max_retries: int = 2,  # Reduced for faster failures
     ):
         self.source_name = source_name
         self.source_url = source_url
@@ -169,7 +169,7 @@ class BaseConnector(ABC):
     
     def _now_utc(self) -> datetime:
         """Return current UTC timestamp."""
-        return datetime.utcnow().replace(microsecond=0)
+        return datetime.now(timezone.utc).replace(microsecond=0)
     
     async def check_robots_txt(self) -> bool:
         """

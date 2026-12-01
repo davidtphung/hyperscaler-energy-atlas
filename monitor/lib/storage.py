@@ -56,6 +56,7 @@ class Storage:
         # Quotes table
         self.conn.execute("""
             CREATE TABLE IF NOT EXISTS quotes (
+                quote_id VARCHAR PRIMARY KEY,
                 observed_at_utc TIMESTAMP NOT NULL,
                 source VARCHAR NOT NULL,
                 provider VARCHAR NOT NULL,
@@ -70,9 +71,14 @@ class Storage:
                 source_url VARCHAR NOT NULL,
                 source_timestamp TIMESTAMP,
                 ingest_run_id VARCHAR NOT NULL,
-                raw_payload_hash VARCHAR NOT NULL,
-                PRIMARY KEY (source, provider, gpu_model, DATE_TRUNC('hour', observed_at_utc))
+                raw_payload_hash VARCHAR NOT NULL
             )
+        """)
+        
+        # Create index for deduplication
+        self.conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_quotes_dedup 
+            ON quotes(source, provider, gpu_model, observed_at_utc)
         """)
         
         # Indices table
@@ -130,15 +136,20 @@ class Storage:
         # Idle proxy table
         self.conn.execute("""
             CREATE TABLE IF NOT EXISTS idle_proxy (
+                proxy_id VARCHAR PRIMARY KEY,
                 provider VARCHAR NOT NULL,
                 gpu_model VARCHAR NOT NULL,
                 score DECIMAL(5, 2) NOT NULL,
                 confidence DECIMAL(3, 2) NOT NULL,
                 components_json VARCHAR NOT NULL,
                 computed_at TIMESTAMP NOT NULL,
-                explanation VARCHAR,
-                PRIMARY KEY (provider, gpu_model, DATE_TRUNC('hour', computed_at))
+                explanation VARCHAR
             )
+        """)
+        
+        self.conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_proxy_lookup
+            ON idle_proxy(provider, gpu_model, computed_at)
         """)
         
         # Data gaps table
@@ -161,6 +172,11 @@ class Storage:
         if not quotes:
             return
         
+        # Add quote_id based on deduplication key
+        for q in quotes:
+            hour = q.observed_at_utc.replace(minute=0, second=0, microsecond=0)
+            q.quote_id = f"{q.source}|{q.provider}|{q.gpu_model}|{hour.isoformat()}"  # type: ignore
+        
         # Convert to DataFrame
         rows = [q.model_dump() for q in quotes]
         df = pl.DataFrame(rows)
@@ -168,9 +184,14 @@ class Storage:
         # Register as temp table
         self.conn.register("temp_quotes", df)
         
-        # Upsert
+        # Upsert by deleting existing and inserting new
         self.conn.execute("""
-            INSERT OR REPLACE INTO quotes
+            DELETE FROM quotes
+            WHERE quote_id IN (SELECT quote_id FROM temp_quotes)
+        """)
+        
+        self.conn.execute("""
+            INSERT INTO quotes
             SELECT * FROM temp_quotes
         """)
         
@@ -182,12 +203,23 @@ class Storage:
         if not proxies:
             return
         
+        # Add proxy_id
+        for p in proxies:
+            hour = p.computed_at.replace(minute=0, second=0, microsecond=0)
+            p.proxy_id = f"{p.provider}|{p.gpu_model}|{hour.isoformat()}"  # type: ignore
+        
         rows = [p.model_dump() for p in proxies]
         df = pl.DataFrame(rows)
         self.conn.register("temp_proxy", df)
         
+        # Delete existing and insert new
         self.conn.execute("""
-            INSERT OR REPLACE INTO idle_proxy
+            DELETE FROM idle_proxy
+            WHERE proxy_id IN (SELECT proxy_id FROM temp_proxy)
+        """)
+        
+        self.conn.execute("""
+            INSERT INTO idle_proxy
             SELECT * FROM temp_proxy
         """)
         
