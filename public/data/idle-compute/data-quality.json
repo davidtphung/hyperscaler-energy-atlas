@@ -1,20 +1,20 @@
 {
-  "run_id": "dddd37b1-c163-4f6e-a25e-13b5bf57a246",
-  "computed_at": "2026-12-04T09:08:41Z",
-  "total_quotes": 564,
+  "run_id": "2b6720a5-bf55-4ed5-833c-ecac43acadd4",
+  "computed_at": "2026-12-04T18:55:37Z",
+  "total_quotes": 574,
   "unique_providers": 41,
   "unique_gpus": 171,
-  "provider_gpu_pairs": 320,
-  "null_rate_price": 0.0213,
-  "null_rate_in_stock": 0.1135,
-  "null_rate_listings": 0.1809,
-  "outlier_count": 5,
-  "duplicate_count": 52,
+  "provider_gpu_pairs": 329,
+  "null_rate_price": 0.0226,
+  "null_rate_in_stock": 0.1185,
+  "null_rate_listings": 0.1777,
+  "outlier_count": 1,
+  "duplicate_count": 63,
   "stale_sources": [
     "Silicon Data GPU Index",
     "AIMultiple GPU Pricing"
   ],
   "degraded_sources": [],
   "quality_gate_passed": true,
-  "proxy_utilization_correlation": -0.1379
+  "proxy_utilization_correlation": -0.157
 }
