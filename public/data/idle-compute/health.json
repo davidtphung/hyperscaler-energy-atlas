@@ -1,11 +1,11 @@
 {
   "status": "ok",
-  "last_run_utc": "2026-12-05T01:42:37+00:00",
-  "run_id": "03f5205e-7fa4-4b2c-a049-c7252abcb431",
+  "last_run_utc": "2026-12-05T10:30:26+00:00",
+  "run_id": "424ad7ff-9159-4f9a-a5e6-a6c502c71714",
   "sources_ok": 13,
   "sources_total": 23,
-  "quotes_count": 700,
-  "proxies_count": 58,
+  "quotes_count": 673,
+  "proxies_count": 57,
   "price_series_count": 106,
   "sources": [
     {
@@ -13,8 +13,8 @@
       "status": "ok",
       "http_status": 200,
       "unofficial": false,
-      "records_count": 110,
-      "last_successful_fetch": "2026-12-05T01:42:37+00:00",
+      "records_count": 103,
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -22,8 +22,8 @@
       "status": "ok",
       "http_status": 200,
       "unofficial": false,
-      "records_count": 13,
-      "last_successful_fetch": "2026-12-05T01:42:37+00:00",
+      "records_count": 12,
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -32,7 +32,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 69,
-      "last_successful_fetch": "2026-12-05T01:42:37+00:00",
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -41,7 +41,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 27,
-      "last_successful_fetch": "2026-12-05T01:42:37+00:00",
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -50,7 +50,7 @@
       "http_status": 200,
       "unofficial": true,
       "records_count": 11,
-      "last_successful_fetch": "2026-12-05T01:42:37+00:00",
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -58,8 +58,8 @@
       "status": "ok",
       "http_status": 200,
       "unofficial": true,
-      "records_count": 334,
-      "last_successful_fetch": "2026-12-05T01:42:37+00:00",
+      "records_count": 316,
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -67,8 +67,8 @@
       "status": "ok",
       "http_status": 200,
       "unofficial": false,
-      "records_count": 829,
-      "last_successful_fetch": "2026-12-05T01:42:38+00:00",
+      "records_count": 830,
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -77,7 +77,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 97,
-      "last_successful_fetch": "2026-12-05T01:42:37+00:00",
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -86,7 +86,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 55,
-      "last_successful_fetch": "2026-12-05T01:42:37+00:00",
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -95,7 +95,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 17,
-      "last_successful_fetch": "2026-12-05T01:42:37+00:00",
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -104,7 +104,7 @@
       "http_status": 200,
       "unofficial": false,
       "records_count": 33,
-      "last_successful_fetch": "2026-12-05T01:42:38+00:00",
+      "last_successful_fetch": "2026-12-05T10:30:26+00:00",
       "last_error": null
     },
     {
@@ -112,8 +112,8 @@
       "status": "ok",
       "http_status": 200,
       "unofficial": false,
-      "records_count": 103,
-      "last_successful_fetch": "2026-12-05T01:42:38+00:00",
+      "records_count": 102,
+      "last_successful_fetch": "2026-12-05T10:30:27+00:00",
       "last_error": null
     },
     {
@@ -121,8 +121,8 @@
       "status": "ok",
       "http_status": 200,
       "unofficial": false,
-      "records_count": 1008,
-      "last_successful_fetch": "2026-12-05T01:42:38+00:00",
+      "records_count": 1050,
+      "last_successful_fetch": "2026-12-05T10:30:27+00:00",
       "last_error": null
     },
     {
