@@ -10,6 +10,10 @@ import {
   RUNPOD_PAGE,
   SF_CHANGELOG,
   SF_HOME,
+  UC_LICENSE_URL,
+  UC_PAGE,
+  UC_SITE,
+  UC_SOURCE,
   VAST_PAGE,
   formatChance,
   formatHourly,
@@ -23,6 +27,7 @@ import {
   readLatest,
   snapshotFromLatest,
   type ComputeSnapshot,
+  type DataRecord,
   type PolyMarket,
 } from "../lib/computeMarket";
 
@@ -75,6 +80,7 @@ export default function ComputeMarketView() {
   const [cardWindow, setCardWindow] = useState(12);
   const [live, setLive] = useState<LivePoly>({ status: "loading" });
   const [snap, setSnap] = useState<SnapState>({ status: "loading" });
+  const [ucRows, setUcRows] = useState<DataRecord[]>([]);
   const [sourceNotes, setSourceNotes] = useState<{ source: string; mode: string; url: string; note: string }[]>([]);
 
   useEffect(() => {
@@ -88,6 +94,7 @@ export default function ComputeMarketView() {
         const data = snapshotFromLatest(latest);
         if (!cancel) {
           setSourceNotes(latest.sources);
+          setUcRows(latest.records.filter((row) => row.source === UC_SOURCE));
           setSnap({ status: "ready", data });
         }
         return data;
@@ -171,6 +178,7 @@ export default function ComputeMarketView() {
           <p className="cm-note">
             This tab reads latest.json first. Polymarket is then requested in the browser, because that API allows it.
             Vast, RunPod, and the Autoresearch pages stay on the saved file, because the browser blocks those hosts.
+            United Compute GPU prices also come from the saved file.
             Times are shown in America/Los_Angeles. A price tile is live only when its latest point is under 48 hours old.
           </p>
         </details>
@@ -525,6 +533,73 @@ export default function ComputeMarketView() {
                 </p>
               )}
             </div>
+          )}
+        </section>
+
+        <section className="cm-block" aria-labelledby="cm-uc">
+          <h2 id="cm-uc">United Compute GPU prices</h2>
+          <p className="cm-note">
+            Data: <a href={UC_SITE}>United Compute</a> (<a href={UC_PAGE}>unitedcompute.ai/api</a>), licensed{" "}
+            <a href={UC_LICENSE_URL}>CC BY 4.0</a>. Prices are in USD per GPU-hour for one GPU, checked by United Compute about every 15 minutes across many GPU clouds.
+            They are posted prices, not cleared trades, and they are never converted to megawatts or added to any energy total.
+          </p>
+          {ucRows.length === 0 && snap.status === "ready" && (
+            <p className="cm-status">No United Compute rows are in the saved file yet. No price is shown.</p>
+          )}
+          {snap.status === "loading" && <p className="cm-status">Loading the saved snapshot.</p>}
+          {ucRows.length > 0 && (
+            <>
+              <p className="cm-status">
+                Using latest.json. Saved {formatPacific(ucRows.find((row) => !row.stale)?.fetched_at ?? ucRows[0].fetched_at)}
+                {ucRows.every((row) => row.stale) ? ". Stale: the latest fetch failed, so the last good value was kept." : "."}
+              </p>
+              <h3 className="cm-note">
+                <span className="sig-tag">ESTIMATE</span>
+                United Compute price indexes
+              </h3>
+              <p className="cm-note">
+                Each index is United Compute's own calculation, not a quote: the median across clouds of each cloud's cheapest rentable on-demand price for one GPU.
+              </p>
+              <div>
+                {ucRows
+                  .filter((row) => row.price_kind === "index")
+                  .map((row) => (
+                    <div className="cm-row" key={row.key}>
+                      <span>{row.name}</span>
+                      <span>
+                        <span className="sig-tag">{row.label}</span>
+                        {formatHourly(row.value)}
+                        <br />
+                        {row.detail}
+                      </span>
+                    </div>
+                  ))}
+              </div>
+              <details className="cm-about">
+                <summary>
+                  Cheapest rentable price per GPU model ({ucRows.filter((row) => row.price_kind === "cheapest").length} models)
+                </summary>
+                <div>
+                  {ucRows
+                    .filter((row) => row.price_kind === "cheapest")
+                    .map((row) => (
+                      <div className="cm-row" key={row.key}>
+                        <span>
+                          {row.name}
+                          {row.memory_gb != null ? ` · ${row.memory_gb} GB` : ""}
+                        </span>
+                        <span>
+                          <span className="sig-tag">{row.label}</span>
+                          {formatHourly(row.value)}
+                        </span>
+                      </div>
+                    ))}
+                </div>
+              </details>
+              <p className="cm-note">
+                Source: <a href={UC_PAGE}>unitedcompute.ai/api</a>
+              </p>
+            </>
           )}
         </section>
 

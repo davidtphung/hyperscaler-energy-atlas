@@ -12,6 +12,14 @@ export const RUNPOD_API = "https://api.runpod.io/graphql";
 export const SF_HOME = "https://autoresearch.sfcompute.com/";
 export const SF_CHANGELOG = "https://autoresearch.sfcompute.com/changelog";
 
+export const UC_PAGE = "https://unitedcompute.ai/api";
+export const UC_SITE = "https://unitedcompute.ai/";
+export const UC_INDEX_API = "https://unitedcompute.ai/api/v1/index";
+export const UC_GPUS_API = "https://unitedcompute.ai/api/v1/gpus";
+export const UC_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/";
+export const UC_SOURCE = "United Compute";
+export const UC_MAX_USD_PER_HOUR = 200;
+
 export const DROPPED_SOURCES: { name: string; url: string; reason: string }[] = [
   {
     name: "SF Compute order book",
@@ -70,6 +78,29 @@ export interface SfChangelog {
 export interface SfSample {
   rateText: string;
   context: string;
+}
+
+export interface UcIndexRow {
+  index: string;
+  ticker: string;
+  gpuId: string;
+  gpuName: string;
+  value: number;
+  datacenter: number | null;
+  marketplace: number | null;
+  clouds: number;
+  change24h: number | null;
+  change7d: number | null;
+}
+
+export interface UcGpuRow {
+  id: string;
+  name: string;
+  vramGb: number | null;
+  cheapest: number | null;
+  cheapestProvider: string | null;
+  providersInStock: number;
+  offersInStock: number;
 }
 
 export interface SnapshotSection {
@@ -755,6 +786,147 @@ export function sfRecords(
     }
   }
   return { records, gaps };
+}
+
+function ucPrice(value: unknown, where: string): number | null {
+  if (value == null) return null;
+  if (typeof value !== "number" || !Number.isFinite(value)) throw new Error(`bounds: ${where} is not a number`);
+  if (value <= 0 || value > UC_MAX_USD_PER_HOUR) {
+    throw new Error(`bounds: ${where} is ${value}, outside 0 to ${UC_MAX_USD_PER_HOUR} USD per GPU-hour`);
+  }
+  return value;
+}
+
+function ucPercent(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+export function parseUcIndex(data: unknown): { updatedAt: string; stale: boolean; rows: UcIndexRow[] } {
+  const root = asRecord(data);
+  const list = root && Array.isArray(root.indexes) ? root.indexes : null;
+  if (!root || !list) throw new Error("United Compute index payload has no indexes");
+  const updatedAt = asString(root.updated_at);
+  if (!ISO_UTC.test(updatedAt)) throw new Error("United Compute index updated_at is not UTC ISO");
+  const rows: UcIndexRow[] = [];
+  for (const item of list) {
+    const row = asRecord(item);
+    if (!row) continue;
+    const value = ucPrice(row.value, `index ${asString(row.index)}`);
+    if (value == null) continue;
+    rows.push({
+      index: asString(row.index),
+      ticker: asString(row.ticker),
+      gpuId: asString(row.gpu_id),
+      gpuName: asString(row.gpu_name),
+      value,
+      datacenter: ucPrice(row.datacenter, `index ${asString(row.index)} datacenter`),
+      marketplace: ucPrice(row.marketplace, `index ${asString(row.index)} marketplace`),
+      clouds: asNumber(row.clouds) ?? 0,
+      change24h: ucPercent(row.change_24h),
+      change7d: ucPercent(row.change_7d),
+    });
+  }
+  return { updatedAt, stale: root.stale === true, rows: rows.filter((row) => row.index && row.ticker && row.gpuName) };
+}
+
+export function parseUcGpus(data: unknown): { updatedAt: string; stale: boolean; rows: UcGpuRow[] } {
+  const root = asRecord(data);
+  const list = root && Array.isArray(root.gpus) ? root.gpus : null;
+  if (!root || !list) throw new Error("United Compute gpus payload has no gpus");
+  const updatedAt = asString(root.updated_at);
+  if (!ISO_UTC.test(updatedAt)) throw new Error("United Compute gpus updated_at is not UTC ISO");
+  const rows: UcGpuRow[] = [];
+  for (const item of list) {
+    const row = asRecord(item);
+    if (!row) continue;
+    const id = asString(row.id);
+    const name = asString(row.name);
+    if (!id || !name) continue;
+    rows.push({
+      id,
+      name,
+      vramGb: asNumber(row.vram_gb),
+      cheapest: ucPrice(row.cheapest_price_per_hour, `gpu ${id}`),
+      cheapestProvider: asString(row.cheapest_provider_id) || null,
+      providersInStock: asNumber(row.providers_in_stock) ?? 0,
+      offersInStock: asNumber(row.offers_in_stock) ?? 0,
+    });
+  }
+  return { updatedAt, stale: root.stale === true, rows };
+}
+
+function signedPercent(value: number | null): string {
+  if (value == null) return "no change figure";
+  const pct = Math.round(value * 1000) / 10;
+  return `${pct > 0 ? "+" : ""}${pct}%`;
+}
+
+export function ucRecords(
+  index: { updatedAt: string; rows: UcIndexRow[] },
+  gpus: { updatedAt: string; rows: UcGpuRow[] },
+  fetchedAt: string,
+): DataRecord[] {
+  const out: DataRecord[] = [];
+  for (const row of index.rows) {
+    out.push(
+      record({
+        source: UC_SOURCE,
+        url: UC_PAGE,
+        fetched_at: fetchedAt,
+        value: row.value,
+        unit: "USD per hour",
+        label: "ESTIMATE",
+        stale: false,
+        stale_age_seconds: null,
+        key: `uc|index|${row.index}`,
+        name: `${row.ticker} (${row.gpuName})`,
+        detail: `United Compute's own index: the median across ${row.clouds} clouds of each cloud's cheapest rentable on-demand price for one GPU, resellers excluded. 24 hour change ${signedPercent(row.change24h)}, 7 day change ${signedPercent(row.change7d)}. Source updated ${index.updatedAt}.`,
+        group: null,
+        outcome: null,
+        volume_usd: null,
+        end_date: null,
+        vram_mb: null,
+        place: null,
+        offer_id: null,
+        memory_gb: null,
+        rate_text: null,
+        price_kind: "index",
+      }),
+    );
+  }
+  for (const row of gpus.rows) {
+    if (row.cheapest == null) continue;
+    out.push(
+      record({
+        source: UC_SOURCE,
+        url: UC_PAGE,
+        fetched_at: fetchedAt,
+        value: row.cheapest,
+        unit: "USD per hour",
+        label: "FACT",
+        stale: false,
+        stale_age_seconds: null,
+        key: `uc|gpu|${row.id}`,
+        name: row.name,
+        detail: `Cheapest rentable on-demand price for one GPU in United Compute's last check, ${row.cheapestProvider ?? "provider not named"}, with ${row.providersInStock} clouds in stock. A posted price, not a cleared trade. Source updated ${gpus.updatedAt}.`,
+        group: null,
+        outcome: null,
+        volume_usd: null,
+        end_date: null,
+        vram_mb: null,
+        place: null,
+        offer_id: null,
+        memory_gb: row.vramGb,
+        rate_text: null,
+        price_kind: "cheapest",
+      }),
+    );
+  }
+  return out;
+}
+
+export function ucDropTooLarge(priorCount: number, nextCount: number): boolean {
+  return priorCount > 0 && nextCount < priorCount * 0.2;
 }
 
 export function markStale(records: DataRecord[], nowIso: string): DataRecord[] {

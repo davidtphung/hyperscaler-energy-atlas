@@ -7,12 +7,18 @@ import {
   RUNPOD_PAGE,
   SF_CHANGELOG,
   SF_HOME,
+  UC_GPUS_API,
+  UC_INDEX_API,
+  UC_PAGE,
+  UC_SOURCE,
   VAST_API,
   VAST_PAGE,
   listedPrice,
   markStale,
   parsePolymarketPayload,
   parseSfChangelog,
+  parseUcGpus,
+  parseUcIndex,
   parseSfSample,
   parseSfTable,
   polymarketKeysetUrl,
@@ -23,6 +29,8 @@ import {
   sfConflict,
   sfRecords,
   snapshotFromLatest,
+  ucDropTooLarge,
+  ucRecords,
   validateHistory,
   validateLatest,
   vastRecords,
@@ -229,6 +237,17 @@ async function fetchSf(now: string): Promise<ComputeSnapshot["sfcompute"]> {
   };
 }
 
+async function fetchUnitedCompute(now: string): Promise<DataRecord[]> {
+  await assertRobots(UC_INDEX_API);
+  await assertRobots(UC_GPUS_API);
+  const index = parseUcIndex(JSON.parse(await getText(UC_INDEX_API)));
+  await new Promise((resolve) => setTimeout(resolve, 200));
+  const gpus = parseUcGpus(JSON.parse(await getText(UC_GPUS_API)));
+  if (index.rows.length === 0) throw new Error("United Compute returned no index rows");
+  if (index.stale || gpus.stale) throw new Error("United Compute says its own data is stale");
+  return ucRecords(index, gpus, now);
+}
+
 function failed<T extends { status: "ok" | "error"; stale: boolean; error: string | null }>(
   prior: T | undefined,
   message: string,
@@ -398,6 +417,25 @@ async function main() {
     );
   }
 
+  const priorUc = priorRecords.filter((row) => row.source === UC_SOURCE && !row.stale);
+  try {
+    const uc = await fetchUnitedCompute(now);
+    if (ucDropTooLarge(priorUc.length, uc.length)) {
+      throw new Error(`excluded: ${uc.length} rows came back against ${priorUc.length} before`);
+    }
+    built.push(...uc);
+    console.log(`united compute ${uc.length} records`);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "United Compute failed";
+    // An out-of-bounds price aborts the whole publish. Nothing else is skipped quietly.
+    if (message.startsWith("bounds:")) {
+      console.error(`United Compute ${message}`);
+      process.exit(1);
+    }
+    built.push(...markStale(priorRecords.filter((row) => row.source === UC_SOURCE), now));
+    console.warn(`united compute kept previous: ${message}`);
+  }
+
   const records: DataRecord[] = [];
   const seen = new Set<string>();
   for (const row of built) {
@@ -416,6 +454,7 @@ async function main() {
       { source: "Vast.ai", mode: "api", url: VAST_PAGE, note: "Public bundles API. One filtered request per chip name, with a short pause. No CORS, so the page uses this file." },
       { source: "RunPod", mode: "api", url: RUNPOD_PAGE, note: "One public GraphQL request. No CORS, so the page uses this file." },
       { source: "SF Compute Autoresearch", mode: snapshot.sfcompute.status === "error" && (snapshot.sfcompute.error ?? "").startsWith("robots:") ? "dropped" : "scrape", url: SF_HOME, note: "Public pricing page. robots.txt allows /. One page request per run." },
+      { source: UC_SOURCE, mode: "api", url: UC_PAGE, note: "Free public JSON API, no key, CC BY 4.0 with credit to unitedcompute.ai. Two requests per run: the GPU price index and the cheapest rentable price per GPU. Prices are the source's own figures in USD per GPU-hour. They are never converted to megawatts." },
       { source: "SF Compute changelog", mode: "scrape", url: SF_CHANGELOG, note: "Public changelog. robots.txt allows /. One page request per run." },
       ...DROPPED_SOURCES.map((item) => ({ source: item.name, mode: "dropped" as const, url: item.url, note: item.reason })),
     ],
