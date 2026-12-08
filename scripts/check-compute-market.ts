@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { COMMITMENTS } from "../src/data/commitments.ts";
 import { ONTOLOGY } from "../src/data/computeOntology.ts";
 import { TIMELINE } from "../src/data/computeTimeline.ts";
-import { hypergridTie, robotsAllows, snapshotFromLatest, validateHistory, validateLatest } from "../src/lib/computeMarket.ts";
+import { hypergridTie, parseUcGpus, parseUcIndex, robotsAllows, snapshotFromLatest, ucDropTooLarge, ucRecords, validateHistory, validateLatest } from "../src/lib/computeMarket.ts";
 import { parseCoreweavePricing, parseLambdaGpuCloud, parseSfFromPrice } from "../src/lib/archivePrices.ts";
 import { filterRange, marketRank, splitGaps, validateIndex, validateSeries } from "../src/lib/computeSeries.ts";
 
@@ -74,6 +74,7 @@ if (view.includes("7033")) fail("compute view hardcodes a firm total");
 if (!view.includes("David T Phung")) fail("compute view is missing the byline");
 
 if (!view.includes("latest.json")) fail("compute view does not read latest.json");
+if (!view.includes("United Compute") || !view.includes("unitedcompute.ai/api") || !view.includes("CC BY 4.0")) fail("compute view is missing the United Compute credit");
 if (!view.includes('lazy(() => import("./ComputeMarketCharts"))')) fail("charts are not lazy loaded");
 const charts = fs.readFileSync("src/components/ComputeMarketCharts.tsx", "utf8");
 const seriesLib = fs.readFileSync("src/lib/computeSeries.ts", "utf8");
@@ -98,6 +99,32 @@ if (!seriesLib.includes('"1W"') || !seriesLib.includes('"1M"') || !seriesLib.inc
 }
 if (charts.includes("reduce(")) fail("charts reduce a list");
 if (/\/\s*1000\s*\*\s*mw|mw\s*=\s*.*\$/.test(charts)) fail("charts convert dollars and megawatts");
+const ucIndexSample = parseUcIndex({
+  updated_at: "2026-12-08T23:19:18.445Z",
+  stale: false,
+  indexes: [{ index: "h100", ticker: "UC-H100", gpu_id: "h100-sxm-80gb", gpu_name: "H100 SXM", value: 3.49, datacenter: 3.5, marketplace: 2.55, clouds: 13, change_24h: -0.01, change_7d: 0.06 }],
+});
+const ucGpuSample = parseUcGpus({
+  updated_at: "2026-12-08T23:19:18.445Z",
+  stale: false,
+  gpus: [
+    { id: "h100-sxm-80gb", name: "H100 SXM", vram_gb: 80, cheapest_price_per_hour: 1.7356, cheapest_provider_id: "vast", providers_in_stock: 17, offers_in_stock: 19 },
+    { id: "sold-out", name: "Sold out GPU", vram_gb: null, cheapest_price_per_hour: null, cheapest_provider_id: null, providers_in_stock: 0, offers_in_stock: 0 },
+  ],
+});
+const ucSample = ucRecords(ucIndexSample, ucGpuSample, "2026-12-08T23:20:00.000Z");
+if (ucSample.length !== 2) fail("united compute records should skip a sold out GPU");
+if (ucSample.find((row) => row.price_kind === "index")?.label !== "ESTIMATE") fail("united compute index must be an ESTIMATE");
+if (ucSample.find((row) => row.price_kind === "cheapest")?.label !== "FACT") fail("united compute cheapest price must be a FACT");
+if (ucSample.some((row) => row.unit !== "USD per hour")) fail("united compute rows must stay in USD per hour");
+let ucBounds = false;
+try {
+  parseUcIndex({ updated_at: "2026-12-08T23:19:18.445Z", indexes: [{ index: "h100", ticker: "UC-H100", gpu_name: "H100", value: 9999 }] });
+} catch {
+  ucBounds = true;
+}
+if (!ucBounds) fail("an out of bounds united compute price was accepted");
+if (!ucDropTooLarge(100, 10) || ucDropTooLarge(100, 50)) fail("united compute drop gate is wrong");
 const hour = 60 * 60 * 1000;
 if (splitGaps([{ t: 0, v: 1 }, { t: hour, v: 2 }]).length !== 1) fail("a one hour gap was broken");
 if (splitGaps([{ t: 0, v: 1 }, { t: 10 * 24 * hour, v: 2 }]).length !== 2) fail("a long gap was connected");
@@ -135,6 +162,10 @@ if (latest) {
       fail("sf conflict flag does not match the two pages");
     }
   }
+  const ucLive = latest.records.filter((row) => row.source === "United Compute");
+  if (!latest.sources.some((item) => item.source === "United Compute")) fail("united compute is missing from the source list");
+  if (ucLive.length === 0) fail("no United Compute records in latest.json");
+  if (ucLive.some((row) => row.label === "CLAIM" || (row.unit !== "USD per hour"))) fail("united compute row has a wrong label or unit");
   if (snapshot.dropped.length < 2) fail("dropped sources were not recorded");
   if (!latest.sources.some((item) => item.mode === "api") || !latest.sources.some((item) => item.mode === "scrape")) {
     fail("latest.json does not name an api source and a scraped source");
